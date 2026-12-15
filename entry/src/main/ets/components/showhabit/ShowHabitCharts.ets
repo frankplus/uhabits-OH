@@ -1,4 +1,5 @@
 // The two chart cards of the habit-detail screen: the Score line chart and the History bar chart.
+// Both always show a full window of buckets ending today, so a habit with no entries still has axes and labels.
 import { AppColors, Radius, Size, Space, Type } from '../../theme/Theme';
 import { Habit } from '../../model/Habit';
 import { formatNumber, paletteColor } from '../../common/Palette';
@@ -6,6 +7,7 @@ import { ChartData, ChartPoint } from './ShowHabitData';
 import { ShowHabitInterval } from './ShowHabitCards';
 
 const CHART_HEIGHT: number = Size.row * 3;
+const Y_AXIS_WIDTH: number = 40;
 
 /** A chart card's title row: the original's coloured title and its interval picker. */
 @ComponentV2
@@ -39,9 +41,58 @@ struct ShowHabitChartHeader {
   }
 }
 
+/** The x axis of a chart: 4–5 well-spaced, complete date labels, first at the start and last at the end. */
+@ComponentV2
+struct ShowHabitXAxis {
+  @Param points: ChartPoint[] = [];
+  @Param leftInset: number = 0;
+
+  private tickCount(): number {
+    const count = this.points.length;
+    if (count <= 1) {
+      return count;
+    }
+    return count >= 5 ? 5 : count;
+  }
+
+  private ticks(): number[] {
+    const count = this.points.length;
+    const ticks = this.tickCount();
+    const indices: number[] = [];
+    for (let tick = 0; tick < ticks; tick++) {
+      const index = ticks <= 1 ? 0 : Math.round((tick * (count - 1)) / (ticks - 1));
+      if (indices.length === 0 || indices[indices.length - 1] !== index) {
+        indices.push(index);
+      }
+    }
+    return indices;
+  }
+
+  build() {
+    Row() {
+      if (this.leftInset > 0) {
+        Blank().width(this.leftInset)
+      }
+      Row() {
+        ForEach(this.ticks(), (index: number) => {
+          Text(this.points[index].label)
+            .fontSize(Type.caption)
+            .fontColor(AppColors.textSecondary)
+            .maxLines(1)
+            .constraintSize({ minHeight: 16 })
+        }, (index: number) => `${index}_${this.points[index].label}`)
+      }
+      .layoutWeight(1)
+      .justifyContent(FlexAlign.SpaceBetween)
+    }
+    .width('100%')
+    .padding({ left: Space.l, right: Space.l, top: Space.xs, bottom: Space.m })
+  }
+}
+
 /**
- * The Score card: the habit's strength over time, averaged in the chosen interval. The line is drawn on a canvas
- * over the original's 100%..20% grid, so it is a real chart and not a row of numbers.
+ * The Score card: the habit's strength over the last twelve buckets of the chosen interval, drawn on a canvas
+ * over the original's 100%..20% grid with a bottom and a left axis, so an empty habit still shows a chart frame.
  */
 @ComponentV2
 export struct ShowHabitScoreChartCard {
@@ -77,15 +128,17 @@ export struct ShowHabitScoreChartCard {
     if (width <= 0 || height <= 0) {
       return;
     }
-    this.context.clearRect(0, 0, width, height);
     let gridColor = 0;
+    let axisColor = 0;
     let lineColor = 0;
     try {
       gridColor = host.resourceManager.getColorSync(AppColors.divider.id);
+      axisColor = host.resourceManager.getColorSync(AppColors.textTertiary.id);
       lineColor = host.resourceManager.getColorSync(paletteColor(this.habit.color).id);
     } catch (err) {
       return;
     }
+    this.context.clearRect(0, 0, width, height);
     this.context.lineWidth = 1;
     this.context.strokeStyle = gridColor;
     for (let index = 0; index < 5; index++) {
@@ -95,6 +148,15 @@ export struct ShowHabitScoreChartCard {
       this.context.lineTo(width, y);
       this.context.stroke();
     }
+    this.context.strokeStyle = axisColor;
+    this.context.beginPath();
+    this.context.moveTo(0, height - 0.5);
+    this.context.lineTo(width, height - 0.5);
+    this.context.stroke();
+    this.context.beginPath();
+    this.context.moveTo(0.5, 0);
+    this.context.lineTo(0.5, height);
+    this.context.stroke();
     const points = this.data.points;
     if (points.length === 0) {
       return;
@@ -151,7 +213,7 @@ export struct ShowHabitScoreChartCard {
               .position({ x: 0, y: (CHART_HEIGHT * index) / 5 })
           }, (index: number) => `${index}`)
         }
-        .width(40)
+        .width(Y_AXIS_WIDTH)
         .height(CHART_HEIGHT)
         Canvas(this.context)
           .layoutWeight(1)
@@ -164,50 +226,16 @@ export struct ShowHabitScoreChartCard {
       }
       .width('100%')
       .padding({ left: Space.l, right: Space.l })
-      Row() {
-        Text(this.firstLabel())
-          .fontSize(Type.caption)
-          .fontColor(AppColors.textSecondary)
-          .layoutWeight(1)
-          .maxLines(1)
-        Text(this.middleLabel())
-          .fontSize(Type.caption)
-          .fontColor(AppColors.textSecondary)
-          .layoutWeight(1)
-          .textAlign(TextAlign.Center)
-          .maxLines(1)
-        Text(this.lastLabel())
-          .fontSize(Type.caption)
-          .fontColor(AppColors.textSecondary)
-          .layoutWeight(1)
-          .textAlign(TextAlign.End)
-          .maxLines(1)
-      }
-      .width('100%')
-      .padding({ left: Space.l, right: Space.l, top: Space.xs, bottom: Space.m })
+      ShowHabitXAxis({ points: this.data.points, leftInset: Y_AXIS_WIDTH })
     }
     .width('100%')
     .backgroundColor(AppColors.surface)
     .borderRadius(Radius.m)
     .id('habit_strength_card')
   }
-
-  private firstLabel(): string {
-    return this.data.points.length > 0 ? this.data.points[0].label : '';
-  }
-
-  private middleLabel(): string {
-    const count = this.data.points.length;
-    return count > 2 ? this.data.points[Math.floor(count / 2)].label : '';
-  }
-
-  private lastLabel(): string {
-    const count = this.data.points.length;
-    return count > 1 ? this.data.points[count - 1].label : '';
-  }
 }
 
-/** The History card: the grouped totals of the chosen interval as the original's bars, with their values. */
+/** The History card: the grouped totals of the last twelve buckets as bars, with their values and day labels. */
 @ComponentV2
 export struct ShowHabitHistoryChartCard {
   @Param habit: Habit = new Habit();
@@ -226,20 +254,6 @@ export struct ShowHabitHistoryChartCard {
     return `${Math.min(100, percent)}%`;
   }
 
-  private firstLabel(): string {
-    return this.data.points.length > 0 ? this.data.points[0].label : '';
-  }
-
-  private middleLabel(): string {
-    const count = this.data.points.length;
-    return count > 2 ? this.data.points[Math.floor(count / 2)].label : '';
-  }
-
-  private lastLabel(): string {
-    const count = this.data.points.length;
-    return count > 1 ? this.data.points[count - 1].label : '';
-  }
-
   build() {
     Column() {
       ShowHabitChartHeader({
@@ -254,7 +268,7 @@ export struct ShowHabitHistoryChartCard {
         Column() {
           ForEach(this.steps(), (index: number) => {
             Divider()
-              .color(AppColors.divider)
+              .color(index === 4 ? AppColors.textTertiary : AppColors.divider)
               .width('100%')
           }, (index: number) => `${index}`)
         }
@@ -292,27 +306,7 @@ export struct ShowHabitHistoryChartCard {
       .height(CHART_HEIGHT)
       .padding({ left: Space.l, right: Space.l })
       .id('history_chart')
-      Row() {
-        Text(this.firstLabel())
-          .fontSize(Type.caption)
-          .fontColor(AppColors.textSecondary)
-          .layoutWeight(1)
-          .maxLines(1)
-        Text(this.middleLabel())
-          .fontSize(Type.caption)
-          .fontColor(AppColors.textSecondary)
-          .layoutWeight(1)
-          .textAlign(TextAlign.Center)
-          .maxLines(1)
-        Text(this.lastLabel())
-          .fontSize(Type.caption)
-          .fontColor(AppColors.textSecondary)
-          .layoutWeight(1)
-          .textAlign(TextAlign.End)
-          .maxLines(1)
-      }
-      .width('100%')
-      .padding({ left: Space.l, right: Space.l, top: Space.xs, bottom: Space.m })
+      ShowHabitXAxis({ points: this.data.points })
     }
     .width('100%')
     .backgroundColor(AppColors.surface)

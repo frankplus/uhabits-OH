@@ -13,6 +13,7 @@ import {
 import {
   addDays,
   dateOf,
+  dayFromParts,
   monthLength,
   monthOf,
   today,
@@ -26,6 +27,9 @@ import { formatNumber } from '../../common/Palette';
 
 /** The intervals of the original's two pickers, in their order: day, week, month, quarter, year. */
 export const INTERVAL_COUNT: number = 5;
+
+/** The number of buckets a chart shows; the window always ends with today's bucket. */
+export const CHART_BUCKETS: number = 12;
 
 export function percentText(value: number): string {
   return `${Math.round(value * 100)}%`;
@@ -41,18 +45,52 @@ export function shortDate(day: number): string {
   return `${dateOf(day)}/${monthOf(day) + 1}`;
 }
 
+/** The compact x-axis label of a bucket: the day number, the day/month, the month or the year. */
 export function bucketLabel(day: number, bucketIndex: number): string {
-  return bucketIndex >= 4 ? `${yearOf(day)}` : shortDate(day);
+  switch (bucketIndex) {
+    case 0: return `${dateOf(day)}`;
+    case 1: return shortDate(day);
+    case 2: return `${monthOf(day) + 1}`;
+    case 3: return `${monthOf(day) + 1}`;
+    default: return `${yearOf(day)}`;
+  }
 }
 
-function truncateTo(day: number, bucketIndex: number): number {
-  switch (bucketIndex) {
-    case 0: return day;
-    case 1: return truncateWeek(day, 0);
-    case 2: return truncateMonth(day);
-    case 3: return truncateQuarter(day);
-    default: return truncateYear(day);
+function monthStart(year: number, month: number): number {
+  const total = year * 12 + month;
+  const normalizedYear = Math.floor(total / 12);
+  return dayFromParts(normalizedYear, total - normalizedYear * 12, 1);
+}
+
+/** The civil days on which the last `count` buckets of one interval start, oldest first. */
+export function bucketStarts(todayDay: number, bucketIndex: number, count: number): number[] {
+  const starts: number[] = [];
+  const quarterStart = Math.floor(monthOf(todayDay) / 3) * 3;
+  for (let index = 0; index < count; index++) {
+    const back = count - 1 - index;
+    switch (bucketIndex) {
+      case 0:
+        starts.push(addDays(todayDay, -back));
+        break;
+      case 1:
+        starts.push(addDays(truncateWeek(todayDay, 0), -7 * back));
+        break;
+      case 2:
+        starts.push(monthStart(yearOf(todayDay), monthOf(todayDay) - back));
+        break;
+      case 3:
+        starts.push(monthStart(yearOf(todayDay), quarterStart - 3 * back));
+        break;
+      default:
+        starts.push(dayFromParts(yearOf(todayDay) - back, 0, 1));
+        break;
+    }
   }
+  return starts;
+}
+
+function bucketEnd(nextStart: number, todayDay: number): number {
+  return Math.min(todayDay, nextStart - 1);
 }
 
 /** Today's habit strength and how it moved over a month and a year. */
@@ -156,80 +194,63 @@ export class ChartData {
   maxValue: number = 1;
 }
 
-function groupValues(values: number[], keys: number[], bucketIndex: number): ChartData {
-  const sums = new Map<number, number>();
-  const counts = new Map<number, number>();
-  for (let index = 0; index < values.length; index++) {
-    const key = truncateTo(keys[index], bucketIndex);
-    sums.set(key, (sums.get(key) ?? 0.0) + values[index]);
-    counts.set(key, (counts.get(key) ?? 0) + 1);
-  }
-  const starts: number[] = [];
-  sums.forEach((value: number, key: number) => {
-    starts.push(key);
-  });
-  starts.sort((a: number, b: number) => a - b);
-  const data = new ChartData();
-  const from = Math.max(0, starts.length - 12);
-  for (let index = from; index < starts.length; index++) {
-    const key = starts[index];
-    const count = counts.get(key) ?? 1;
-    const point = new ChartPoint();
-    point.label = bucketLabel(key, bucketIndex);
-    point.value = (sums.get(key) ?? 0.0) / count;
-    data.points.push(point);
-    data.maxValue = Math.max(data.maxValue, point.value);
-  }
-  return data;
-}
-
-/** The Score line chart: the average strength in each bucket, oldest first. */
+/** The Score line chart: the average strength of the last twelve buckets of one interval, ending today. */
 export function buildScoreChart(habit: Habit, entries: Entry[], bucketIndex: number): ChartData {
+  const data = new ChartData();
   const todayDay = today();
   const computed = computedEntries(habit, entries);
   const oldest = computed.length === 0 ? todayDay : computed[computed.length - 1].day;
-  const from = Math.min(oldest, todayDay);
+  const starts = bucketStarts(todayDay, bucketIndex, CHART_BUCKETS);
+  const from = Math.min(oldest, starts[0]);
   const series = scoreSeries(habit, entries, from, todayDay);
-  const values: number[] = [];
-  const keys: number[] = [];
-  for (let day = from; day <= todayDay; day++) {
-    const value = series.get(day);
-    if (value !== undefined) {
-      keys.push(day);
-      values.push(value);
+  for (let index = 0; index < starts.length; index++) {
+    const start = starts[index];
+    const end = index + 1 < starts.length ? bucketEnd(starts[index + 1], todayDay) : todayDay;
+    let sum = 0.0;
+    let days = 0;
+    for (let day = start; day <= end; day++) {
+      const value = series.get(day);
+      if (value !== undefined) {
+        sum += value;
+        days++;
+      }
     }
+    const point = new ChartPoint();
+    point.label = bucketLabel(start, bucketIndex);
+    point.value = days === 0 ? 0.0 : sum / days;
+    data.points.push(point);
   }
-  const data = groupValues(values, keys, bucketIndex);
   data.maxValue = 1;
   return data;
 }
 
-/** The History bar chart: the grouped total of each bucket, oldest first. */
+/** The History bar chart: the grouped total of the last twelve buckets of one interval, ending today. */
 export function buildHistoryChart(habit: Habit, entries: Entry[], bucketIndex: number): ChartData {
   const data = new ChartData();
-  const computed = computedEntries(habit, entries);
-  if (computed.length === 0) {
-    return data;
-  }
   const todayDay = today();
-  const oldest = computed[computed.length - 1].day;
-  const values: number[] = [];
-  const keys: number[] = [];
-  for (let day = oldest; day <= todayDay; day++) {
-    const value = entryValueAt(computed, day);
-    if (habit.type === 1) {
-      keys.push(day);
-      values.push(value === UNKNOWN || value === SKIP || value <= 0 ? 0.0 : value / 1000.0);
-    } else {
-      keys.push(day);
-      values.push(value === YES_MANUAL ? 1.0 : 0.0);
-    }
-  }
-  const grouped = groupValues(values, keys, bucketIndex);
+  const computed = computedEntries(habit, entries);
+  const starts = bucketStarts(todayDay, bucketIndex, CHART_BUCKETS);
   let max = 1;
-  grouped.points.forEach((point: ChartPoint) => {
-    max = Math.max(max, point.value);
-  });
-  grouped.maxValue = max;
-  return grouped;
+  for (let index = 0; index < starts.length; index++) {
+    const start = starts[index];
+    const end = index + 1 < starts.length ? bucketEnd(starts[index + 1], todayDay) : todayDay;
+    let total = 0.0;
+    for (let day = start; day <= end; day++) {
+      const value = entryValueAt(computed, day);
+      if (habit.type === 1) {
+        if (value !== UNKNOWN && value !== SKIP && value > 0) {
+          total += value / 1000.0;
+        }
+      } else if (value === YES_MANUAL) {
+        total += 1.0;
+      }
+    }
+    const point = new ChartPoint();
+    point.label = bucketLabel(start, bucketIndex);
+    point.value = total;
+    data.points.push(point);
+    max = Math.max(max, total);
+  }
+  data.maxValue = max;
+  return data;
 }

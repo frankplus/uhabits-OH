@@ -110,7 +110,7 @@ export struct ShowHabitScoreRing {
     let trackColor = 0;
     let arcColor = 0;
     try {
-      trackColor = host.resourceManager.getColorSync(AppColors.field.id);
+      trackColor = host.resourceManager.getColorSync($r('app.color.ShowHabit_ring_track').id);
       arcColor = host.resourceManager.getColorSync(paletteColor(this.colorIndex).id);
     } catch (err) {
       return;

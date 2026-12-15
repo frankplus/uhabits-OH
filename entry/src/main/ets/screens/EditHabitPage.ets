@@ -5,7 +5,7 @@
 // overlay parts (ConfirmDialog, ContentDialog, BottomSheet, NavDrawer) go last in the Stack.
 // Push other screens with this.pathStack.pushPathByName(<name>, <string param>).
 import { AppColors, Space } from '../theme/Theme';
-import { AppBar, ChoiceRow, ContentDialog, PrimaryButton, Snackbar, TextField } from '../kit/Kit';
+import { AppBar, ChoiceRow, ContentDialog, Snackbar, TextButton, TextField } from '../kit/Kit';
 import { Habit } from '../model/Habit';
 import { HabitStore } from '../model/HabitStore';
 import { ColorField, PickerRow, ReminderFields } from '../components/edithabit/FormRows';
@@ -294,11 +294,10 @@ export struct EditHabitPage {
 
   @Builder
   barActions() {
-    PrimaryButton({
+    TextButton({
       label: $r('app.string.save'),
       eid: 'save_habit',
-      fill: false,
-      busy: this.saving,
+      isEnabled: !this.saving,
       onTap: () => {
         this.save();
       }

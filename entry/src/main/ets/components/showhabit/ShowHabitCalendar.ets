@@ -59,23 +59,20 @@ function stateOf(habit: Habit, computed: Entry[], day: number): string {
   return 'off';
 }
 
-/** The weeks of the habit's history, Monday first, ending with today's week (at most six weeks). */
+/** A complete five-week grid ending with today's week, so a fresh habit still shows a full calendar. */
 export function buildCalendar(habit: Habit, entries: Entry[]): CalendarData {
   const data = new CalendarData();
   const computed = computedEntries(habit, entries);
   const todayDay = today();
-  const oldest = computed.length === 0 ? todayDay : computed[computed.length - 1].day;
-  const startDay = Math.max(oldest, addDays(todayDay, -34));
   const weekStart = addDays(todayDay, -weekdayOf(todayDay));
-  const firstWeek = addDays(startDay, -weekdayOf(startDay));
-  const weekCount = Math.min(6, Math.floor((todayDay - firstWeek) / 7) + 1);
+  const firstWeek = addDays(weekStart, -28);
   data.weekStart = weekStart;
-  for (let weekIndex = 0; weekIndex < weekCount; weekIndex++) {
+  for (let weekIndex = 0; weekIndex < 5; weekIndex++) {
     const week = new CalendarWeek();
     for (let dayIndex = 0; dayIndex < 7; dayIndex++) {
       const cell = new CalendarCell();
       const day = addDays(firstWeek, weekIndex * 7 + dayIndex);
-      if (day >= oldest && day <= todayDay) {
+      if (day <= todayDay) {
         cell.day = day;
         cell.state = stateOf(habit, computed, day);
         cell.hasNote = entryNotesAt(computed, day).length > 0;

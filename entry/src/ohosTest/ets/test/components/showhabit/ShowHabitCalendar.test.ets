@@ -1,6 +1,6 @@
-// Focused tests for the habit-detail calendar: the marked / automatic / unmarked / skip / unknown squares,
-// their note indicators, and the newest-first notes list. Days are offsets from the shared today() so the
-// expectations hold on any device date and in any locale.
+// Focused tests for the habit-detail calendar: the complete five-week grid, the marked / automatic / unmarked /
+// skip / unknown squares, their note indicators, and the newest-first notes list. Days are offsets from the
+// shared today() so the expectations hold on any device date and in any locale.
 import { describe, expect, it } from '@ohos/hypium';
 import { Entry } from '../../../../../main/ets/model/Entry';
 import { Habit } from '../../../../../main/ets/model/Habit';
@@ -11,7 +11,7 @@ import {
   CalendarData
 } from '../../../../../main/ets/components/showhabit/ShowHabitCalendar';
 import { NO, SKIP, YES_MANUAL } from '../../../../../main/ets/common/HabitMath';
-import { today } from '../../../../../main/ets/common/DateUtils';
+import { today, weekdayOf } from '../../../../../main/ets/common/DateUtils';
 import { shortDate } from '../../../../../main/ets/components/showhabit/ShowHabitData';
 
 function entry(day: number, value: number, notes: string = ''): Entry {
@@ -61,7 +61,7 @@ export default function showHabitCalendarTest() {
         entry(current - 4, YES_MANUAL)
       ];
       const calendar = buildCalendar(habit(), entries);
-      expect(calendar.weeks.length >= 1).assertTrue();
+      expect(calendar.weeks.length).assertEqual(5);
       for (let weekIndex = 0; weekIndex < calendar.weeks.length; weekIndex++) {
         expect(calendar.weeks[weekIndex].cells.length).assertEqual(7);
       }
@@ -98,24 +98,25 @@ export default function showHabitCalendarTest() {
       }
     })
 
-    it('calendarStaysInsideTheTrackedRange', 0, () => {
+    it('calendarShowsACompleteFiveWeekGrid', 0, () => {
       const current = today();
-      const entries = [
-        entry(current, YES_MANUAL),
-        entry(current - 4, YES_MANUAL)
-      ];
-      const calendar = buildCalendar(habit(), entries);
-      let bounded = true;
+      const calendar = buildCalendar(habit(), []);
+      expect(calendar.weeks.length).assertEqual(5);
       for (let weekIndex = 0; weekIndex < calendar.weeks.length; weekIndex++) {
-        const cells = calendar.weeks[weekIndex].cells;
-        for (let dayIndex = 0; dayIndex < cells.length; dayIndex++) {
-          const day = cells[dayIndex].day;
-          if (day !== 0 && (day < current - 4 || day > current)) {
-            bounded = false;
-          }
-        }
+        expect(calendar.weeks[weekIndex].cells.length).assertEqual(7);
       }
-      expect(bounded).assertTrue();
+      const lastWeek = calendar.weeks[4];
+      expect(lastWeek.cells[weekdayOf(current)].day).assertEqual(current);
+      for (let dayIndex = weekdayOf(current) + 1; dayIndex < 7; dayIndex++) {
+        expect(lastWeek.cells[dayIndex].day).assertEqual(0);
+      }
+      const todayCell = cellFor(calendar, current);
+      expect(todayCell === null).assertFalse();
+      if (todayCell !== null) {
+        expect(todayCell.state).assertEqual('unknown');
+        expect(todayCell.hasNote).assertFalse();
+      }
+      expect(stateFor(calendar, current - 10)).assertEqual('unknown');
     })
 
     it('measurableCalendarComparesEachDayWithTheTarget', 0, () => {

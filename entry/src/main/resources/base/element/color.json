@@ -26,6 +26,7 @@
     {"name": "habit_19", "value": "#9E9E9E"},
     {"name": "HabitList_muted_mark", "value": "#E0E0E0"},
     {"name": "HabitList_header", "value": "#EEEEEE"},
-    {"name": "HabitList_toolbar", "value": "#363636"}
+    {"name": "HabitList_toolbar", "value": "#363636"},
+    {"name": "ShowHabit_ring_track", "value": "#E0E0E0"}
   ]
 }
