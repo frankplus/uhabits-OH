@@ -202,6 +202,7 @@ export struct ShowHabitSubtitle {
           .fontSize(Size.icon - 4)
           .fontColor([AppColors.iconSecondary])
         Text(this.reminderText())
+          .id('reminder_value')
           .fontSize(Type.secondary)
           .fontColor(AppColors.textSecondary)
           .maxLines(1)

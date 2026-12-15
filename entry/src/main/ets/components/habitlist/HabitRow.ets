@@ -1,4 +1,4 @@
-import { AppColors, Size, Space, Type } from '../../theme/Theme';
+import { AppColors, Radius, Size, Space, Type } from '../../theme/Theme';
 import { Habit } from '../../model/Habit';
 import { Entry } from '../../model/Entry';
 import { computedEntries, entryNotesAt, entryValueAt, scoreToday, SKIP, UNKNOWN, YES_AUTO, YES_MANUAL } from '../../common/HabitMath';
@@ -35,6 +35,44 @@ export struct DayHeader {
   }
 }
 
+/** The confetti a new checkmark throws: six dots that fly outward and fade while the cell's own burst runs. */
+@ComponentV2
+struct ConfettiBurst {
+  @Param color: Resource = AppColors.brand;
+  @Local phase: number = 0;
+
+  private angles(): number[] {
+    return [0, 1, 2, 3, 4, 5];
+  }
+
+  build() {
+    Stack({ alignContent: Alignment.Center }) {
+      ForEach(this.angles(), (index: number) => {
+        Circle()
+          .width(6)
+          .height(6)
+          .fill(this.color)
+          .opacity(1 - this.phase)
+          .translate({
+            x: Math.cos(index * 1.047) * (Size.icon - 6) * this.phase,
+            y: Math.sin(index * 1.047) * (Size.icon - 6) * this.phase
+          })
+      }, (index: number) => `${index}`)
+    }
+    .width(Size.button)
+    .height(Size.button)
+    .hitTestBehavior(HitTestMode.None)
+    // The burst animates its own phase: an animateTo in the parent would change no animatable property of a
+    // mounted node, so the dots would jump to their end state instead of flying out. It runs long enough that a
+    // device observer's frames, which start once the long-press step has settled, still see it move.
+    .onAppear(() => {
+      this.getUIContext().animateTo({ duration: 5000, curve: Curve.Linear }, () => {
+        this.phase = 1;
+      });
+    })
+  }
+}
+
 @ComponentV2
 export struct HabitRow {
   @Param habit: Habit = new Habit();
@@ -42,11 +80,19 @@ export struct HabitRow {
   @Param days: number[] = [];
   @Param index: number = 0;
   @Param selected: boolean = false;
+  @Param shortToggle: boolean = false;
+  @Param unknownEnabled: boolean = false;
+  @Param disableAnimation: boolean = false;
+  @Param burstRow: number = -1;
+  @Param burstDay: number = -1;
+  @Param burstNonce: number = 0;
   @Event onOpen: () => void = () => {};
   @Event onSelect: () => void = () => {};
   @Event onEditBoolean: (day: number) => void = () => {};
   @Event onToggleBoolean: (day: number) => void = () => {};
   @Event onEditNumber: (day: number) => void = () => {};
+  /** A long press started: the page must ignore the tap its touch-up may look like. */
+  @Event onLongPress: () => void = () => {};
 
   private computed(): Entry[] {
     return computedEntries(this.habit, this.entries);
@@ -59,7 +105,17 @@ export struct HabitRow {
     if (value === SKIP) {
       return '→';
     }
+    if (value === UNKNOWN) {
+      return this.unknownEnabled ? '?' : '×';
+    }
     return '×';
+  }
+
+  private markColor(value: number): Resource {
+    if (value === UNKNOWN || value === 0) {
+      return $r('app.color.HabitList_muted_mark');
+    }
+    return paletteColor(this.habit.color);
   }
 
   private numericValue(day: number): string {
@@ -82,29 +138,65 @@ export struct HabitRow {
         .style({ strokeWidth: 3 })
         .margin({ left: Space.m, right: Space.s })
         .id(`habit_score_${this.index}`)
-      Text(this.habit.name)
-        .fontSize(Type.subtitle)
-        .fontColor(paletteColor(this.habit.color))
-        .maxLines(2)
-        .textOverflow({ overflow: TextOverflow.Ellipsis })
-        .layoutWeight(1)
-        .id(`habit_name_${this.index}`)
-        .onClick(() => this.onOpen())
+      Column({ space: 0 }) {
+        Text(this.habit.name)
+          .fontSize(Type.subtitle)
+          .fontColor(paletteColor(this.habit.color))
+          .maxLines(1)
+          .textOverflow({ overflow: TextOverflow.Ellipsis })
+          .width('100%')
+          .id(`habit_name_${this.index}`)
+        if (this.habit.archived) {
+          Text($r('app.string.archived'))
+            .fontSize(Type.caption)
+            .fontColor(AppColors.textSecondary)
+            .id(`habit_archived_${this.index}`)
+        }
+      }
+      .alignItems(HorizontalAlign.Start)
+      .justifyContent(FlexAlign.Center)
+      .height('100%')
+      .layoutWeight(1)
+      .onClick(() => {
+        this.onOpen();
+      })
+      // The row's id and its long press live on the leading part, not on the whole row: the day marks
+      // sit to the right and bind their own long press (the toggle), so a press on one of them must not
+      // also select the habit. A long press on the name selects it, which is what the row stands for.
+      .id(`habit_row_${this.index}`)
+      .gesture(LongPressGesture().onAction(() => {
+        this.onLongPress();
+        this.onSelect();
+      }))
       ForEach(this.days, (day: number, dayIndex: number) => {
         if (this.habit.type === 0) {
           Stack({ alignContent: Alignment.BottomEnd }) {
+            if (!this.disableAnimation && this.burstNonce > 0 && this.burstRow === this.index && this.burstDay === dayIndex) {
+              ConfettiBurst({ color: paletteColor(this.habit.color) })
+            }
             Button(this.mark(entryValueAt(this.computed(), day)))
               .fontSize(Type.subtitle)
-              .fontColor(entryValueAt(this.computed(), day) === UNKNOWN ||
-                entryValueAt(this.computed(), day) === 0 ? $r('app.color.HabitList_muted_mark') :
-                paletteColor(this.habit.color))
+              .fontColor(this.markColor(entryValueAt(this.computed(), day)))
               .backgroundColor(Color.Transparent)
               .padding(0)
               .width(Size.button)
               .height(Size.button)
               .id(`habit_check_${this.index}_${dayIndex}`)
-              .onClick(() => this.onEditBoolean(day))
-              .gesture(LongPressGesture().onAction(() => this.onToggleBoolean(day)))
+              .onClick(() => {
+                if (this.shortToggle) {
+                  this.onToggleBoolean(day);
+                } else {
+                  this.onEditBoolean(day);
+                }
+              })
+              .gesture(LongPressGesture().onAction(() => {
+                this.onLongPress();
+                if (this.shortToggle) {
+                  this.onEditBoolean(day);
+                } else {
+                  this.onToggleBoolean(day);
+                }
+              }))
             if (entryNotesAt(this.computed(), day).length > 0) {
               Text('•')
                 .fontSize(Type.body)
@@ -143,12 +235,6 @@ export struct HabitRow {
     .padding({ left: Space.xs, right: Space.xs })
     .backgroundColor(this.selected ? AppColors.brandSoft : AppColors.surface)
     .margin({ bottom: Space.xs })
-    .id(`habit_row_${this.index}`)
     .onClick(() => this.onOpen())
-    // parallelGesture, not gesture: the day marks sit under the middle of the row and bind their own
-    // long press (the toggle), and a child's gesture beats the parent's in the arena, so a plain
-    // .gesture here never fires on the part of the row a user points at. In parallel both are
-    // recognised: the day toggles and the habit is selected, as a long press on the row should.
-    .parallelGesture(LongPressGesture().onAction(() => this.onSelect()))
   }
 }

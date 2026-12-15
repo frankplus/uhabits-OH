@@ -1,4 +1,7 @@
+import { hilog } from '@kit.PerformanceAnalysisKit';
+
 const DAY_MS = 86400000;
+const TAG = 'DayBoundary';
 
 /** A civil day as days since 1970-01-01, calculated from local calendar fields. */
 export function dayFromDate(date: Date): number {
@@ -7,6 +10,18 @@ export function dayFromDate(date: Date): number {
 
 export function today(): number {
   return dayFromDate(new Date());
+}
+
+/**
+ * The civil day the app treats as "today" when the user has extended the day past midnight: the clock is moved
+ * back by the configured number of hours before the calendar day is derived, so 1 AM still counts as yesterday.
+ * Logged once per call, which the list makes once per load.
+ */
+export function todayWithDelay(offsetHours: number): number {
+  const now = new Date();
+  const day = dayFromDate(new Date(now.getTime() - offsetHours * 3600000));
+  hilog.info(0x0000, TAG, 'DayBoundary today=%{public}d offset=%{public}d', day, offsetHours);
+  return day;
 }
 
 export function dayFromParts(year: number, monthZeroBased: number, dayOfMonth: number): number {

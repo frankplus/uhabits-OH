@@ -1,127 +1,716 @@
 {
   "string": [
-    {"name": "module_desc", "value": "Track habits and see detailed statistics, entirely on your device."},
-    {"name": "EntryAbility_desc", "value": "Track habits and see detailed statistics, entirely on your device."},
-    {"name": "EntryAbility_label", "value": "Loop Habit Tracker"},
-    {"name": "kit_back", "value": "Back"},
-    {"name": "kit_menu", "value": "Open navigation"},
-    {"name": "kit_close", "value": "Close"},
-    {"name": "kit_end_selection", "value": "End selection"},
-    {"name": "kit_ok", "value": "OK"},
-    {"name": "kit_cancel", "value": "Cancel"},
-    {"name": "title_HabitList", "value": "Habits"},
-    {"name": "title_EditHabit", "value": "Create habit"},
-    {"name": "title_ShowHabit", "value": "Habit detail"},
-    {"name": "add_habit", "value": "Add habit"},
-    {"name": "create_habit", "value": "Create habit"},
-    {"name": "edit_habit", "value": "Edit habit"},
-    {"name": "edit", "value": "Edit"},
-    {"name": "delete", "value": "Delete"},
-    {"name": "save", "value": "Save"},
-    {"name": "yes", "value": "Yes"},
-    {"name": "no", "value": "No"},
-    {"name": "skip_day", "value": "Skip"},
-    {"name": "unknown", "value": "Unknown"},
-    {"name": "yes_or_no", "value": "Yes or No"},
-    {"name": "measurable", "value": "Measurable"},
-    {"name": "yes_or_no_example", "value": "e.g. Did you wake up early today? Did you exercise? Did you play chess?"},
-    {"name": "measurable_example", "value": "e.g. How many miles did you run today? How many pages did you read?"},
-    {"name": "no_habits_found", "value": "You have no active habits"},
-    {"name": "no_habits_hint", "value": "Tap Add habit to create your first one."},
-    {"name": "no_habits_left_to_do", "value": "You're all done for today!"},
-    {"name": "name", "value": "Name"},
-    {"name": "question", "value": "Question"},
-    {"name": "notes", "value": "Notes"},
-    {"name": "color", "value": "Color"},
-    {"name": "frequency", "value": "Frequency"},
-    {"name": "reminder", "value": "Reminder"},
-    {"name": "reminder_off", "value": "Off"},
-    {"name": "unit", "value": "Unit"},
-    {"name": "target", "value": "Target"},
-    {"name": "target_type", "value": "Target Type"},
-    {"name": "target_type_at_least", "value": "At least"},
-    {"name": "target_type_at_most", "value": "At most"},
-    {"name": "value", "value": "Value"},
-    {"name": "example_question_boolean", "value": "e.g. Did you exercise today?"},
-    {"name": "yes_or_no_short_example", "value": "e.g. Exercise"},
-    {"name": "measurable_short_example", "value": "e.g. Run"},
-    {"name": "measurable_question_example", "value": "e.g. How many miles did you run today?"},
-    {"name": "measurable_units_example", "value": "e.g. miles"},
-    {"name": "example_target", "value": "e.g. 15"},
-    {"name": "example_notes", "value": "(Optional)"},
-    {"name": "validation_cannot_be_blank", "value": "Cannot be blank"},
-    {"name": "change_color", "value": "Change color"},
-    {"name": "every_day", "value": "Every day"},
-    {"name": "every_week", "value": "Every week"},
-    {"name": "every_month", "value": "Every month"},
-    {"name": "three_times_week", "value": "3 times per week"},
-    {"name": "two_times_week", "value": "2 times per week"},
-    {"name": "every_two_days", "value": "Every 2 days"},
-    {"name": "overview", "value": "Overview"},
-    {"name": "habit_strength", "value": "Habit strength"},
-    {"name": "history", "value": "History"},
-    {"name": "streaks", "value": "Streaks"},
-    {"name": "best_streaks", "value": "Best streaks"},
-    {"name": "score", "value": "Score"},
-    {"name": "score_today", "value": "Score today"},
-    {"name": "total", "value": "Total"},
-    {"name": "day", "value": "Day"},
-    {"name": "week", "value": "Week"},
-    {"name": "month", "value": "Month"},
-    {"name": "quarter", "value": "Quarter"},
-    {"name": "year", "value": "Year"},
-    {"name": "weekday_mon", "value": "MON"},
-    {"name": "weekday_tue", "value": "TUE"},
-    {"name": "weekday_wed", "value": "WED"},
-    {"name": "weekday_thu", "value": "THU"},
-    {"name": "weekday_fri", "value": "FRI"},
-    {"name": "weekday_sat", "value": "SAT"},
-    {"name": "weekday_sun", "value": "SUN"},
-    {"name": "month_jan", "value": "Jan"},
-    {"name": "month_feb", "value": "Feb"},
-    {"name": "month_mar", "value": "Mar"},
-    {"name": "month_apr", "value": "Apr"},
-    {"name": "month_may", "value": "May"},
-    {"name": "month_jun", "value": "Jun"},
-    {"name": "month_jul", "value": "Jul"},
-    {"name": "month_aug", "value": "Aug"},
-    {"name": "month_sep", "value": "Sep"},
-    {"name": "month_oct", "value": "Oct"},
-    {"name": "month_nov", "value": "Nov"},
-    {"name": "month_dec", "value": "Dec"},
-    {"name": "could_not_save_entry", "value": "Could not save the entry. Please try again."},
-    {"name": "validation_number", "value": "Enter a valid number"},
-    {"name": "could_not_save", "value": "Could not save. Please try again."},
-    {"name": "could_not_load", "value": "Could not load the habit."},
-    {"name": "habit_not_found", "value": "Habit deleted / not found"},
-    {"name": "showhabit_calendar", "value": "Calendar"},
-    {"name": "showhabit_today", "value": "Today"},
-    {"name": "showhabit_no_notes", "value": "No notes"},
-    {"name": "showhabit_no_totals", "value": "No entries yet"},
-    {"name": "showhabit_no_streaks", "value": "No streaks yet"},
-    {"name": "showhabit_streak_days", "value": "%d days"},
-    {"name": "x_times_per_week", "value": "%d times per week"},
-    {"name": "x_times_per_month", "value": "%d times per month"},
-    {"name": "x_times_per_y_days", "value": "%d times in %d days"},
-    {"name": "every_x_days", "value": "Every %d days"},
-    {"name": "select_weekdays", "value": "Select weekdays"},
-    {"name": "any_day", "value": "Any day of the week"},
-    {"name": "any_weekday", "value": "Monday to Friday"},
-    {"name": "weekends", "value": "Weekends"},
-    {"name": "weekday_monday", "value": "Monday"},
-    {"name": "weekday_tuesday", "value": "Tuesday"},
-    {"name": "weekday_wednesday", "value": "Wednesday"},
-    {"name": "weekday_thursday", "value": "Thursday"},
-    {"name": "weekday_friday", "value": "Friday"},
-    {"name": "weekday_saturday", "value": "Saturday"},
-    {"name": "weekday_sunday", "value": "Sunday"},
-    {"name": "repeat", "value": "Repeat"},
-    {"name": "remove_reminder", "value": "Remove reminder"},
-    {"name": "reminder_days_count", "value": "%d days a week"},
-    {"name": "color_swatch", "value": "Color %d"},
-    {"name": "frequency_times_in", "value": "times in"},
-    {"name": "frequency_days", "value": "days"},
-    {"name": "frequency_example_num", "value": "3"},
-    {"name": "frequency_example_den", "value": "14"}
+    {
+      "name": "module_desc",
+      "value": "A native OpenHarmony port of Loop Habit Tracker v2.3.2. Track yes/no and measurable habits, daily entries, schedules, ha"
+    },
+    {
+      "name": "EntryAbility_desc",
+      "value": "A native OpenHarmony port of Loop Habit Tracker v2.3.2. Track yes/no and measurable habits, daily entries, schedules, ha"
+    },
+    {
+      "name": "EntryAbility_label",
+      "value": "Loop"
+    },
+    {
+      "name": "kit_back",
+      "value": "Back"
+    },
+    {
+      "name": "kit_menu",
+      "value": "Open navigation"
+    },
+    {
+      "name": "kit_close",
+      "value": "Close"
+    },
+    {
+      "name": "kit_end_selection",
+      "value": "End selection"
+    },
+    {
+      "name": "kit_ok",
+      "value": "OK"
+    },
+    {
+      "name": "kit_cancel",
+      "value": "Cancel"
+    },
+    {
+      "name": "title_HabitList",
+      "value": "Habits"
+    },
+    {
+      "name": "title_EditHabit",
+      "value": "Create habit"
+    },
+    {
+      "name": "title_ShowHabit",
+      "value": "Habit detail"
+    },
+    {
+      "name": "add_habit",
+      "value": "Add habit"
+    },
+    {
+      "name": "create_habit",
+      "value": "Create habit"
+    },
+    {
+      "name": "edit_habit",
+      "value": "Edit habit"
+    },
+    {
+      "name": "edit",
+      "value": "Edit"
+    },
+    {
+      "name": "delete",
+      "value": "Delete"
+    },
+    {
+      "name": "save",
+      "value": "Save"
+    },
+    {
+      "name": "yes",
+      "value": "Yes"
+    },
+    {
+      "name": "no",
+      "value": "No"
+    },
+    {
+      "name": "skip_day",
+      "value": "Skip"
+    },
+    {
+      "name": "unknown",
+      "value": "Unknown"
+    },
+    {
+      "name": "yes_or_no",
+      "value": "Yes or No"
+    },
+    {
+      "name": "measurable",
+      "value": "Measurable"
+    },
+    {
+      "name": "yes_or_no_example",
+      "value": "e.g. Did you wake up early today? Did you exercise? Did you play chess?"
+    },
+    {
+      "name": "measurable_example",
+      "value": "e.g. How many miles did you run today? How many pages did you read?"
+    },
+    {
+      "name": "no_habits_found",
+      "value": "You have no active habits"
+    },
+    {
+      "name": "no_habits_hint",
+      "value": "Tap Add habit to create your first one."
+    },
+    {
+      "name": "no_habits_left_to_do",
+      "value": "You're all done for today!"
+    },
+    {
+      "name": "name",
+      "value": "Name"
+    },
+    {
+      "name": "question",
+      "value": "Question"
+    },
+    {
+      "name": "notes",
+      "value": "Notes"
+    },
+    {
+      "name": "color",
+      "value": "Color"
+    },
+    {
+      "name": "frequency",
+      "value": "Frequency"
+    },
+    {
+      "name": "reminder",
+      "value": "Reminder"
+    },
+    {
+      "name": "reminder_off",
+      "value": "Off"
+    },
+    {
+      "name": "unit",
+      "value": "Unit"
+    },
+    {
+      "name": "target",
+      "value": "Target"
+    },
+    {
+      "name": "target_type",
+      "value": "Target Type"
+    },
+    {
+      "name": "target_type_at_least",
+      "value": "At least"
+    },
+    {
+      "name": "target_type_at_most",
+      "value": "At most"
+    },
+    {
+      "name": "value",
+      "value": "Value"
+    },
+    {
+      "name": "example_question_boolean",
+      "value": "e.g. Did you exercise today?"
+    },
+    {
+      "name": "yes_or_no_short_example",
+      "value": "e.g. Exercise"
+    },
+    {
+      "name": "measurable_short_example",
+      "value": "e.g. Run"
+    },
+    {
+      "name": "measurable_question_example",
+      "value": "e.g. How many miles did you run today?"
+    },
+    {
+      "name": "measurable_units_example",
+      "value": "e.g. miles"
+    },
+    {
+      "name": "example_target",
+      "value": "e.g. 15"
+    },
+    {
+      "name": "example_notes",
+      "value": "(Optional)"
+    },
+    {
+      "name": "validation_cannot_be_blank",
+      "value": "Cannot be blank"
+    },
+    {
+      "name": "change_color",
+      "value": "Change color"
+    },
+    {
+      "name": "every_day",
+      "value": "Every day"
+    },
+    {
+      "name": "every_week",
+      "value": "Every week"
+    },
+    {
+      "name": "every_month",
+      "value": "Every month"
+    },
+    {
+      "name": "three_times_week",
+      "value": "3 times per week"
+    },
+    {
+      "name": "two_times_week",
+      "value": "2 times per week"
+    },
+    {
+      "name": "every_two_days",
+      "value": "Every 2 days"
+    },
+    {
+      "name": "overview",
+      "value": "Overview"
+    },
+    {
+      "name": "habit_strength",
+      "value": "Habit strength"
+    },
+    {
+      "name": "history",
+      "value": "History"
+    },
+    {
+      "name": "streaks",
+      "value": "Streaks"
+    },
+    {
+      "name": "best_streaks",
+      "value": "Best streaks"
+    },
+    {
+      "name": "score",
+      "value": "Score"
+    },
+    {
+      "name": "score_today",
+      "value": "Score today"
+    },
+    {
+      "name": "total",
+      "value": "Total"
+    },
+    {
+      "name": "day",
+      "value": "Day"
+    },
+    {
+      "name": "week",
+      "value": "Week"
+    },
+    {
+      "name": "month",
+      "value": "Month"
+    },
+    {
+      "name": "quarter",
+      "value": "Quarter"
+    },
+    {
+      "name": "year",
+      "value": "Year"
+    },
+    {
+      "name": "weekday_mon",
+      "value": "MON"
+    },
+    {
+      "name": "weekday_tue",
+      "value": "TUE"
+    },
+    {
+      "name": "weekday_wed",
+      "value": "WED"
+    },
+    {
+      "name": "weekday_thu",
+      "value": "THU"
+    },
+    {
+      "name": "weekday_fri",
+      "value": "FRI"
+    },
+    {
+      "name": "weekday_sat",
+      "value": "SAT"
+    },
+    {
+      "name": "weekday_sun",
+      "value": "SUN"
+    },
+    {
+      "name": "month_jan",
+      "value": "Jan"
+    },
+    {
+      "name": "month_feb",
+      "value": "Feb"
+    },
+    {
+      "name": "month_mar",
+      "value": "Mar"
+    },
+    {
+      "name": "month_apr",
+      "value": "Apr"
+    },
+    {
+      "name": "month_may",
+      "value": "May"
+    },
+    {
+      "name": "month_jun",
+      "value": "Jun"
+    },
+    {
+      "name": "month_jul",
+      "value": "Jul"
+    },
+    {
+      "name": "month_aug",
+      "value": "Aug"
+    },
+    {
+      "name": "month_sep",
+      "value": "Sep"
+    },
+    {
+      "name": "month_oct",
+      "value": "Oct"
+    },
+    {
+      "name": "month_nov",
+      "value": "Nov"
+    },
+    {
+      "name": "month_dec",
+      "value": "Dec"
+    },
+    {
+      "name": "could_not_save_entry",
+      "value": "Could not save the entry. Please try again."
+    },
+    {
+      "name": "validation_number",
+      "value": "Enter a valid number"
+    },
+    {
+      "name": "could_not_save",
+      "value": "Could not save. Please try again."
+    },
+    {
+      "name": "could_not_load",
+      "value": "Could not load the habit."
+    },
+    {
+      "name": "habit_not_found",
+      "value": "Habit deleted / not found"
+    },
+    {
+      "name": "showhabit_calendar",
+      "value": "Calendar"
+    },
+    {
+      "name": "showhabit_today",
+      "value": "Today"
+    },
+    {
+      "name": "showhabit_no_notes",
+      "value": "No notes"
+    },
+    {
+      "name": "showhabit_no_totals",
+      "value": "No entries yet"
+    },
+    {
+      "name": "showhabit_no_streaks",
+      "value": "No streaks yet"
+    },
+    {
+      "name": "showhabit_streak_days",
+      "value": "%d days"
+    },
+    {
+      "name": "x_times_per_week",
+      "value": "%d times per week"
+    },
+    {
+      "name": "x_times_per_month",
+      "value": "%d times per month"
+    },
+    {
+      "name": "x_times_per_y_days",
+      "value": "%d times in %d days"
+    },
+    {
+      "name": "every_x_days",
+      "value": "Every %d days"
+    },
+    {
+      "name": "select_weekdays",
+      "value": "Select weekdays"
+    },
+    {
+      "name": "any_day",
+      "value": "Any day of the week"
+    },
+    {
+      "name": "any_weekday",
+      "value": "Monday to Friday"
+    },
+    {
+      "name": "weekends",
+      "value": "Weekends"
+    },
+    {
+      "name": "weekday_monday",
+      "value": "Monday"
+    },
+    {
+      "name": "weekday_tuesday",
+      "value": "Tuesday"
+    },
+    {
+      "name": "weekday_wednesday",
+      "value": "Wednesday"
+    },
+    {
+      "name": "weekday_thursday",
+      "value": "Thursday"
+    },
+    {
+      "name": "weekday_friday",
+      "value": "Friday"
+    },
+    {
+      "name": "weekday_saturday",
+      "value": "Saturday"
+    },
+    {
+      "name": "weekday_sunday",
+      "value": "Sunday"
+    },
+    {
+      "name": "repeat",
+      "value": "Repeat"
+    },
+    {
+      "name": "remove_reminder",
+      "value": "Remove reminder"
+    },
+    {
+      "name": "reminder_days_count",
+      "value": "%d days a week"
+    },
+    {
+      "name": "color_swatch",
+      "value": "Color %d"
+    },
+    {
+      "name": "frequency_times_in",
+      "value": "times in"
+    },
+    {
+      "name": "frequency_days",
+      "value": "days"
+    },
+    {
+      "name": "frequency_example_num",
+      "value": "3"
+    },
+    {
+      "name": "frequency_example_den",
+      "value": "14"
+    },
+    {
+      "name": "title_Settings",
+      "value": "Settings"
+    },
+    {
+      "name": "permission_reason_publish_agent_reminder",
+      "value": "Schedules the reminder you set for each habit, so it rings at your chosen time even when the app is closed."
+    },
+    {
+      "name": "filter",
+      "value": "Filter"
+    },
+    {
+      "name": "hide_archived",
+      "value": "Hide archived"
+    },
+    {
+      "name": "hide_completed",
+      "value": "Hide completed"
+    },
+    {
+      "name": "sort",
+      "value": "Sort"
+    },
+    {
+      "name": "manually",
+      "value": "Manually"
+    },
+    {
+      "name": "by_name",
+      "value": "By name"
+    },
+    {
+      "name": "by_color",
+      "value": "By color"
+    },
+    {
+      "name": "by_score",
+      "value": "By score"
+    },
+    {
+      "name": "by_status",
+      "value": "By status"
+    },
+    {
+      "name": "night_mode",
+      "value": "Dark theme"
+    },
+    {
+      "name": "action_settings",
+      "value": "Settings"
+    },
+    {
+      "name": "archive",
+      "value": "Archive"
+    },
+    {
+      "name": "unarchive",
+      "value": "Unarchive"
+    },
+    {
+      "name": "archived",
+      "value": "Archived"
+    },
+    {
+      "name": "move_up",
+      "value": "Move up"
+    },
+    {
+      "name": "move_down",
+      "value": "Move down"
+    },
+    {
+      "name": "more_options",
+      "value": "More options"
+    },
+    {
+      "name": "done",
+      "value": "Done"
+    },
+    {
+      "name": "delete_habit_title",
+      "value": "Delete habit?"
+    },
+    {
+      "name": "delete_habits_title",
+      "value": "Delete habits?"
+    },
+    {
+      "name": "delete_habit_message",
+      "value": "The habit will be permanently deleted. This action cannot be undone."
+    },
+    {
+      "name": "delete_habits_message",
+      "value": "The habits will be permanently deleted. This action cannot be undone."
+    },
+    {
+      "name": "reminder_snooze",
+      "value": "Snooze"
+    },
+    {
+      "name": "reminder_close",
+      "value": "Close"
+    },
+    {
+      "name": "reminder_default_content",
+      "value": "Have you completed this habit today?"
+    },
+    {
+      "name": "could_not_schedule_reminders",
+      "value": "Could not schedule reminders."
+    },
+    {
+      "name": "hour",
+      "value": "Hour"
+    },
+    {
+      "name": "minute",
+      "value": "Minute"
+    },
+    {
+      "name": "interface_preferences",
+      "value": "Interface"
+    },
+    {
+      "name": "pref_toggle_title",
+      "value": "Toggle with short press"
+    },
+    {
+      "name": "pref_toggle_description",
+      "value": "Put checkmarks with a single tap instead of press-and-hold."
+    },
+    {
+      "name": "pref_midnight_delay_title",
+      "value": "Extend day a few hours past midnight"
+    },
+    {
+      "name": "pref_midnight_delay_description",
+      "value": "Wait until 3:00 AM to show a new day. Useful if you typically go to sleep after midnight. Requires app restart."
+    },
+    {
+      "name": "pref_skip_title",
+      "value": "Enable skip days"
+    },
+    {
+      "name": "pref_skip_description",
+      "value": "Toggle twice to add a skip instead of a checkmark. Skips keep your score unchanged and don't break your streak."
+    },
+    {
+      "name": "pref_unknown_title",
+      "value": "Show question marks for missing data"
+    },
+    {
+      "name": "pref_unknown_description",
+      "value": "Differentiate days without data from actual lapses. To enter a lapse, toggle twice."
+    },
+    {
+      "name": "reverse_days",
+      "value": "Reverse order of days"
+    },
+    {
+      "name": "reverse_days_description",
+      "value": "Show days in reverse order on the main screen."
+    },
+    {
+      "name": "use_pure_black",
+      "value": "Use pure black in dark theme"
+    },
+    {
+      "name": "pure_black_description",
+      "value": "Replaces gray backgrounds with pure black in dark theme. Reduces battery usage in phones with AMOLED display."
+    },
+    {
+      "name": "pref_animations_title",
+      "value": "Disable animations"
+    },
+    {
+      "name": "pref_animations_description",
+      "value": "Disable confetti animation after adding a checkmark."
+    },
+    {
+      "name": "first_day_of_the_week",
+      "value": "First day of the week"
+    },
+    {
+      "name": "customize_notification",
+      "value": "Customize notifications"
+    },
+    {
+      "name": "customize_notification_summary",
+      "value": "Change sound, vibration, light and other notification settings"
+    },
+    {
+      "name": "notification_allowed",
+      "value": "Notifications are allowed"
+    },
+    {
+      "name": "notification_blocked",
+      "value": "Notifications are blocked"
+    },
+    {
+      "name": "notification_allow_title",
+      "value": "Allow notifications"
+    },
+    {
+      "name": "notification_slot_title",
+      "value": "Reminder notifications"
+    },
+    {
+      "name": "notification_slot_description",
+      "value": "Post a notification when a habit reminder is due"
+    },
+    {
+      "name": "notification_system_settings_title",
+      "value": "System notification settings"
+    },
+    {
+      "name": "reminder_channel_description",
+      "value": "Habit reminders"
+    }
   ]
 }

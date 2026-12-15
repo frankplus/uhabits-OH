@@ -146,7 +146,8 @@ export class FrequencyRow {
   ratio: number = 0;
 }
 
-export function buildFrequency(habit: Habit, entries: Entry[]): FrequencyRow[] {
+/** The seven weekdays of the frequency chart, ordered from `firstWeekday` (0 Monday … 6 Sunday). */
+export function buildFrequency(habit: Habit, entries: Entry[], firstWeekday: number): FrequencyRow[] {
   const counts: number[] = [0, 0, 0, 0, 0, 0, 0];
   const computed = computedEntries(habit, entries);
   computed.forEach((entry: Entry) => {
@@ -171,10 +172,11 @@ export function buildFrequency(habit: Habit, entries: Entry[]): FrequencyRow[] {
   const monday = addDays(todayDay, -weekdayOf(todayDay));
   const rows: FrequencyRow[] = [];
   for (let index = 0; index < 7; index++) {
+    const weekday = (firstWeekday + index) % 7;
     const row = new FrequencyRow();
-    row.label = shortWeekday(addDays(monday, index));
-    row.count = `${counts[index]}`;
-    row.ratio = counts[index] / max;
+    row.label = shortWeekday(addDays(monday, weekday));
+    row.count = `${counts[weekday]}`;
+    row.ratio = counts[weekday] / max;
     rows.push(row);
   }
   return rows;

@@ -8,6 +8,7 @@ import { AppBar, ChoiceRow, ContentDialog, IconButton, Icons, Snackbar, TextFiel
 import { Habit } from '../model/Habit';
 import { Entry } from '../model/Entry';
 import { HabitStore } from '../model/HabitStore';
+import { SettingsStore } from '../model/SettingsStore';
 import { computedEntries, entryNotesAt, entryValueAt, NO, UNKNOWN, YES_MANUAL } from '../common/HabitMath';
 import { today } from '../common/DateUtils';
 import { formatNumber } from '../common/Palette';
@@ -33,6 +34,7 @@ import {
   FrequencyRow,
   StreakRow
 } from '../components/showhabit/ShowHabitCalendar';
+import { ShowHabitOverlays } from '../components/showhabit/ShowHabitOverlays';
 import {
   buildHistoryChart,
   buildOverview,
@@ -59,9 +61,12 @@ export struct ShowHabitPage {
   @Local streaks: StreakRow[] = [];
   @Local frequency: FrequencyRow[] = [];
   @Local scoreInterval: number = 1;
-  @Local historyInterval: number = 0;
+  @Local historyInterval: number = 1;
+  @Local firstWeekday: number = 0;
   @Local scorePickerShown: boolean = false;
   @Local historyPickerShown: boolean = false;
+  @Local menuShown: boolean = false;
+  @Local deleteShown: boolean = false;
   @Local errorMessage: ResourceStr = '';
   @Local checkDialogShown: boolean = false;
   @Local numberDialogShown: boolean = false;
@@ -69,7 +74,6 @@ export struct ShowHabitPage {
   @Local editValue: number = UNKNOWN;
   @Local editNote: string = '';
   @Local editNumber: string = '';
-  private intervalPicked: boolean = false;
   private store: HabitStore = HabitStore.getInstance();
 
   private async reload(): Promise<void> {
@@ -83,10 +87,10 @@ export struct ShowHabitPage {
       }
       const habit = await this.store.getHabit(id);
       const entries = await this.store.listEntries(habit.id);
-      if (!this.intervalPicked) {
-        this.historyInterval = habit.type === 1 ? 0 : 1;
-        this.intervalPicked = true;
-      }
+      const settings = await SettingsStore.getInstance().get();
+      this.firstWeekday = settings.firstWeekday;
+      this.scoreInterval = settings.scoreInterval;
+      this.historyInterval = habit.type === 1 ? settings.historyNumInterval : settings.historyBoolInterval;
       this.overview = buildOverview(habit, entries);
       this.target = buildTarget(habit, entries);
       this.scoreChart = buildScoreChart(habit, entries, this.scoreInterval);
@@ -94,7 +98,7 @@ export struct ShowHabitPage {
       this.calendar = buildCalendar(habit, entries);
       this.notes = buildNotes(habit, entries);
       this.streaks = buildStreaks(habit, entries);
-      this.frequency = buildFrequency(habit, entries);
+      this.frequency = buildFrequency(habit, entries, this.firstWeekday);
       this.habit = habit;
       this.entries = entries;
       this.found = true;
@@ -132,16 +136,38 @@ export struct ShowHabitPage {
     }
   }
 
-  private setScoreInterval(index: number): void {
+  private async setScoreInterval(index: number): Promise<void> {
     this.scoreInterval = index;
     this.scorePickerShown = false;
     this.scoreChart = buildScoreChart(this.habit, this.entries, index);
+    try {
+      await SettingsStore.getInstance().setScoreInterval(index);
+    } catch (err) {
+      this.errorMessage = $r('app.string.could_not_save');
+    }
   }
 
-  private setHistoryInterval(index: number): void {
+  private async setHistoryInterval(index: number): Promise<void> {
     this.historyInterval = index;
     this.historyPickerShown = false;
     this.historyChart = buildHistoryChart(this.habit, this.entries, index);
+    try {
+      await SettingsStore.getInstance().setHistoryInterval(this.habit.type, index);
+    } catch (err) {
+      this.errorMessage = $r('app.string.could_not_save');
+    }
+  }
+
+  /** Delete the habit, then leave the screen: the list reloads itself and shows its empty state. */
+  private async deleteHabit(): Promise<void> {
+    this.deleteShown = false;
+    this.errorMessage = '';
+    try {
+      await this.store.deleteHabits([this.habit.id]);
+      this.pathStack.pop();
+    } catch (err) {
+      this.errorMessage = $r('app.string.could_not_save');
+    }
   }
 
   private openDay(day: number): void {
@@ -198,6 +224,9 @@ export struct ShowHabitPage {
       IconButton({ symbol: Icons.edit, label: $r('app.string.edit'), eid: 'edit_habit', onTap: () => {
         this.openEditHabit();
       } })
+      IconButton({ symbol: Icons.more, label: $r('app.string.more_options'), eid: 'habit_detail_menu', onTap: () => {
+        this.menuShown = true;
+      } })
     }
   }
 
@@ -252,9 +281,11 @@ export struct ShowHabitPage {
   @Builder
   historyIntervals() {
     Column({ space: Space.s }) {
-      ChoiceRow({ title: $r('app.string.day'), selected: this.historyInterval === 0, eid: 'history_interval_day', onTap: () => {
-        this.setHistoryInterval(0);
-      } })
+      if (this.habit.type === 1) {
+        ChoiceRow({ title: $r('app.string.day'), selected: this.historyInterval === 0, eid: 'history_interval_day', onTap: () => {
+          this.setHistoryInterval(0);
+        } })
+      }
       ChoiceRow({ title: $r('app.string.week'), selected: this.historyInterval === 1, eid: 'history_interval_week', onTap: () => {
         this.setHistoryInterval(1);
       } })
@@ -375,6 +406,17 @@ export struct ShowHabitPage {
           eid: 'history_interval_dialog',
           content: () => { this.historyIntervals(); },
           onClose: () => this.historyPickerShown = false
+        })
+        ShowHabitOverlays({
+          menuShown: this.menuShown,
+          deleteShown: this.deleteShown,
+          onCloseMenu: () => this.menuShown = false,
+          onOpenDelete: () => {
+            this.menuShown = false;
+            this.deleteShown = true;
+          },
+          onConfirmDelete: () => this.deleteHabit(),
+          onCancelDelete: () => this.deleteShown = false
         })
         if (this.errorMessage !== '') {
           Snackbar({ message: this.errorMessage, eid: 'show_habit_error', lifted: false })

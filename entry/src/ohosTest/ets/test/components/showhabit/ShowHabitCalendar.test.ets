@@ -137,7 +137,7 @@ export default function showHabitCalendarTest() {
     })
 
     it('frequencyWithoutEntriesIsSevenEmptyColumns', 0, () => {
-      const rows = buildFrequency(habit(), []);
+      const rows = buildFrequency(habit(), [], 0);
       expect(rows.length).assertEqual(7);
       for (let index = 0; index < rows.length; index++) {
         expect(rows[index].count).assertEqual('0');
@@ -148,7 +148,7 @@ export default function showHabitCalendarTest() {
     it('frequencyCountsFixedDaysOnTheirWeekday', 0, () => {
       const first = dayFromParts(2026, 11, 15);
       const second = dayFromParts(2026, 11, 22);
-      const rows = buildFrequency(habit(), [entry(first, YES_MANUAL), entry(second, YES_MANUAL)]);
+      const rows = buildFrequency(habit(), [entry(first, YES_MANUAL), entry(second, YES_MANUAL)], 0);
       expect(rows.length).assertEqual(7);
       const expected = weekdayOf(first);
       for (let index = 0; index < rows.length; index++) {
@@ -160,6 +160,17 @@ export default function showHabitCalendarTest() {
           expect(rows[index].ratio).assertEqual(0);
         }
       }
+    })
+
+    it('frequencyStartsAtTheChosenFirstWeekday', 0, () => {
+      // 2026-12-15 is a Tuesday: one column in a Monday-first week, two in a Sunday-first one.
+      const day = dayFromParts(2026, 11, 15);
+      const mondayFirst = buildFrequency(habit(), [entry(day, YES_MANUAL)], 0);
+      expect(mondayFirst[1].count).assertEqual('1');
+      expect(mondayFirst[0].count).assertEqual('0');
+      const sundayFirst = buildFrequency(habit(), [entry(day, YES_MANUAL)], 6);
+      expect(sundayFirst[2].count).assertEqual('1');
+      expect(sundayFirst[0].count).assertEqual('0');
     })
 
     it('notesListIsNewestFirstAndOnlyNewestHasTheScreenId', 0, () => {

@@ -259,15 +259,16 @@ export struct ShowHabitFrequencyCard {
         .color($r('app.color.ShowHabit_chart_axis'))
         .margin({ left: Space.l, right: Space.l })
       Row() {
-        ForEach(this.rows, (row: FrequencyRow) => {
+        ForEach(this.rows, (row: FrequencyRow, index: number) => {
           Text(row.label)
+            .id(`frequency_day_${index}`)
             .fontSize(Type.caption)
             .fontColor(AppColors.textSecondary)
             .layoutWeight(1)
             .textAlign(TextAlign.Center)
             .maxLines(1)
             .constraintSize({ minHeight: 16 })
-        }, (row: FrequencyRow) => `${row.label}_${row.count}`)
+        }, (row: FrequencyRow, index: number) => `${index}_${row.label}_${row.count}`)
       }
       .width('100%')
       .padding({ left: Space.l, right: Space.l, top: Space.xs, bottom: Space.m })

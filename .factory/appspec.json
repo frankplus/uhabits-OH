@@ -18,25 +18,86 @@
     {
       "name": "HabitList",
       "title": "Habits",
-      "purpose": "The active habits with their score rings and five recent days. Add a habit, open one, toggle or edit daily entries, and long-press a habit to select it for editing.",
+      "purpose": "The active habits with their score rings and five recent days. Tap a checkmark to open its sheet or press and hold to toggle it, open a habit for its detail, long-press a row to select it for edit, color, reorder, archive or delete, and use the overflow menu to filter and sort the list, toggle the dark theme and open Settings.",
       "home": true,
-      "source": {"component": "org.isoron.uhabits.MainActivity", "states": ["s02", "s03", "s04", "s09", "s10", "s23"]},
-      "mustShow": ["id=add_habit", "id=empty_state"]
+      "source": {
+        "component": "org.isoron.uhabits.MainActivity",
+        "states": [
+          "s02",
+          "s03",
+          "s04",
+          "s05",
+          "s06",
+          "s09",
+          "s10",
+          "s13",
+          "s14",
+          "s23"
+        ]
+      },
+      "mustShow": [
+        "id=add_habit",
+        "id=open_menu",
+        "id=empty_state"
+      ]
     },
     {
       "name": "EditHabit",
       "title": "Create habit",
-      "purpose": "Create or edit a yes/no or measurable habit with name, question, notes, color, frequency, reminder fields, and measurable unit and target.",
-      "source": {"component": "org.isoron.uhabits.activities.habits.edit.EditHabitActivity", "states": ["s11", "s12", "s18", "s22", "s24", "s25", "s26"]},
-      "mustShow": ["id=habit_name", "id=habit_question", "id=habit_color", "id=save_habit"]
+      "purpose": "Create or edit a yes/no or measurable habit with name, question, notes, color, frequency, a reminder time and its weekdays, and measurable unit and target.",
+      "source": {
+        "component": "org.isoron.uhabits.activities.habits.edit.EditHabitActivity",
+        "states": [
+          "s11",
+          "s12",
+          "s18",
+          "s22",
+          "s24",
+          "s25",
+          "s26"
+        ]
+      },
+      "mustShow": [
+        "id=habit_name",
+        "id=habit_question",
+        "id=habit_color",
+        "id=save_habit"
+      ]
     },
     {
       "name": "ShowHabit",
       "title": "Habit detail",
-      "purpose": "One habit's overview, notes, target, best streaks, habit strength, frequency, editable history and grouped totals.",
+      "purpose": "One habit's overview, notes, target, its Score and History charts with their interval pickers, calendar, best streaks, frequency and grouped totals, with edit and delete in the overflow menu.",
       "param": "habit id (number as a string)",
-      "source": {"component": "org.isoron.uhabits.activities.habits.show.ShowHabitActivity", "states": ["s07", "s08", "s19", "s20"]},
-      "mustShow": ["id=overview_card", "id=habit_strength_card"]
+      "source": {
+        "component": "org.isoron.uhabits.activities.habits.show.ShowHabitActivity",
+        "states": [
+          "s07",
+          "s08"
+        ]
+      },
+      "mustShow": [
+        "id=overview_card",
+        "id=habit_strength_card"
+      ]
+    },
+    {
+      "name": "Settings",
+      "title": "Settings",
+      "purpose": "Every preference as native list rows: what a tap on a checkmark means, how the calendar reads, the theme, and the reminder notification controls. Sections: Interface and Reminders only; the database, troubleshooting, links and development sections belong to later slices and their entries are left out.",
+      "source": {
+        "component": "org.isoron.uhabits.activities.settings.SettingsActivity",
+        "states": [
+          "s15"
+        ]
+      },
+      "mustShow": [
+        "id=settings_list",
+        "id=settings_title",
+        "id=pref_short_toggle",
+        "id=pref_skip_enabled",
+        "id=pref_unknown_enabled"
+      ]
     }
   ],
   "routes": [
@@ -44,14 +105,24 @@
       "from": "HabitList",
       "to": "EditHabit",
       "trigger": "id=habit_type_yes_no",
-      "setup": [{"action": "click", "selector": "id=add_habit"}],
+      "setup": [
+        {
+          "action": "click",
+          "selector": "id=add_habit"
+        }
+      ],
       "param": "new:0 (new yes/no habit)"
     },
     {
       "from": "HabitList",
       "to": "EditHabit",
       "trigger": "id=habit_type_measurable",
-      "setup": [{"action": "click", "selector": "id=add_habit"}],
+      "setup": [
+        {
+          "action": "click",
+          "selector": "id=add_habit"
+        }
+      ],
       "param": "new:1 (new measurable habit)"
     },
     {
@@ -59,11 +130,29 @@
       "to": "ShowHabit",
       "trigger": "id=habit_name_0",
       "setup": [
-        {"action": "click", "selector": "id=add_habit"},
-        {"action": "click", "selector": "id=habit_type_yes_no"},
-        {"action": "inputText", "selector": "id=habit_name", "text": "Exercise"},
-        {"action": "inputText", "selector": "id=habit_question", "text": "Did you exercise today?"},
-        {"action": "click", "selector": "id=save_habit", "expect": "id=habit_name_0"}
+        {
+          "action": "click",
+          "selector": "id=add_habit"
+        },
+        {
+          "action": "click",
+          "selector": "id=habit_type_yes_no"
+        },
+        {
+          "action": "inputText",
+          "selector": "id=habit_name",
+          "text": "Exercise"
+        },
+        {
+          "action": "inputText",
+          "selector": "id=habit_question",
+          "text": "Did you exercise today?"
+        },
+        {
+          "action": "click",
+          "selector": "id=save_habit",
+          "expect": "id=habit_name_0"
+        }
       ],
       "param": "first habit id"
     },
@@ -72,6 +161,18 @@
       "to": "EditHabit",
       "trigger": "id=edit_habit",
       "param": "current habit id"
+    },
+    {
+      "from": "HabitList",
+      "to": "Settings",
+      "trigger": "id=menu_settings",
+      "setup": [
+        {
+          "action": "click",
+          "selector": "id=open_menu"
+        }
+      ],
+      "param": "none (every preference is read and written on the device)"
     }
   ],
   "entities": [
@@ -79,34 +180,208 @@
       "name": "Habit",
       "persistence": "rdb",
       "fields": [
-        {"name": "id", "type": "number", "default": 0},
-        {"name": "uuid", "type": "string", "default": ""},
-        {"name": "name", "type": "string", "default": ""},
-        {"name": "question", "type": "string", "default": ""},
-        {"name": "description", "type": "string", "default": ""},
-        {"name": "type", "type": "number", "default": 0},
-        {"name": "color", "type": "number", "default": 11},
-        {"name": "freqNum", "type": "number", "default": 1},
-        {"name": "freqDen", "type": "number", "default": 1},
-        {"name": "targetValue", "type": "number", "default": 0},
-        {"name": "targetType", "type": "number", "default": 0},
-        {"name": "unit", "type": "string", "default": ""},
-        {"name": "reminderHour", "type": "number", "default": -1},
-        {"name": "reminderMinute", "type": "number", "default": -1},
-        {"name": "reminderDays", "type": "number", "default": 127},
-        {"name": "archived", "type": "boolean", "default": false},
-        {"name": "position", "type": "number", "default": 0}
+        {
+          "name": "id",
+          "type": "number",
+          "default": 0
+        },
+        {
+          "name": "uuid",
+          "type": "string",
+          "default": ""
+        },
+        {
+          "name": "name",
+          "type": "string",
+          "default": ""
+        },
+        {
+          "name": "question",
+          "type": "string",
+          "default": ""
+        },
+        {
+          "name": "description",
+          "type": "string",
+          "default": ""
+        },
+        {
+          "name": "type",
+          "type": "number",
+          "default": 0
+        },
+        {
+          "name": "color",
+          "type": "number",
+          "default": 11
+        },
+        {
+          "name": "freqNum",
+          "type": "number",
+          "default": 1
+        },
+        {
+          "name": "freqDen",
+          "type": "number",
+          "default": 1
+        },
+        {
+          "name": "targetValue",
+          "type": "number",
+          "default": 0
+        },
+        {
+          "name": "targetType",
+          "type": "number",
+          "default": 0
+        },
+        {
+          "name": "unit",
+          "type": "string",
+          "default": ""
+        },
+        {
+          "name": "reminderHour",
+          "type": "number",
+          "default": -1
+        },
+        {
+          "name": "reminderMinute",
+          "type": "number",
+          "default": -1
+        },
+        {
+          "name": "reminderDays",
+          "type": "number",
+          "default": 127
+        },
+        {
+          "name": "archived",
+          "type": "boolean",
+          "default": false
+        },
+        {
+          "name": "position",
+          "type": "number",
+          "default": 0
+        }
       ]
     },
     {
       "name": "Entry",
       "persistence": "rdb",
       "fields": [
-        {"name": "id", "type": "number", "default": 0},
-        {"name": "habitId", "type": "number", "default": 0},
-        {"name": "day", "type": "number", "default": 0},
-        {"name": "value", "type": "number", "default": -1},
-        {"name": "notes", "type": "string", "default": ""}
+        {
+          "name": "id",
+          "type": "number",
+          "default": 0
+        },
+        {
+          "name": "habitId",
+          "type": "number",
+          "default": 0
+        },
+        {
+          "name": "day",
+          "type": "number",
+          "default": 0
+        },
+        {
+          "name": "value",
+          "type": "number",
+          "default": -1
+        },
+        {
+          "name": "notes",
+          "type": "string",
+          "default": ""
+        }
+      ]
+    },
+    {
+      "name": "Settings",
+      "persistence": "preferences",
+      "fields": [
+        {
+          "name": "shortToggle",
+          "type": "boolean",
+          "default": false
+        },
+        {
+          "name": "skipEnabled",
+          "type": "boolean",
+          "default": false
+        },
+        {
+          "name": "unknownEnabled",
+          "type": "boolean",
+          "default": false
+        },
+        {
+          "name": "reverseOrder",
+          "type": "boolean",
+          "default": false
+        },
+        {
+          "name": "firstWeekday",
+          "type": "number",
+          "default": 0
+        },
+        {
+          "name": "midnightDelayHours",
+          "type": "number",
+          "default": 0
+        },
+        {
+          "name": "pureBlack",
+          "type": "boolean",
+          "default": false
+        },
+        {
+          "name": "theme",
+          "type": "string",
+          "default": "light"
+        },
+        {
+          "name": "disableAnimation",
+          "type": "boolean",
+          "default": false
+        },
+        {
+          "name": "showArchived",
+          "type": "boolean",
+          "default": false
+        },
+        {
+          "name": "showCompleted",
+          "type": "boolean",
+          "default": true
+        },
+        {
+          "name": "sortOrder",
+          "type": "string",
+          "default": "manual"
+        },
+        {
+          "name": "sortAscending",
+          "type": "boolean",
+          "default": true
+        },
+        {
+          "name": "scoreInterval",
+          "type": "number",
+          "default": 1
+        },
+        {
+          "name": "historyBoolInterval",
+          "type": "number",
+          "default": 1
+        },
+        {
+          "name": "historyNumInterval",
+          "type": "number",
+          "default": 0
+        }
       ]
     }
   ],
@@ -115,19 +390,231 @@
       "name": "HabitStore",
       "purpose": "Relational persistence and queries for habits and their daily entries.",
       "methods": [
-        {"name": "listHabits", "params": [], "returns": "Promise<Habit[]>", "does": "List every habit in manual position order."},
-        {"name": "getHabit", "params": [{"name": "id", "type": "number"}], "returns": "Promise<Habit>", "does": "Return one habit or reject when it is not found."},
-        {"name": "saveHabit", "params": [{"name": "habit", "type": "Habit"}], "returns": "Promise<number>", "does": "Insert or update a habit and return its persistent id."},
-        {"name": "deleteHabits", "params": [{"name": "ids", "type": "number[]"}], "returns": "Promise<void>", "does": "Delete habits and all of their entries."},
-        {"name": "setArchived", "params": [{"name": "ids", "type": "number[]"}, {"name": "archived", "type": "boolean"}], "returns": "Promise<void>", "does": "Archive or unarchive habits without deleting their history."},
-        {"name": "setColor", "params": [{"name": "ids", "type": "number[]"}, {"name": "color", "type": "number"}], "returns": "Promise<void>", "does": "Change the palette color of several habits."},
-        {"name": "moveHabit", "params": [{"name": "id", "type": "number"}, {"name": "targetId", "type": "number"}], "returns": "Promise<void>", "does": "Move a habit to another habit's manual position."},
-        {"name": "listEntries", "params": [{"name": "habitId", "type": "number"}], "returns": "Promise<Entry[]>", "does": "List one habit's entries, newest civil day first."},
-        {"name": "setEntry", "params": [{"name": "habitId", "type": "number"}, {"name": "day", "type": "number"}, {"name": "value", "type": "number"}, {"name": "notes", "type": "string"}], "returns": "Promise<void>", "does": "Insert or replace one daily value and note."}
+        {
+          "name": "listHabits",
+          "params": [],
+          "returns": "Promise<Habit[]>",
+          "does": "List every habit in manual position order."
+        },
+        {
+          "name": "getHabit",
+          "params": [
+            {
+              "name": "id",
+              "type": "number"
+            }
+          ],
+          "returns": "Promise<Habit>",
+          "does": "Return one habit or reject when it is not found."
+        },
+        {
+          "name": "saveHabit",
+          "params": [
+            {
+              "name": "habit",
+              "type": "Habit"
+            }
+          ],
+          "returns": "Promise<number>",
+          "does": "Insert or update a habit and return its persistent id."
+        },
+        {
+          "name": "deleteHabits",
+          "params": [
+            {
+              "name": "ids",
+              "type": "number[]"
+            }
+          ],
+          "returns": "Promise<void>",
+          "does": "Delete habits and all of their entries."
+        },
+        {
+          "name": "setArchived",
+          "params": [
+            {
+              "name": "ids",
+              "type": "number[]"
+            },
+            {
+              "name": "archived",
+              "type": "boolean"
+            }
+          ],
+          "returns": "Promise<void>",
+          "does": "Archive or unarchive habits without deleting their history."
+        },
+        {
+          "name": "setColor",
+          "params": [
+            {
+              "name": "ids",
+              "type": "number[]"
+            },
+            {
+              "name": "color",
+              "type": "number"
+            }
+          ],
+          "returns": "Promise<void>",
+          "does": "Change the palette color of several habits."
+        },
+        {
+          "name": "moveHabit",
+          "params": [
+            {
+              "name": "id",
+              "type": "number"
+            },
+            {
+              "name": "targetId",
+              "type": "number"
+            }
+          ],
+          "returns": "Promise<void>",
+          "does": "Move a habit to another habit's manual position."
+        },
+        {
+          "name": "listEntries",
+          "params": [
+            {
+              "name": "habitId",
+              "type": "number"
+            }
+          ],
+          "returns": "Promise<Entry[]>",
+          "does": "List one habit's entries, newest civil day first."
+        },
+        {
+          "name": "setEntry",
+          "params": [
+            {
+              "name": "habitId",
+              "type": "number"
+            },
+            {
+              "name": "day",
+              "type": "number"
+            },
+            {
+              "name": "value",
+              "type": "number"
+            },
+            {
+              "name": "notes",
+              "type": "string"
+            }
+          ],
+          "returns": "Promise<void>",
+          "does": "Insert or replace one daily value and note."
+        }
+      ]
+    },
+    {
+      "name": "SettingsStore",
+      "purpose": "The preferences layer: every setting the list, the form and the Settings screen read, kept in @ohos.data.preferences so it survives a relaunch.",
+      "methods": [
+        {
+          "name": "get",
+          "params": [],
+          "returns": "Promise<Settings>",
+          "does": "Read every preference and fill in the defaults for keys never written; resolve before the first list is built."
+        },
+        {
+          "name": "save",
+          "params": [
+            {
+              "name": "settings",
+              "type": "Settings"
+            }
+          ],
+          "returns": "Promise<void>",
+          "does": "Write every field and flush; resolve once committed, so the next screen reads the same values."
+        },
+        {
+          "name": "setSortOrder",
+          "params": [
+            {
+              "name": "order",
+              "type": "string"
+            },
+            {
+              "name": "ascending",
+              "type": "boolean"
+            }
+          ],
+          "returns": "Promise<void>",
+          "does": "Write only the list order and its direction, the way the overflow menu's Sort does, and leave the other preferences alone."
+        },
+        {
+          "name": "setScoreInterval",
+          "params": [
+            {
+              "name": "index",
+              "type": "number"
+            }
+          ],
+          "returns": "Promise<void>",
+          "does": "Write the score chart's interval (0 day, 1 week, 2 month, 3 quarter, 4 year) and flush, so the next open of any habit's detail restores it."
+        },
+        {
+          "name": "setHistoryInterval",
+          "params": [
+            {
+              "name": "habitType",
+              "type": "number"
+            },
+            {
+              "name": "index",
+              "type": "number"
+            }
+          ],
+          "returns": "Promise<void>",
+          "does": "Write the history chart's interval into historyBoolInterval when the habit is yes/no (habitType 0) and into historyNumInterval when it is measurable (habitType 1), then flush: the two habit types keep their own choice, as the original's two pickers do."
+        }
+      ]
+    },
+    {
+      "name": "ReminderStore",
+      "purpose": "The reminder layer over @ohos.reminderAgentManager: one recurring alarm reminder per habit with a reminder, rebuilt when the app starts, and a registry the app can inspect.",
+      "methods": [
+        {
+          "name": "publish",
+          "params": [
+            {
+              "name": "habit",
+              "type": "Habit"
+            }
+          ],
+          "returns": "Promise<number>",
+          "does": "Cancel the habit's previous reminder, then publish one ReminderRequestAlarm: hour/minute from the habit, daysOfWeek from its weekday mask, slotType a dedicated REMINDER slot, title the habit name, content its question (or 'Have you completed this habit today?'), actionButton SNOOZE and CLOSE only, snoozeTimes 2 at a 10 minute interval, tapDismissed true, and a wantAgent back to EntryAbility carrying habitId and entry 'toggle' (yes/no) or 'enter' (measurable). Write the request to files/reminders.json and log it as `ReminderScheduler publish habit=<id> reminder=<id> hour=<h> minute=<m> days=<mask> slot=<slot> buttons=SNOOZE,CLOSE snoozeTimes=<n> interval=<s> tapDismissed=true want=org.isoron.uhabits/EntryAbility entry=<toggle|enter> title=<name> content=<question>`; resolve with the agent's reminder id. Stop and log `ReminderScheduler limit reached count=30` above the platform's 30 simultaneous agent reminders."
+        },
+        {
+          "name": "cancel",
+          "params": [
+            {
+              "name": "habitId",
+              "type": "number"
+            }
+          ],
+          "returns": "Promise<void>",
+          "does": "Cancel every reminder published for the habit, drop it from files/reminders.json, and log `ReminderScheduler cancel habit=<id>`."
+        },
+        {
+          "name": "reconcileAll",
+          "params": [],
+          "returns": "Promise<number>",
+          "does": "Called from EntryAbility.onCreate: cancel every reminder this app published, publish one per active habit that has a reminder, rewrite files/reminders.json, log `ReminderScheduler reconcile count=<n>`, and resolve with how many were published."
+        }
       ]
     }
   ],
-  "permissions": [],
+  "permissions": [
+    {
+      "name": "ohos.permission.PUBLISH_AGENT_REMINDER",
+      "reason": "Schedules the reminder you set for each habit, so it rings at your chosen time even when the app is closed."
+    }
+  ],
   "fPoints": [
     {
       "id": "F1",
@@ -135,9 +622,19 @@
       "description": "The empty list explains that there are no active habits and Add habit offers both original habit types.",
       "feature": "habit-list",
       "steps": [
-        {"action": "wait", "selector": "id=empty_state"},
-        {"action": "click", "selector": "id=add_habit", "expect": "id=habit_type_yes_no"},
-        {"action": "wait", "selector": "id=habit_type_measurable"}
+        {
+          "action": "wait",
+          "selector": "id=empty_state"
+        },
+        {
+          "action": "click",
+          "selector": "id=add_habit",
+          "expect": "id=habit_type_yes_no"
+        },
+        {
+          "action": "wait",
+          "selector": "id=habit_type_measurable"
+        }
       ]
     },
     {
@@ -145,14 +642,39 @@
       "screen": "EditHabit",
       "description": "Create a yes/no habit with its name, question, notes and palette color.",
       "feature": "create-edit-habit",
-      "parts": ["menu:list_habits/actionCreateHabit"],
+      "parts": [
+        "menu:list_habits/actionCreateHabit"
+      ],
       "steps": [
-        {"action": "inputText", "selector": "id=habit_name", "text": "Exercise"},
-        {"action": "inputText", "selector": "id=habit_question", "text": "Did you exercise today?"},
-        {"action": "inputText", "selector": "id=habit_notes", "text": "Morning workout"},
-        {"action": "click", "selector": "id=habit_color", "expect": "id=color_picker"},
-        {"action": "click", "selector": "id=color_8"},
-        {"action": "click", "selector": "id=save_habit", "expect": "id=habit_name_0,text=Exercise"}
+        {
+          "action": "inputText",
+          "selector": "id=habit_name",
+          "text": "Exercise"
+        },
+        {
+          "action": "inputText",
+          "selector": "id=habit_question",
+          "text": "Did you exercise today?"
+        },
+        {
+          "action": "inputText",
+          "selector": "id=habit_notes",
+          "text": "Morning workout"
+        },
+        {
+          "action": "click",
+          "selector": "id=habit_color",
+          "expect": "id=color_picker"
+        },
+        {
+          "action": "click",
+          "selector": "id=color_8"
+        },
+        {
+          "action": "click",
+          "selector": "id=save_habit",
+          "expect": "id=habit_name_0,text=Exercise"
+        }
       ]
     },
     {
@@ -161,13 +683,38 @@
       "description": "Create a measurable habit with a unit and an at-least target.",
       "feature": "measurable-habits",
       "steps": [
-        {"action": "click", "selector": "id=add_habit"},
-        {"action": "click", "selector": "id=habit_type_measurable"},
-        {"action": "inputText", "selector": "id=habit_name", "text": "Run"},
-        {"action": "inputText", "selector": "id=habit_unit", "text": "km"},
-        {"action": "inputText", "selector": "id=habit_target", "text": "5"},
-        {"action": "click", "selector": "id=save_habit", "expect": "id=habit_name_0,text=Run"},
-        {"action": "wait", "selector": "id=habit_value_0_0"}
+        {
+          "action": "click",
+          "selector": "id=add_habit"
+        },
+        {
+          "action": "click",
+          "selector": "id=habit_type_measurable"
+        },
+        {
+          "action": "inputText",
+          "selector": "id=habit_name",
+          "text": "Run"
+        },
+        {
+          "action": "inputText",
+          "selector": "id=habit_unit",
+          "text": "km"
+        },
+        {
+          "action": "inputText",
+          "selector": "id=habit_target",
+          "text": "5"
+        },
+        {
+          "action": "click",
+          "selector": "id=save_habit",
+          "expect": "id=habit_name_0,text=Run"
+        },
+        {
+          "action": "wait",
+          "selector": "id=habit_value_0_0"
+        }
       ]
     },
     {
@@ -176,7 +723,11 @@
       "description": "A blank habit name is rejected with the original validation message.",
       "feature": "create-edit-habit",
       "steps": [
-        {"action": "click", "selector": "id=save_habit", "expect": "id=habit_name_error,text=Cannot be blank"}
+        {
+          "action": "click",
+          "selector": "id=save_habit",
+          "expect": "id=habit_name_error,text=Cannot be blank"
+        }
       ]
     },
     {
@@ -184,11 +735,26 @@
       "screen": "ShowHabit",
       "description": "Edit from the habit detail screen and return to the updated habit.",
       "feature": "create-edit-habit",
-      "parts": ["menu:show_habit/action_edit_habit"],
+      "parts": [
+        "menu:show_habit/action_edit_habit"
+      ],
       "steps": [
-        {"action": "click", "selector": "id=edit_habit", "expect": "id=habit_name"},
-        {"action": "inputText", "selector": "id=habit_name", "text": "Morning exercise", "clear": true},
-        {"action": "click", "selector": "id=save_habit", "expect": "id=detail_title,text=Morning exercise"}
+        {
+          "action": "click",
+          "selector": "id=edit_habit",
+          "expect": "id=habit_name"
+        },
+        {
+          "action": "inputText",
+          "selector": "id=habit_name",
+          "text": "Morning exercise",
+          "clear": true
+        },
+        {
+          "action": "click",
+          "selector": "id=save_habit",
+          "expect": "id=detail_title,text=Morning exercise"
+        }
       ]
     },
     {
@@ -196,16 +762,48 @@
       "screen": "HabitList",
       "description": "Long-press selects a habit and the selection bar edits it.",
       "feature": "create-edit-habit",
-      "parts": ["menu:list_habits_selection/action_edit_habit"],
+      "parts": [
+        "menu:list_habits_selection/action_edit_habit"
+      ],
       "steps": [
-        {"action": "click", "selector": "id=add_habit"},
-        {"action": "click", "selector": "id=habit_type_yes_no"},
-        {"action": "inputText", "selector": "id=habit_name", "text": "Meditate"},
-        {"action": "click", "selector": "id=save_habit"},
-        {"action": "longClick", "selector": "id=habit_row_0", "expect": "id=selection_count,text=1"},
-        {"action": "click", "selector": "id=selection_edit", "expect": "id=habit_name"},
-        {"action": "inputText", "selector": "id=habit_name", "text": "Evening meditation", "clear": true},
-        {"action": "click", "selector": "id=save_habit", "expect": "id=habit_name_0,text=Evening meditation"}
+        {
+          "action": "click",
+          "selector": "id=add_habit"
+        },
+        {
+          "action": "click",
+          "selector": "id=habit_type_yes_no"
+        },
+        {
+          "action": "inputText",
+          "selector": "id=habit_name",
+          "text": "Meditate"
+        },
+        {
+          "action": "click",
+          "selector": "id=save_habit"
+        },
+        {
+          "action": "longClick",
+          "selector": "id=habit_row_0",
+          "expect": "id=selection_count,text=1"
+        },
+        {
+          "action": "click",
+          "selector": "id=selection_edit",
+          "expect": "id=habit_name"
+        },
+        {
+          "action": "inputText",
+          "selector": "id=habit_name",
+          "text": "Evening meditation",
+          "clear": true
+        },
+        {
+          "action": "click",
+          "selector": "id=save_habit",
+          "expect": "id=habit_name_0,text=Evening meditation"
+        }
       ]
     },
     {
@@ -214,16 +812,51 @@
       "description": "The checkmark dialog records Yes and a daily note, and a long press toggles the day back to No.",
       "feature": "check-a-day",
       "steps": [
-        {"action": "click", "selector": "id=add_habit"},
-        {"action": "click", "selector": "id=habit_type_yes_no"},
-        {"action": "inputText", "selector": "id=habit_name", "text": "Read"},
-        {"action": "click", "selector": "id=save_habit"},
-        {"action": "click", "selector": "id=habit_check_0_0", "expect": "id=checkmark_dialog"},
-        {"action": "click", "selector": "id=entry_yes"},
-        {"action": "inputText", "selector": "id=entry_note", "text": "Twenty pages"},
-        {"action": "click", "selector": "id=save_entry", "expect": "id=habit_check_0_0,text=✓"},
-        {"action": "wait", "selector": "id=entry_note_0_0"},
-        {"action": "longClick", "selector": "id=habit_check_0_0", "expect": "id=habit_check_0_0,text=×"}
+        {
+          "action": "click",
+          "selector": "id=add_habit"
+        },
+        {
+          "action": "click",
+          "selector": "id=habit_type_yes_no"
+        },
+        {
+          "action": "inputText",
+          "selector": "id=habit_name",
+          "text": "Read"
+        },
+        {
+          "action": "click",
+          "selector": "id=save_habit"
+        },
+        {
+          "action": "click",
+          "selector": "id=habit_check_0_0",
+          "expect": "id=checkmark_dialog"
+        },
+        {
+          "action": "click",
+          "selector": "id=entry_yes"
+        },
+        {
+          "action": "inputText",
+          "selector": "id=entry_note",
+          "text": "Twenty pages"
+        },
+        {
+          "action": "click",
+          "selector": "id=save_entry",
+          "expect": "id=habit_check_0_0,text=\u2713"
+        },
+        {
+          "action": "wait",
+          "selector": "id=entry_note_0_0"
+        },
+        {
+          "action": "longClick",
+          "selector": "id=habit_check_0_0",
+          "expect": "id=habit_check_0_0,text=\u00d7"
+        }
       ]
     },
     {
@@ -232,17 +865,58 @@
       "description": "A measurable day accepts a decimal value and note and displays the value with its unit.",
       "feature": "measurable-habits",
       "steps": [
-        {"action": "click", "selector": "id=add_habit"},
-        {"action": "click", "selector": "id=habit_type_measurable"},
-        {"action": "inputText", "selector": "id=habit_name", "text": "Water"},
-        {"action": "inputText", "selector": "id=habit_unit", "text": "litres"},
-        {"action": "inputText", "selector": "id=habit_target", "text": "2"},
-        {"action": "click", "selector": "id=save_habit"},
-        {"action": "click", "selector": "id=habit_value_0_0", "expect": "id=number_dialog"},
-        {"action": "inputText", "selector": "id=number_value", "text": "2.5", "clear": true},
-        {"action": "inputText", "selector": "id=number_note", "text": "Enough water"},
-        {"action": "click", "selector": "id=save_number", "expect": "id=habit_value_0_0,text=2.5"},
-        {"action": "wait", "selector": "id=habit_unit_0_0,text=litres"}
+        {
+          "action": "click",
+          "selector": "id=add_habit"
+        },
+        {
+          "action": "click",
+          "selector": "id=habit_type_measurable"
+        },
+        {
+          "action": "inputText",
+          "selector": "id=habit_name",
+          "text": "Water"
+        },
+        {
+          "action": "inputText",
+          "selector": "id=habit_unit",
+          "text": "litres"
+        },
+        {
+          "action": "inputText",
+          "selector": "id=habit_target",
+          "text": "2"
+        },
+        {
+          "action": "click",
+          "selector": "id=save_habit"
+        },
+        {
+          "action": "click",
+          "selector": "id=habit_value_0_0",
+          "expect": "id=number_dialog"
+        },
+        {
+          "action": "inputText",
+          "selector": "id=number_value",
+          "text": "2.5",
+          "clear": true
+        },
+        {
+          "action": "inputText",
+          "selector": "id=number_note",
+          "text": "Enough water"
+        },
+        {
+          "action": "click",
+          "selector": "id=save_number",
+          "expect": "id=habit_value_0_0,text=2.5"
+        },
+        {
+          "action": "wait",
+          "selector": "id=habit_unit_0_0,text=litres"
+        }
       ]
     },
     {
@@ -251,16 +925,52 @@
       "description": "An at-most measurable target can be selected and is retained when the habit is saved.",
       "feature": "measurable-habits",
       "steps": [
-        {"action": "click", "selector": "id=add_habit"},
-        {"action": "click", "selector": "id=habit_type_measurable"},
-        {"action": "inputText", "selector": "id=habit_name", "text": "Sugar"},
-        {"action": "inputText", "selector": "id=habit_unit", "text": "servings"},
-        {"action": "inputText", "selector": "id=habit_target", "text": "2"},
-        {"action": "click", "selector": "id=habit_target_type", "expect": "id=target_at_most"},
-        {"action": "click", "selector": "id=target_at_most", "expect": "id=habit_target_type,text=At most"},
-        {"action": "click", "selector": "id=save_habit"},
-        {"action": "click", "selector": "id=habit_name_0", "expect": "id=target_card"},
-        {"action": "wait", "selector": "id=target_type_value,text=At most"}
+        {
+          "action": "click",
+          "selector": "id=add_habit"
+        },
+        {
+          "action": "click",
+          "selector": "id=habit_type_measurable"
+        },
+        {
+          "action": "inputText",
+          "selector": "id=habit_name",
+          "text": "Sugar"
+        },
+        {
+          "action": "inputText",
+          "selector": "id=habit_unit",
+          "text": "servings"
+        },
+        {
+          "action": "inputText",
+          "selector": "id=habit_target",
+          "text": "2"
+        },
+        {
+          "action": "click",
+          "selector": "id=habit_target_type",
+          "expect": "id=target_at_most"
+        },
+        {
+          "action": "click",
+          "selector": "id=target_at_most",
+          "expect": "id=habit_target_type,text=At most"
+        },
+        {
+          "action": "click",
+          "selector": "id=save_habit"
+        },
+        {
+          "action": "click",
+          "selector": "id=habit_name_0",
+          "expect": "id=target_card"
+        },
+        {
+          "action": "wait",
+          "selector": "id=target_type_value,text=At most"
+        }
       ]
     },
     {
@@ -269,13 +979,34 @@
       "description": "The yes/no detail screen contains overview, notes, best streaks, habit strength, frequency, history and totals cards.",
       "feature": "habit-detail",
       "steps": [
-        {"action": "wait", "selector": "id=overview_card"},
-        {"action": "wait", "selector": "id=notes_card"},
-        {"action": "wait", "selector": "id=streaks_card"},
-        {"action": "wait", "selector": "id=habit_strength_card"},
-        {"action": "wait", "selector": "id=frequency_card"},
-        {"action": "wait", "selector": "id=history_card"},
-        {"action": "wait", "selector": "id=totals_card"}
+        {
+          "action": "wait",
+          "selector": "id=overview_card"
+        },
+        {
+          "action": "wait",
+          "selector": "id=notes_card"
+        },
+        {
+          "action": "wait",
+          "selector": "id=streaks_card"
+        },
+        {
+          "action": "wait",
+          "selector": "id=habit_strength_card"
+        },
+        {
+          "action": "wait",
+          "selector": "id=frequency_card"
+        },
+        {
+          "action": "wait",
+          "selector": "id=history_card"
+        },
+        {
+          "action": "wait",
+          "selector": "id=totals_card"
+        }
       ]
     },
     {
@@ -284,21 +1015,74 @@
       "description": "The measurable detail screen also contains its target card and recorded daily note.",
       "feature": "habit-detail",
       "steps": [
-        {"action": "click", "selector": "id=add_habit"},
-        {"action": "click", "selector": "id=habit_type_measurable"},
-        {"action": "inputText", "selector": "id=habit_name", "text": "Run"},
-        {"action": "inputText", "selector": "id=habit_notes", "text": "Easy runs"},
-        {"action": "inputText", "selector": "id=habit_unit", "text": "km"},
-        {"action": "inputText", "selector": "id=habit_target", "text": "5"},
-        {"action": "click", "selector": "id=save_habit"},
-        {"action": "click", "selector": "id=habit_value_0_0"},
-        {"action": "inputText", "selector": "id=number_value", "text": "5", "clear": true},
-        {"action": "inputText", "selector": "id=number_note", "text": "Park run"},
-        {"action": "click", "selector": "id=save_number"},
-        {"action": "click", "selector": "id=habit_name_0", "expect": "id=target_card"},
-        {"action": "wait", "selector": "id=target_value,text=5 km"},
-        {"action": "wait", "selector": "id=notes_value,text=Easy runs"},
-        {"action": "wait", "selector": "id=history_note,text=Park run"}
+        {
+          "action": "click",
+          "selector": "id=add_habit"
+        },
+        {
+          "action": "click",
+          "selector": "id=habit_type_measurable"
+        },
+        {
+          "action": "inputText",
+          "selector": "id=habit_name",
+          "text": "Run"
+        },
+        {
+          "action": "inputText",
+          "selector": "id=habit_notes",
+          "text": "Easy runs"
+        },
+        {
+          "action": "inputText",
+          "selector": "id=habit_unit",
+          "text": "km"
+        },
+        {
+          "action": "inputText",
+          "selector": "id=habit_target",
+          "text": "5"
+        },
+        {
+          "action": "click",
+          "selector": "id=save_habit"
+        },
+        {
+          "action": "click",
+          "selector": "id=habit_value_0_0"
+        },
+        {
+          "action": "inputText",
+          "selector": "id=number_value",
+          "text": "5",
+          "clear": true
+        },
+        {
+          "action": "inputText",
+          "selector": "id=number_note",
+          "text": "Park run"
+        },
+        {
+          "action": "click",
+          "selector": "id=save_number"
+        },
+        {
+          "action": "click",
+          "selector": "id=habit_name_0",
+          "expect": "id=target_card"
+        },
+        {
+          "action": "wait",
+          "selector": "id=target_value,text=5 km"
+        },
+        {
+          "action": "wait",
+          "selector": "id=notes_value,text=Easy runs"
+        },
+        {
+          "action": "wait",
+          "selector": "id=history_note,text=Park run"
+        }
       ]
     },
     {
@@ -306,14 +1090,37 @@
       "screen": "HabitList",
       "description": "The first daily check produces the original habit-strength score of approximately five percent.",
       "feature": "habit-score",
-      "parts": ["doc:README.md#features/habit-score-loop-has-an-advanced-formula-for-cal"],
+      "parts": [
+        "doc:README.md#features/habit-score-loop-has-an-advanced-formula-for-cal"
+      ],
       "steps": [
-        {"action": "click", "selector": "id=add_habit"},
-        {"action": "click", "selector": "id=habit_type_yes_no"},
-        {"action": "inputText", "selector": "id=habit_name", "text": "Exercise"},
-        {"action": "click", "selector": "id=save_habit"},
-        {"action": "longClick", "selector": "id=habit_check_0_0", "expect": "id=habit_check_0_0,text=✓"},
-        {"action": "click", "selector": "id=habit_name_0", "expect": "id=score_today,text=5%"}
+        {
+          "action": "click",
+          "selector": "id=add_habit"
+        },
+        {
+          "action": "click",
+          "selector": "id=habit_type_yes_no"
+        },
+        {
+          "action": "inputText",
+          "selector": "id=habit_name",
+          "text": "Exercise"
+        },
+        {
+          "action": "click",
+          "selector": "id=save_habit"
+        },
+        {
+          "action": "longClick",
+          "selector": "id=habit_check_0_0",
+          "expect": "id=habit_check_0_0,text=\u2713"
+        },
+        {
+          "action": "click",
+          "selector": "id=habit_name_0",
+          "expect": "id=score_today,text=5%"
+        }
       ]
     },
     {
@@ -321,13 +1128,34 @@
       "screen": "EditHabit",
       "description": "The frequency picker saves a three-times-per-week schedule and the detail subtitle uses it.",
       "feature": "flexible-schedules",
-      "parts": ["doc:README.md#features/flexible-schedules-in-addition-to-daily-habits-l"],
+      "parts": [
+        "doc:README.md#features/flexible-schedules-in-addition-to-daily-habits-l"
+      ],
       "steps": [
-        {"action": "inputText", "selector": "id=habit_name", "text": "Yoga"},
-        {"action": "click", "selector": "id=habit_frequency", "expect": "id=frequency_picker"},
-        {"action": "click", "selector": "id=frequency_3_week", "expect": "id=habit_frequency,text=3 times per week"},
-        {"action": "click", "selector": "id=save_habit"},
-        {"action": "click", "selector": "id=habit_name_0", "expect": "id=frequency_value,text=3 times per week"}
+        {
+          "action": "inputText",
+          "selector": "id=habit_name",
+          "text": "Yoga"
+        },
+        {
+          "action": "click",
+          "selector": "id=habit_frequency",
+          "expect": "id=frequency_picker"
+        },
+        {
+          "action": "click",
+          "selector": "id=frequency_3_week",
+          "expect": "id=habit_frequency,text=3 times per week"
+        },
+        {
+          "action": "click",
+          "selector": "id=save_habit"
+        },
+        {
+          "action": "click",
+          "selector": "id=habit_name_0",
+          "expect": "id=frequency_value,text=3 times per week"
+        }
       ]
     },
     {
@@ -336,14 +1164,39 @@
       "description": "Habits and their daily entries survive a force-stop and relaunch.",
       "feature": "habit-list",
       "steps": [
-        {"action": "click", "selector": "id=add_habit"},
-        {"action": "click", "selector": "id=habit_type_yes_no"},
-        {"action": "inputText", "selector": "id=habit_name", "text": "Persistent habit"},
-        {"action": "click", "selector": "id=save_habit"},
-        {"action": "longClick", "selector": "id=habit_check_0_0", "expect": "id=habit_check_0_0,text=✓"},
-        {"action": "relaunch"},
-        {"action": "wait", "selector": "id=habit_name_0,text=Persistent habit"},
-        {"action": "wait", "selector": "id=habit_check_0_0,text=✓"}
+        {
+          "action": "click",
+          "selector": "id=add_habit"
+        },
+        {
+          "action": "click",
+          "selector": "id=habit_type_yes_no"
+        },
+        {
+          "action": "inputText",
+          "selector": "id=habit_name",
+          "text": "Persistent habit"
+        },
+        {
+          "action": "click",
+          "selector": "id=save_habit"
+        },
+        {
+          "action": "longClick",
+          "selector": "id=habit_check_0_0",
+          "expect": "id=habit_check_0_0,text=\u2713"
+        },
+        {
+          "action": "relaunch"
+        },
+        {
+          "action": "wait",
+          "selector": "id=habit_name_0,text=Persistent habit"
+        },
+        {
+          "action": "wait",
+          "selector": "id=habit_check_0_0,text=\u2713"
+        }
       ]
     },
     {
@@ -352,14 +1205,43 @@
       "description": "Adding a habit removes the empty state, and selection mode can be closed without changing the habit.",
       "feature": "habit-list",
       "steps": [
-        {"action": "wait", "selector": "id=empty_state"},
-        {"action": "click", "selector": "id=add_habit"},
-        {"action": "click", "selector": "id=habit_type_yes_no"},
-        {"action": "inputText", "selector": "id=habit_name", "text": "Stretch"},
-        {"action": "click", "selector": "id=save_habit", "expect": "id=habit_row_0"},
-        {"action": "wait", "selector": "id=empty_state", "gone": true},
-        {"action": "longClick", "selector": "id=habit_row_0", "expect": "id=selection_count,text=1"},
-        {"action": "click", "selector": "id=selection_close", "expect": "id=add_habit"}
+        {
+          "action": "wait",
+          "selector": "id=empty_state"
+        },
+        {
+          "action": "click",
+          "selector": "id=add_habit"
+        },
+        {
+          "action": "click",
+          "selector": "id=habit_type_yes_no"
+        },
+        {
+          "action": "inputText",
+          "selector": "id=habit_name",
+          "text": "Stretch"
+        },
+        {
+          "action": "click",
+          "selector": "id=save_habit",
+          "expect": "id=habit_row_0"
+        },
+        {
+          "action": "wait",
+          "selector": "id=empty_state",
+          "gone": true
+        },
+        {
+          "action": "longClick",
+          "selector": "id=habit_row_0",
+          "expect": "id=selection_count,text=1"
+        },
+        {
+          "action": "click",
+          "selector": "id=selection_close",
+          "expect": "id=add_habit"
+        }
       ]
     },
     {
@@ -368,16 +1250,64 @@
       "description": "The native score and history charts render real data and their interval selectors change the displayed period.",
       "feature": "habit-detail",
       "steps": [
-        {"action": "click", "selector": "id=add_habit"},
-        {"action": "click", "selector": "id=habit_type_yes_no"},
-        {"action": "inputText", "selector": "id=habit_name", "text": "Chart habit"},
-        {"action": "click", "selector": "id=save_habit"},
-        {"action": "longClick", "selector": "id=habit_check_0_0", "expect": "id=habit_check_0_0,text=✓"},
-        {"action": "click", "selector": "id=habit_name_0", "expect": "id=score_chart"},
-        {"action": "click", "selector": "id=spinner", "expect": "id=score_interval_month"},
-        {"action": "click", "selector": "id=score_interval_month", "expect": "id=spinner_value,text=Month", "observe": {"with": "frames", "selector": "id=score_chart", "expect": "not-blank"}},
-        {"action": "click", "selector": "id=boolSpinner", "expect": "id=history_interval_day"},
-        {"action": "click", "selector": "id=history_interval_day", "expect": "id=boolSpinner_value,text=Day", "observe": {"with": "frames", "selector": "id=history_chart", "expect": "not-blank"}}
+        {
+          "action": "click",
+          "selector": "id=add_habit"
+        },
+        {
+          "action": "click",
+          "selector": "id=habit_type_yes_no"
+        },
+        {
+          "action": "inputText",
+          "selector": "id=habit_name",
+          "text": "Chart habit"
+        },
+        {
+          "action": "click",
+          "selector": "id=save_habit"
+        },
+        {
+          "action": "longClick",
+          "selector": "id=habit_check_0_0",
+          "expect": "id=habit_check_0_0,text=\u2713"
+        },
+        {
+          "action": "click",
+          "selector": "id=habit_name_0",
+          "expect": "id=score_chart"
+        },
+        {
+          "action": "click",
+          "selector": "id=spinner",
+          "expect": "id=score_interval_month"
+        },
+        {
+          "action": "click",
+          "selector": "id=score_interval_month",
+          "expect": "id=spinner_value,text=Month",
+          "observe": {
+            "with": "frames",
+            "selector": "id=score_chart",
+            "expect": "not-blank"
+          }
+        },
+        {
+          "action": "click",
+          "selector": "id=boolSpinner",
+          "expect": "id=history_interval_week",
+          "note": "A yes/no habit's History picker leaves Day out, as the original's boolean picker does; it opens on Week."
+        },
+        {
+          "action": "click",
+          "selector": "id=history_interval_month",
+          "expect": "id=boolSpinner_value,text=Month",
+          "observe": {
+            "with": "frames",
+            "selector": "id=history_chart",
+            "expect": "not-blank"
+          }
+        }
       ]
     },
     {
@@ -385,16 +1315,2251 @@
       "screen": "EditHabit",
       "description": "The frequency form accepts an arbitrary numerator and denominator, not only presets.",
       "feature": "flexible-schedules",
-      "parts": ["doc:README.md#features/flexible-schedules-in-addition-to-daily-habits-l"],
+      "parts": [
+        "doc:README.md#features/flexible-schedules-in-addition-to-daily-habits-l"
+      ],
       "steps": [
-        {"action": "inputText", "selector": "id=habit_name", "text": "Custom schedule"},
-        {"action": "click", "selector": "id=habit_frequency", "expect": "id=frequency_custom"},
-        {"action": "click", "selector": "id=frequency_custom", "expect": "id=frequency_custom_num"},
-        {"action": "inputText", "selector": "id=frequency_custom_num", "text": "4", "clear": true},
-        {"action": "inputText", "selector": "id=frequency_custom_den", "text": "9", "clear": true},
-        {"action": "click", "selector": "id=save_frequency", "expect": "id=habit_frequency,text=4 times in 9 days"},
-        {"action": "click", "selector": "id=save_habit"},
-        {"action": "click", "selector": "id=habit_name_0", "expect": "id=frequency_value,text=4 times in 9 days"}
+        {
+          "action": "inputText",
+          "selector": "id=habit_name",
+          "text": "Custom schedule"
+        },
+        {
+          "action": "click",
+          "selector": "id=habit_frequency",
+          "expect": "id=frequency_custom"
+        },
+        {
+          "action": "click",
+          "selector": "id=frequency_custom",
+          "expect": "id=frequency_custom_num"
+        },
+        {
+          "action": "inputText",
+          "selector": "id=frequency_custom_num",
+          "text": "4",
+          "clear": true
+        },
+        {
+          "action": "inputText",
+          "selector": "id=frequency_custom_den",
+          "text": "9",
+          "clear": true
+        },
+        {
+          "action": "click",
+          "selector": "id=save_frequency",
+          "expect": "id=habit_frequency,text=4 times in 9 days"
+        },
+        {
+          "action": "click",
+          "selector": "id=save_habit"
+        },
+        {
+          "action": "click",
+          "selector": "id=habit_name_0",
+          "expect": "id=frequency_value,text=4 times in 9 days"
+        }
+      ]
+    },
+    {
+      "id": "F18",
+      "screen": "HabitList",
+      "description": "The Sort menu restores manual order, and a selected habit moves up with Move up; the new position is still there after a relaunch.",
+      "feature": "sort-filter-list",
+      "parts": [
+        "menu:list_habits/Sort",
+        "menu:list_habits/actionSortManual"
+      ],
+      "steps": [
+        {
+          "action": "wait",
+          "selector": "id=empty_state"
+        },
+        {
+          "action": "click",
+          "selector": "id=add_habit"
+        },
+        {
+          "action": "click",
+          "selector": "id=habit_type_yes_no"
+        },
+        {
+          "action": "inputText",
+          "selector": "id=habit_name",
+          "text": "Alpha"
+        },
+        {
+          "action": "click",
+          "selector": "id=save_habit",
+          "expect": "id=habit_name_0,text=Alpha"
+        },
+        {
+          "action": "click",
+          "selector": "id=add_habit"
+        },
+        {
+          "action": "click",
+          "selector": "id=habit_type_yes_no"
+        },
+        {
+          "action": "inputText",
+          "selector": "id=habit_name",
+          "text": "Bravo"
+        },
+        {
+          "action": "click",
+          "selector": "id=save_habit",
+          "expect": "id=habit_name_1,text=Bravo"
+        },
+        {
+          "action": "click",
+          "selector": "id=add_habit"
+        },
+        {
+          "action": "click",
+          "selector": "id=habit_type_yes_no"
+        },
+        {
+          "action": "inputText",
+          "selector": "id=habit_name",
+          "text": "Charlie"
+        },
+        {
+          "action": "click",
+          "selector": "id=save_habit",
+          "expect": "id=habit_name_2,text=Charlie"
+        },
+        {
+          "action": "click",
+          "selector": "id=open_menu",
+          "expect": "id=habit_menu"
+        },
+        {
+          "action": "click",
+          "selector": "id=menu_sort",
+          "expect": "id=sort_dialog"
+        },
+        {
+          "action": "click",
+          "selector": "id=sort_manual",
+          "expect": "id=habit_name_0,text=Alpha",
+          "note": "Manual order is position order: the order the three habits were created in."
+        },
+        {
+          "action": "longClick",
+          "selector": "id=habit_row_1",
+          "expect": "id=selection_count,text=1"
+        },
+        {
+          "action": "click",
+          "selector": "id=selection_move_up",
+          "expect": "id=habit_name_0,text=Bravo",
+          "note": "Move up writes manual positions (the same store call drag-and-drop uses), so Bravo is now first and Alpha second."
+        },
+        {
+          "action": "click",
+          "selector": "id=selection_close",
+          "expect": "id=add_habit"
+        },
+        {
+          "action": "relaunch"
+        },
+        {
+          "action": "wait",
+          "selector": "id=habit_name_0,text=Bravo"
+        },
+        {
+          "action": "wait",
+          "selector": "id=habit_name_1,text=Alpha"
+        }
+      ]
+    },
+    {
+      "id": "F19",
+      "screen": "HabitList",
+      "description": "Sort by name and by color put the expected habit first, and choosing the same order again reverses it.",
+      "feature": "sort-filter-list",
+      "parts": [
+        "menu:list_habits/actionSortName",
+        "menu:list_habits/actionSortColor"
+      ],
+      "steps": [
+        {
+          "action": "click",
+          "selector": "id=add_habit"
+        },
+        {
+          "action": "click",
+          "selector": "id=habit_type_yes_no"
+        },
+        {
+          "action": "inputText",
+          "selector": "id=habit_name",
+          "text": "Zebra"
+        },
+        {
+          "action": "click",
+          "selector": "id=habit_color",
+          "expect": "id=color_picker"
+        },
+        {
+          "action": "click",
+          "selector": "id=color_15"
+        },
+        {
+          "action": "click",
+          "selector": "id=save_habit",
+          "expect": "id=habit_name_0,text=Zebra"
+        },
+        {
+          "action": "click",
+          "selector": "id=add_habit"
+        },
+        {
+          "action": "click",
+          "selector": "id=habit_type_yes_no"
+        },
+        {
+          "action": "inputText",
+          "selector": "id=habit_name",
+          "text": "Aardvark"
+        },
+        {
+          "action": "click",
+          "selector": "id=habit_color",
+          "expect": "id=color_picker"
+        },
+        {
+          "action": "click",
+          "selector": "id=color_2"
+        },
+        {
+          "action": "click",
+          "selector": "id=save_habit",
+          "expect": "id=habit_name_1,text=Aardvark"
+        },
+        {
+          "action": "click",
+          "selector": "id=open_menu",
+          "expect": "id=habit_menu"
+        },
+        {
+          "action": "click",
+          "selector": "id=menu_sort",
+          "expect": "id=sort_dialog"
+        },
+        {
+          "action": "click",
+          "selector": "id=sort_name",
+          "expect": "id=habit_name_0,text=Aardvark",
+          "note": "By name starts ascending."
+        },
+        {
+          "action": "click",
+          "selector": "id=open_menu",
+          "expect": "id=habit_menu"
+        },
+        {
+          "action": "click",
+          "selector": "id=menu_sort",
+          "expect": "id=sort_dialog"
+        },
+        {
+          "action": "click",
+          "selector": "id=sort_name",
+          "expect": "id=habit_name_0,text=Zebra",
+          "note": "The same order again flips the direction."
+        },
+        {
+          "action": "click",
+          "selector": "id=open_menu",
+          "expect": "id=habit_menu"
+        },
+        {
+          "action": "click",
+          "selector": "id=menu_sort",
+          "expect": "id=sort_dialog"
+        },
+        {
+          "action": "click",
+          "selector": "id=sort_color",
+          "expect": "id=habit_name_0,text=Aardvark",
+          "note": "By color starts at the lowest palette index: color 2 before color 15."
+        },
+        {
+          "action": "click",
+          "selector": "id=open_menu",
+          "expect": "id=habit_menu"
+        },
+        {
+          "action": "click",
+          "selector": "id=menu_sort",
+          "expect": "id=sort_dialog"
+        },
+        {
+          "action": "click",
+          "selector": "id=sort_color",
+          "expect": "id=habit_name_0,text=Zebra"
+        },
+        {
+          "action": "click",
+          "selector": "id=open_menu",
+          "expect": "id=habit_menu",
+          "note": "The list's overflow menu, as recorded in s06."
+        }
+      ],
+      "trajectory": "s06"
+    },
+    {
+      "id": "F20",
+      "screen": "HabitList",
+      "description": "Sort by score starts with today's highest score and Sort by status with the habit still to do today; a second tap reverses each.",
+      "feature": "sort-filter-list",
+      "parts": [
+        "menu:list_habits/actionSortScore",
+        "menu:list_habits/actionSortStatus"
+      ],
+      "steps": [
+        {
+          "action": "click",
+          "selector": "id=add_habit"
+        },
+        {
+          "action": "click",
+          "selector": "id=habit_type_yes_no"
+        },
+        {
+          "action": "inputText",
+          "selector": "id=habit_name",
+          "text": "Zebra"
+        },
+        {
+          "action": "click",
+          "selector": "id=save_habit",
+          "expect": "id=habit_name_0,text=Zebra"
+        },
+        {
+          "action": "click",
+          "selector": "id=add_habit"
+        },
+        {
+          "action": "click",
+          "selector": "id=habit_type_yes_no"
+        },
+        {
+          "action": "inputText",
+          "selector": "id=habit_name",
+          "text": "Aardvark"
+        },
+        {
+          "action": "click",
+          "selector": "id=save_habit",
+          "expect": "id=habit_name_1,text=Aardvark"
+        },
+        {
+          "action": "longClick",
+          "selector": "id=habit_check_1_0",
+          "expect": "id=habit_check_1_0,text=\u2713"
+        },
+        {
+          "action": "click",
+          "selector": "id=open_menu",
+          "expect": "id=habit_menu"
+        },
+        {
+          "action": "click",
+          "selector": "id=menu_sort",
+          "expect": "id=sort_dialog"
+        },
+        {
+          "action": "click",
+          "selector": "id=sort_score",
+          "expect": "id=habit_name_0,text=Aardvark",
+          "note": "By score starts descending: the checked habit has a score, the other has none."
+        },
+        {
+          "action": "click",
+          "selector": "id=open_menu",
+          "expect": "id=habit_menu"
+        },
+        {
+          "action": "click",
+          "selector": "id=menu_sort",
+          "expect": "id=sort_dialog"
+        },
+        {
+          "action": "click",
+          "selector": "id=sort_score",
+          "expect": "id=habit_name_0,text=Zebra"
+        },
+        {
+          "action": "click",
+          "selector": "id=open_menu",
+          "expect": "id=habit_menu"
+        },
+        {
+          "action": "click",
+          "selector": "id=menu_sort",
+          "expect": "id=sort_dialog"
+        },
+        {
+          "action": "click",
+          "selector": "id=sort_status",
+          "expect": "id=habit_name_0,text=Zebra",
+          "note": "By status starts with the habit not completed today."
+        },
+        {
+          "action": "click",
+          "selector": "id=open_menu",
+          "expect": "id=habit_menu"
+        },
+        {
+          "action": "click",
+          "selector": "id=menu_sort",
+          "expect": "id=sort_dialog"
+        },
+        {
+          "action": "click",
+          "selector": "id=sort_status",
+          "expect": "id=habit_name_0,text=Aardvark",
+          "note": "Reversed: the habit already completed today comes first."
+        },
+        {
+          "action": "click",
+          "selector": "id=open_menu",
+          "expect": "id=habit_menu"
+        },
+        {
+          "action": "click",
+          "selector": "id=menu_sort",
+          "expect": "id=sort_dialog",
+          "note": "The five orders, as recorded in s13."
+        }
+      ],
+      "trajectory": "s13"
+    },
+    {
+      "id": "F21",
+      "screen": "HabitList",
+      "description": "Filter hides an archived habit and a habit completed today, and shows each again when its toggle is turned off.",
+      "feature": "sort-filter-list",
+      "parts": [
+        "menu:list_habits/action_filter",
+        "menu:list_habits/actionHideArchived",
+        "menu:list_habits/actionHideCompleted"
+      ],
+      "steps": [
+        {
+          "action": "click",
+          "selector": "id=add_habit"
+        },
+        {
+          "action": "click",
+          "selector": "id=habit_type_yes_no"
+        },
+        {
+          "action": "inputText",
+          "selector": "id=habit_name",
+          "text": "Hidden one"
+        },
+        {
+          "action": "click",
+          "selector": "id=save_habit",
+          "expect": "id=habit_name_0,text=Hidden one"
+        },
+        {
+          "action": "click",
+          "selector": "id=add_habit"
+        },
+        {
+          "action": "click",
+          "selector": "id=habit_type_yes_no"
+        },
+        {
+          "action": "inputText",
+          "selector": "id=habit_name",
+          "text": "Shown one"
+        },
+        {
+          "action": "click",
+          "selector": "id=save_habit",
+          "expect": "id=habit_name_1,text=Shown one"
+        },
+        {
+          "action": "longClick",
+          "selector": "id=habit_row_0",
+          "expect": "id=selection_count,text=1"
+        },
+        {
+          "action": "click",
+          "selector": "id=selection_more",
+          "expect": "id=selection_menu"
+        },
+        {
+          "action": "click",
+          "selector": "id=selection_archive",
+          "expect": "id=habit_name_0,text=Shown one",
+          "note": "Hide archived is on by default, so the archived habit leaves the list."
+        },
+        {
+          "action": "click",
+          "selector": "id=open_menu",
+          "expect": "id=habit_menu"
+        },
+        {
+          "action": "click",
+          "selector": "id=menu_filter",
+          "expect": "id=filter_dialog"
+        },
+        {
+          "action": "click",
+          "selector": "id=filter_hide_archived"
+        },
+        {
+          "action": "click",
+          "selector": "id=filter_done",
+          "expect": "id=habit_archived_0,text=Archived"
+        },
+        {
+          "action": "wait",
+          "selector": "id=habit_name_0,text=Hidden one"
+        },
+        {
+          "action": "click",
+          "selector": "id=habit_check_1_0",
+          "expect": "id=checkmark_dialog"
+        },
+        {
+          "action": "click",
+          "selector": "id=entry_yes"
+        },
+        {
+          "action": "click",
+          "selector": "id=save_entry",
+          "expect": "id=habit_check_1_0,text=\u2713"
+        },
+        {
+          "action": "click",
+          "selector": "id=open_menu",
+          "expect": "id=habit_menu"
+        },
+        {
+          "action": "click",
+          "selector": "id=menu_filter",
+          "expect": "id=filter_dialog"
+        },
+        {
+          "action": "click",
+          "selector": "id=filter_hide_completed"
+        },
+        {
+          "action": "click",
+          "selector": "id=filter_done"
+        },
+        {
+          "action": "wait",
+          "selector": "id=habit_name_1",
+          "gone": true
+        },
+        {
+          "action": "click",
+          "selector": "id=open_menu",
+          "expect": "id=habit_menu"
+        },
+        {
+          "action": "click",
+          "selector": "id=menu_filter",
+          "expect": "id=filter_dialog"
+        },
+        {
+          "action": "click",
+          "selector": "id=filter_hide_completed"
+        },
+        {
+          "action": "click",
+          "selector": "id=filter_done"
+        },
+        {
+          "action": "wait",
+          "selector": "id=habit_check_1_0,text=\u2713"
+        },
+        {
+          "action": "click",
+          "selector": "id=open_menu",
+          "expect": "id=habit_menu"
+        },
+        {
+          "action": "click",
+          "selector": "id=menu_filter",
+          "expect": "id=filter_dialog"
+        },
+        {
+          "action": "click",
+          "selector": "id=filter_hide_archived"
+        },
+        {
+          "action": "click",
+          "selector": "id=filter_done"
+        },
+        {
+          "action": "wait",
+          "selector": "id=habit_archived_0",
+          "gone": true
+        },
+        {
+          "action": "click",
+          "selector": "id=open_menu",
+          "expect": "id=habit_menu"
+        },
+        {
+          "action": "click",
+          "selector": "id=menu_filter",
+          "expect": "id=filter_dialog",
+          "note": "Hide archived and Hide completed, as recorded in s05."
+        }
+      ],
+      "trajectory": "s05"
+    },
+    {
+      "id": "F22",
+      "screen": "HabitList",
+      "description": "Archive takes a habit off the active list without losing its history, and it is still archived after a relaunch.",
+      "feature": "archive-habits",
+      "parts": [
+        "menu:list_habits_selection/action_archive_habit"
+      ],
+      "steps": [
+        {
+          "action": "click",
+          "selector": "id=add_habit"
+        },
+        {
+          "action": "click",
+          "selector": "id=habit_type_yes_no"
+        },
+        {
+          "action": "inputText",
+          "selector": "id=habit_name",
+          "text": "Old habit"
+        },
+        {
+          "action": "click",
+          "selector": "id=save_habit",
+          "expect": "id=habit_name_0,text=Old habit"
+        },
+        {
+          "action": "longClick",
+          "selector": "id=habit_check_0_0",
+          "expect": "id=habit_check_0_0,text=\u2713"
+        },
+        {
+          "action": "longClick",
+          "selector": "id=habit_row_0",
+          "expect": "id=selection_count,text=1"
+        },
+        {
+          "action": "click",
+          "selector": "id=selection_more",
+          "expect": "id=selection_menu"
+        },
+        {
+          "action": "click",
+          "selector": "id=selection_archive"
+        },
+        {
+          "action": "wait",
+          "selector": "id=habit_row_0",
+          "gone": true
+        },
+        {
+          "action": "click",
+          "selector": "id=open_menu",
+          "expect": "id=habit_menu"
+        },
+        {
+          "action": "click",
+          "selector": "id=menu_filter",
+          "expect": "id=filter_dialog"
+        },
+        {
+          "action": "click",
+          "selector": "id=filter_hide_archived"
+        },
+        {
+          "action": "click",
+          "selector": "id=filter_done",
+          "expect": "id=habit_archived_0,text=Archived"
+        },
+        {
+          "action": "relaunch"
+        },
+        {
+          "action": "wait",
+          "selector": "id=habit_archived_0,text=Archived",
+          "note": "The archived flag and the Show archived filter are both preferences/database state, so both survive the restart."
+        },
+        {
+          "action": "wait",
+          "selector": "id=habit_check_0_0,text=\u2713",
+          "note": "Archiving hides a habit without touching its entries."
+        }
+      ]
+    },
+    {
+      "id": "F23",
+      "screen": "HabitList",
+      "description": "Unarchive returns an archived habit to the active list with the checkmark it had.",
+      "feature": "archive-habits",
+      "parts": [
+        "menu:list_habits_selection/action_unarchive_habit"
+      ],
+      "steps": [
+        {
+          "action": "click",
+          "selector": "id=add_habit"
+        },
+        {
+          "action": "click",
+          "selector": "id=habit_type_yes_no"
+        },
+        {
+          "action": "inputText",
+          "selector": "id=habit_name",
+          "text": "Revive me"
+        },
+        {
+          "action": "click",
+          "selector": "id=save_habit",
+          "expect": "id=habit_name_0,text=Revive me"
+        },
+        {
+          "action": "longClick",
+          "selector": "id=habit_check_0_0",
+          "expect": "id=habit_check_0_0,text=\u2713"
+        },
+        {
+          "action": "longClick",
+          "selector": "id=habit_row_0",
+          "expect": "id=selection_count,text=1"
+        },
+        {
+          "action": "click",
+          "selector": "id=selection_more",
+          "expect": "id=selection_menu"
+        },
+        {
+          "action": "click",
+          "selector": "id=selection_archive"
+        },
+        {
+          "action": "wait",
+          "selector": "id=habit_row_0",
+          "gone": true
+        },
+        {
+          "action": "click",
+          "selector": "id=open_menu",
+          "expect": "id=habit_menu"
+        },
+        {
+          "action": "click",
+          "selector": "id=menu_filter",
+          "expect": "id=filter_dialog"
+        },
+        {
+          "action": "click",
+          "selector": "id=filter_hide_archived"
+        },
+        {
+          "action": "click",
+          "selector": "id=filter_done",
+          "expect": "id=habit_archived_0,text=Archived"
+        },
+        {
+          "action": "longClick",
+          "selector": "id=habit_row_0",
+          "expect": "id=selection_count,text=1"
+        },
+        {
+          "action": "click",
+          "selector": "id=selection_more",
+          "expect": "id=selection_menu"
+        },
+        {
+          "action": "click",
+          "selector": "id=selection_unarchive"
+        },
+        {
+          "action": "wait",
+          "selector": "id=habit_archived_0",
+          "gone": true
+        },
+        {
+          "action": "wait",
+          "selector": "id=habit_check_0_0,text=\u2713"
+        },
+        {
+          "action": "click",
+          "selector": "id=open_menu",
+          "expect": "id=habit_menu"
+        },
+        {
+          "action": "click",
+          "selector": "id=menu_filter",
+          "expect": "id=filter_dialog"
+        },
+        {
+          "action": "click",
+          "selector": "id=filter_hide_archived"
+        },
+        {
+          "action": "click",
+          "selector": "id=filter_done",
+          "expect": "id=habit_name_0,text=Revive me",
+          "note": "Hide archived is on again and the habit is still listed: it is active."
+        }
+      ]
+    },
+    {
+      "id": "F24",
+      "screen": "HabitList",
+      "description": "Delete from the selection bar asks first, says it cannot be undone, and only then removes the habit.",
+      "feature": "delete-habits",
+      "parts": [
+        "menu:list_habits_selection/action_delete"
+      ],
+      "steps": [
+        {
+          "action": "click",
+          "selector": "id=add_habit"
+        },
+        {
+          "action": "click",
+          "selector": "id=habit_type_yes_no"
+        },
+        {
+          "action": "inputText",
+          "selector": "id=habit_name",
+          "text": "Throw away"
+        },
+        {
+          "action": "click",
+          "selector": "id=save_habit",
+          "expect": "id=habit_name_0,text=Throw away"
+        },
+        {
+          "action": "longClick",
+          "selector": "id=habit_row_0",
+          "expect": "id=selection_count,text=1"
+        },
+        {
+          "action": "click",
+          "selector": "id=selection_more",
+          "expect": "id=selection_menu"
+        },
+        {
+          "action": "click",
+          "selector": "id=selection_delete",
+          "expect": "text=Delete habit?",
+          "note": "The platform's alert: its buttons carry no ids, so the flow names its texts."
+        },
+        {
+          "action": "wait",
+          "selector": "text*=This action cannot be undone"
+        },
+        {
+          "action": "click",
+          "selector": "text=Delete"
+        },
+        {
+          "action": "wait",
+          "selector": "id=empty_state",
+          "note": "The list is empty again: the habit and its entries are gone."
+        }
+      ]
+    },
+    {
+      "id": "F25",
+      "screen": "HabitList",
+      "description": "Delete from the habit detail's overflow menu asks the same confirmation and comes back to the emptied list.",
+      "feature": "delete-habits",
+      "parts": [
+        "menu:show_habit/action_delete"
+      ],
+      "steps": [
+        {
+          "action": "click",
+          "selector": "id=add_habit"
+        },
+        {
+          "action": "click",
+          "selector": "id=habit_type_yes_no"
+        },
+        {
+          "action": "inputText",
+          "selector": "id=habit_name",
+          "text": "Doomed"
+        },
+        {
+          "action": "click",
+          "selector": "id=save_habit",
+          "expect": "id=habit_name_0,text=Doomed"
+        },
+        {
+          "action": "click",
+          "selector": "id=habit_name_0",
+          "expect": "id=detail_title,text=Doomed"
+        },
+        {
+          "action": "click",
+          "selector": "id=habit_detail_menu",
+          "expect": "id=habit_detail_menu_sheet"
+        },
+        {
+          "action": "click",
+          "selector": "id=menu_delete_habit",
+          "expect": "text=Delete habit?"
+        },
+        {
+          "action": "wait",
+          "selector": "text*=This action cannot be undone"
+        },
+        {
+          "action": "click",
+          "selector": "text=Delete"
+        },
+        {
+          "action": "wait",
+          "selector": "id=empty_state",
+          "note": "Deleting closes the detail and the list has nothing left."
+        }
+      ]
+    },
+    {
+      "id": "F26",
+      "screen": "HabitList",
+      "description": "Change color on a selected habit recolors its row from the palette without opening the form, and the color survives a relaunch.",
+      "feature": "change-habit-color",
+      "parts": [
+        "menu:list_habits_selection/action_color"
+      ],
+      "steps": [
+        {
+          "action": "click",
+          "selector": "id=add_habit"
+        },
+        {
+          "action": "click",
+          "selector": "id=habit_type_yes_no"
+        },
+        {
+          "action": "inputText",
+          "selector": "id=habit_name",
+          "text": "Paint me"
+        },
+        {
+          "action": "click",
+          "selector": "id=save_habit",
+          "expect": "id=habit_name_0,text=Paint me",
+          "observe": {
+            "with": "frames",
+            "selector": "id=habit_row_0",
+            "expect": "not-blank",
+            "forMs": 800,
+            "samples": 2
+          },
+          "note": "The row's picture is taken with the habit's default color."
+        },
+        {
+          "action": "longClick",
+          "selector": "id=habit_row_0",
+          "expect": "id=selection_count,text=1"
+        },
+        {
+          "action": "click",
+          "selector": "id=selection_color",
+          "expect": "id=color_picker"
+        },
+        {
+          "action": "click",
+          "selector": "id=color_3",
+          "expect": "id=habit_name_0,text=Paint me",
+          "observe": {
+            "with": "frames",
+            "selector": "id=habit_row_0",
+            "expect": "differs-from",
+            "step": 4,
+            "forMs": 800,
+            "samples": 2
+          },
+          "note": "Score ring, name and marks are drawn in the habit's color, so the row differs from step 4."
+        },
+        {
+          "action": "relaunch"
+        },
+        {
+          "action": "wait",
+          "selector": "id=habit_name_0,text=Paint me",
+          "observe": {
+            "with": "frames",
+            "selector": "id=habit_row_0",
+            "expect": "same-as",
+            "step": 7,
+            "forMs": 800,
+            "samples": 2
+          }
+        }
+      ]
+    },
+    {
+      "id": "F27",
+      "screen": "Settings",
+      "description": "With Toggle with short press on, one tap on a checkmark records it without opening the sheet, and the setting is still on after a relaunch.",
+      "feature": "checkmark-preferences",
+      "parts": [
+        "setting:pref_short_toggle"
+      ],
+      "steps": [
+        {
+          "action": "click",
+          "selector": "id=pref_short_toggle"
+        },
+        {
+          "action": "keyEvent",
+          "key": "Back",
+          "expect": "id=add_habit"
+        },
+        {
+          "action": "click",
+          "selector": "id=add_habit"
+        },
+        {
+          "action": "click",
+          "selector": "id=habit_type_yes_no"
+        },
+        {
+          "action": "inputText",
+          "selector": "id=habit_name",
+          "text": "Quick"
+        },
+        {
+          "action": "click",
+          "selector": "id=save_habit",
+          "expect": "id=habit_name_0,text=Quick"
+        },
+        {
+          "action": "click",
+          "selector": "id=habit_check_0_0",
+          "expect": "id=habit_check_0_0,text=\u2713",
+          "note": "No checkmark_dialog: the short press wrote the entry itself."
+        },
+        {
+          "action": "relaunch"
+        },
+        {
+          "action": "click",
+          "selector": "id=habit_check_0_0",
+          "expect": "id=habit_check_0_0,text=\u00d7",
+          "note": "After the restart the short press still toggles (\u2713 to \u00d7), so the preference was kept."
+        },
+        {
+          "action": "wait",
+          "selector": "id=habit_check_0_0,text=\u00d7"
+        }
+      ]
+    },
+    {
+      "id": "F28",
+      "screen": "Settings",
+      "description": "With skip days on, a second toggle turns a checkmark into a skip, shown as an arrow instead of a lapse.",
+      "feature": "checkmark-preferences",
+      "parts": [
+        "setting:pref_skip_enabled"
+      ],
+      "steps": [
+        {
+          "action": "click",
+          "selector": "id=pref_skip_enabled"
+        },
+        {
+          "action": "keyEvent",
+          "key": "Back",
+          "expect": "id=add_habit"
+        },
+        {
+          "action": "click",
+          "selector": "id=add_habit"
+        },
+        {
+          "action": "click",
+          "selector": "id=habit_type_yes_no"
+        },
+        {
+          "action": "inputText",
+          "selector": "id=habit_name",
+          "text": "Skip me"
+        },
+        {
+          "action": "click",
+          "selector": "id=save_habit",
+          "expect": "id=habit_name_0,text=Skip me"
+        },
+        {
+          "action": "longClick",
+          "selector": "id=habit_check_0_0",
+          "expect": "id=habit_check_0_0,text=\u2713"
+        },
+        {
+          "action": "longClick",
+          "selector": "id=habit_check_0_0",
+          "expect": "id=habit_check_0_0,text=\u2192",
+          "note": "The second toggle is a skip: it keeps the day out of the score and the streak, which the unit tests cover on the score formula."
+        },
+        {
+          "action": "wait",
+          "selector": "id=habit_check_0_0,text=\u2192"
+        }
+      ]
+    },
+    {
+      "id": "F29",
+      "screen": "Settings",
+      "description": "With question marks on, a day with no data shows ? rather than a lapse once the toggles cycle through it.",
+      "feature": "checkmark-preferences",
+      "parts": [
+        "setting:pref_unknown_enabled"
+      ],
+      "steps": [
+        {
+          "action": "click",
+          "selector": "id=pref_unknown_enabled"
+        },
+        {
+          "action": "keyEvent",
+          "key": "Back",
+          "expect": "id=add_habit"
+        },
+        {
+          "action": "click",
+          "selector": "id=add_habit"
+        },
+        {
+          "action": "click",
+          "selector": "id=habit_type_yes_no"
+        },
+        {
+          "action": "inputText",
+          "selector": "id=habit_name",
+          "text": "Question me"
+        },
+        {
+          "action": "click",
+          "selector": "id=save_habit",
+          "expect": "id=habit_name_0,text=Question me"
+        },
+        {
+          "action": "longClick",
+          "selector": "id=habit_check_0_0",
+          "expect": "id=habit_check_0_0,text=\u2713"
+        },
+        {
+          "action": "longClick",
+          "selector": "id=habit_check_0_0",
+          "expect": "id=habit_check_0_0,text=\u00d7"
+        },
+        {
+          "action": "longClick",
+          "selector": "id=habit_check_0_0",
+          "expect": "id=habit_check_0_0,text=?"
+        },
+        {
+          "action": "wait",
+          "selector": "id=habit_check_0_0,text=?"
+        }
+      ]
+    },
+    {
+      "id": "F30",
+      "screen": "Settings",
+      "description": "Reverse order of days moves today's column from the first place to the last and back, with the same entry followed.",
+      "feature": "calendar-preferences",
+      "parts": [
+        "setting:pref_checkmark_reverse_order"
+      ],
+      "steps": [
+        {
+          "action": "click",
+          "selector": "id=pref_checkmark_reverse_order"
+        },
+        {
+          "action": "keyEvent",
+          "key": "Back",
+          "expect": "id=add_habit"
+        },
+        {
+          "action": "click",
+          "selector": "id=add_habit"
+        },
+        {
+          "action": "click",
+          "selector": "id=habit_type_yes_no"
+        },
+        {
+          "action": "inputText",
+          "selector": "id=habit_name",
+          "text": "Flip days"
+        },
+        {
+          "action": "click",
+          "selector": "id=save_habit",
+          "expect": "id=habit_name_0,text=Flip days"
+        },
+        {
+          "action": "click",
+          "selector": "id=habit_check_0_4",
+          "expect": "id=checkmark_dialog",
+          "note": "Reversed, the fifth column is today."
+        },
+        {
+          "action": "click",
+          "selector": "id=entry_yes"
+        },
+        {
+          "action": "inputText",
+          "selector": "id=entry_note",
+          "text": "Today note"
+        },
+        {
+          "action": "click",
+          "selector": "id=save_entry",
+          "expect": "id=habit_check_0_4,text=\u2713"
+        },
+        {
+          "action": "wait",
+          "selector": "id=entry_note_0_4"
+        },
+        {
+          "action": "click",
+          "selector": "id=open_menu",
+          "expect": "id=habit_menu"
+        },
+        {
+          "action": "click",
+          "selector": "id=menu_settings",
+          "expect": "id=settings_list"
+        },
+        {
+          "action": "click",
+          "selector": "id=pref_checkmark_reverse_order"
+        },
+        {
+          "action": "keyEvent",
+          "key": "Back",
+          "expect": "id=add_habit"
+        },
+        {
+          "action": "wait",
+          "selector": "id=entry_note_0_0",
+          "note": "Same day, same entry: back in the first column once the order is not reversed."
+        }
+      ]
+    },
+    {
+      "id": "F31",
+      "screen": "Settings",
+      "description": "First day of the week changes which weekday the weekly frequency chart starts at.",
+      "feature": "calendar-preferences",
+      "parts": [
+        "setting:pref_first_weekday"
+      ],
+      "steps": [
+        {
+          "action": "click",
+          "selector": "id=pref_first_weekday",
+          "expect": "id=first_weekday_picker"
+        },
+        {
+          "action": "click",
+          "selector": "id=first_weekday_sunday",
+          "expect": "id=pref_first_weekday,text=Sunday"
+        },
+        {
+          "action": "keyEvent",
+          "key": "Back",
+          "expect": "id=add_habit"
+        },
+        {
+          "action": "click",
+          "selector": "id=add_habit"
+        },
+        {
+          "action": "click",
+          "selector": "id=habit_type_yes_no"
+        },
+        {
+          "action": "inputText",
+          "selector": "id=habit_name",
+          "text": "Week start"
+        },
+        {
+          "action": "click",
+          "selector": "id=save_habit",
+          "expect": "id=habit_name_0,text=Week start"
+        },
+        {
+          "action": "longClick",
+          "selector": "id=habit_check_0_0",
+          "expect": "id=habit_check_0_0,text=\u2713"
+        },
+        {
+          "action": "click",
+          "selector": "id=habit_name_0",
+          "expect": "id=frequency_card"
+        },
+        {
+          "action": "wait",
+          "selector": "id=frequency_day_0,text=SUN",
+          "note": "The weekly chart's first row follows the preference; the default is MON."
+        }
+      ]
+    },
+    {
+      "id": "F32",
+      "screen": "Settings",
+      "description": "Extend day a few hours past midnight is applied by the date layer when the list loads, and is still applied after a relaunch.",
+      "feature": "calendar-preferences",
+      "parts": [
+        "setting:pref_midnight_delay"
+      ],
+      "steps": [
+        {
+          "action": "click",
+          "selector": "id=pref_midnight_delay"
+        },
+        {
+          "action": "keyEvent",
+          "key": "Back",
+          "expect": "id=add_habit",
+          "observe": {
+            "with": "log",
+            "pattern": "DayBoundary today=[0-9]+ offset=3",
+            "expect": "appears",
+            "withinMs": 3000
+          },
+          "note": "The list reloads the civil day through the delay: the date layer logs it."
+        },
+        {
+          "action": "relaunch"
+        },
+        {
+          "action": "wait",
+          "selector": "id=add_habit",
+          "observe": {
+            "with": "log",
+            "pattern": "DayBoundary today=[0-9]+ offset=3",
+            "expect": "appears",
+            "withinMs": 5000
+          },
+          "note": "Logged again from the restarted app, so the setting was persisted in preferences."
+        }
+      ]
+    },
+    {
+      "id": "F33",
+      "screen": "HabitList",
+      "description": "Dark theme from the overflow menu changes the list's colors, and the list is still dark after a relaunch.",
+      "feature": "theme-and-animation",
+      "parts": [
+        "menu:list_habits/actionToggleNightMode",
+        "doc:README.md#features/beautiful-minimalistic-and-lightweight-interface"
+      ],
+      "trajectory": "s14",
+      "steps": [
+        {
+          "action": "click",
+          "selector": "id=add_habit"
+        },
+        {
+          "action": "click",
+          "selector": "id=habit_type_yes_no"
+        },
+        {
+          "action": "inputText",
+          "selector": "id=habit_name",
+          "text": "Night owl"
+        },
+        {
+          "action": "click",
+          "selector": "id=save_habit",
+          "expect": "id=habit_name_0,text=Night owl",
+          "observe": {
+            "with": "frames",
+            "selector": "id=page_HabitList",
+            "expect": "not-blank",
+            "forMs": 800,
+            "samples": 2
+          },
+          "note": "The list with its habit row, in the light theme the app starts in."
+        },
+        {
+          "action": "click",
+          "selector": "id=open_menu",
+          "expect": "id=habit_menu"
+        },
+        {
+          "action": "click",
+          "selector": "id=menu_night_mode",
+          "expect": "id=habit_row_0",
+          "observe": {
+            "with": "frames",
+            "selector": "id=page_HabitList",
+            "expect": "differs-from",
+            "step": 4,
+            "forMs": 800,
+            "samples": 2
+          }
+        },
+        {
+          "action": "relaunch"
+        },
+        {
+          "action": "wait",
+          "selector": "id=habit_name_0,text=Night owl",
+          "observe": {
+            "with": "frames",
+            "selector": "id=page_HabitList",
+            "expect": "same-as",
+            "step": 6,
+            "forMs": 800,
+            "samples": 2
+          }
+        }
+      ]
+    },
+    {
+      "id": "F34",
+      "screen": "HabitList",
+      "description": "Use pure black in dark theme darkens the dark list, and turning it off brings the grey background back.",
+      "feature": "theme-and-animation",
+      "parts": [
+        "setting:pref_pure_black"
+      ],
+      "steps": [
+        {
+          "action": "click",
+          "selector": "id=open_menu",
+          "expect": "id=habit_menu"
+        },
+        {
+          "action": "click",
+          "selector": "id=menu_night_mode",
+          "expect": "id=add_habit"
+        },
+        {
+          "action": "wait",
+          "selector": "id=page_HabitList",
+          "observe": {
+            "with": "frames",
+            "selector": "id=page_HabitList",
+            "expect": "not-blank",
+            "forMs": 800,
+            "samples": 2
+          },
+          "note": "The dark theme, grey, before pure black: the list is empty, so only the background is compared."
+        },
+        {
+          "action": "click",
+          "selector": "id=open_menu",
+          "expect": "id=habit_menu"
+        },
+        {
+          "action": "click",
+          "selector": "id=menu_settings",
+          "expect": "id=settings_list"
+        },
+        {
+          "action": "click",
+          "selector": "id=pref_pure_black"
+        },
+        {
+          "action": "keyEvent",
+          "key": "Back",
+          "expect": "id=add_habit",
+          "observe": {
+            "with": "frames",
+            "selector": "id=page_HabitList",
+            "expect": "differs-from",
+            "step": 3,
+            "forMs": 800,
+            "samples": 2
+          }
+        },
+        {
+          "action": "click",
+          "selector": "id=open_menu",
+          "expect": "id=habit_menu"
+        },
+        {
+          "action": "click",
+          "selector": "id=menu_settings",
+          "expect": "id=settings_list"
+        },
+        {
+          "action": "click",
+          "selector": "id=pref_pure_black"
+        },
+        {
+          "action": "keyEvent",
+          "key": "Back",
+          "expect": "id=add_habit",
+          "observe": {
+            "with": "frames",
+            "selector": "id=page_HabitList",
+            "expect": "same-as",
+            "step": 3,
+            "forMs": 800,
+            "samples": 2
+          }
+        }
+      ]
+    },
+    {
+      "id": "F35",
+      "screen": "HabitList",
+      "description": "A new checkmark plays the confetti animation, and with animations disabled the same checkmark lands without any movement.",
+      "feature": "theme-and-animation",
+      "parts": [
+        "setting:pref_disable_animation"
+      ],
+      "steps": [
+        {
+          "action": "click",
+          "selector": "id=add_habit"
+        },
+        {
+          "action": "click",
+          "selector": "id=habit_type_yes_no"
+        },
+        {
+          "action": "inputText",
+          "selector": "id=habit_name",
+          "text": "Burst"
+        },
+        {
+          "action": "click",
+          "selector": "id=save_habit",
+          "expect": "id=habit_name_0,text=Burst"
+        },
+        {
+          "action": "longClick",
+          "selector": "id=habit_check_0_1",
+          "expect": "id=habit_check_0_1,text=\u2713",
+          "observe": {
+            "with": "frames",
+            "selector": "id=habit_check_0_1",
+            "expect": "changes",
+            "forMs": 2200,
+            "samples": 4
+          },
+          "note": "The confetti burst is drawn inside the checkmark's own cell and runs for about two seconds."
+        },
+        {
+          "action": "click",
+          "selector": "id=open_menu",
+          "expect": "id=habit_menu"
+        },
+        {
+          "action": "click",
+          "selector": "id=menu_settings",
+          "expect": "id=settings_list"
+        },
+        {
+          "action": "click",
+          "selector": "id=pref_disable_animation"
+        },
+        {
+          "action": "keyEvent",
+          "key": "Back",
+          "expect": "id=add_habit"
+        },
+        {
+          "action": "longClick",
+          "selector": "id=habit_check_0_0",
+          "expect": "id=habit_check_0_0,text=\u2713",
+          "observe": {
+            "with": "frames",
+            "selector": "id=habit_check_0_0",
+            "expect": "stays",
+            "forMs": 2200,
+            "samples": 4
+          }
+        }
+      ]
+    },
+    {
+      "id": "F36",
+      "screen": "HabitList",
+      "description": "Settings opens from the overflow menu and holds every interface and reminder row of this slice.",
+      "feature": "settings-screen",
+      "parts": [
+        "menu:list_habits/actionSettings"
+      ],
+      "trajectory": "s15",
+      "steps": [
+        {
+          "action": "click",
+          "selector": "id=open_menu",
+          "expect": "id=habit_menu"
+        },
+        {
+          "action": "click",
+          "selector": "id=menu_settings",
+          "expect": "id=settings_list"
+        },
+        {
+          "action": "wait",
+          "selector": "id=settings_title,text=Settings"
+        },
+        {
+          "action": "wait",
+          "selector": "id=settings_section_interface"
+        },
+        {
+          "action": "wait",
+          "selector": "id=pref_short_toggle"
+        },
+        {
+          "action": "wait",
+          "selector": "id=pref_skip_enabled"
+        },
+        {
+          "action": "wait",
+          "selector": "id=pref_unknown_enabled"
+        },
+        {
+          "action": "wait",
+          "selector": "id=pref_checkmark_reverse_order"
+        },
+        {
+          "action": "wait",
+          "selector": "id=pref_first_weekday"
+        },
+        {
+          "action": "wait",
+          "selector": "id=pref_midnight_delay"
+        },
+        {
+          "action": "wait",
+          "selector": "id=pref_pure_black"
+        },
+        {
+          "action": "wait",
+          "selector": "id=pref_disable_animation"
+        },
+        {
+          "action": "wait",
+          "selector": "id=settings_section_reminders"
+        },
+        {
+          "action": "wait",
+          "selector": "id=pref_reminder_customize",
+          "note": "No database, troubleshooting, links or development rows: those features are later slices and their entries are left out, not disabled."
+        }
+      ]
+    },
+    {
+      "id": "F37",
+      "screen": "HabitList",
+      "description": "A habit's reminder time and weekdays are saved, published to the system's reminder agent, and published again when the app starts.",
+      "feature": "reminders-schedule",
+      "parts": [
+        "doc:README.md#features/reminders-schedule-notifications-to-remind-you-o"
+      ],
+      "steps": [
+        {
+          "action": "click",
+          "selector": "id=add_habit"
+        },
+        {
+          "action": "click",
+          "selector": "id=habit_type_yes_no"
+        },
+        {
+          "action": "inputText",
+          "selector": "id=habit_name",
+          "text": "Stretch"
+        },
+        {
+          "action": "inputText",
+          "selector": "id=habit_question",
+          "text": "Did you stretch?"
+        },
+        {
+          "action": "click",
+          "selector": "id=habit_reminder",
+          "expect": "id=reminder_time_dialog"
+        },
+        {
+          "action": "inputText",
+          "selector": "id=reminder_hour",
+          "text": "8",
+          "clear": true
+        },
+        {
+          "action": "inputText",
+          "selector": "id=reminder_minute",
+          "text": "30",
+          "clear": true
+        },
+        {
+          "action": "click",
+          "selector": "id=save_reminder_time",
+          "expect": "id=habit_reminder,text=08:30"
+        },
+        {
+          "action": "click",
+          "selector": "id=reminder_days",
+          "expect": "id=weekday_picker"
+        },
+        {
+          "action": "click",
+          "selector": "id=weekday_sunday"
+        },
+        {
+          "action": "click",
+          "selector": "id=dialog_confirm",
+          "expect": "id=reminder_days,text=6 days a week"
+        },
+        {
+          "action": "click",
+          "selector": "id=save_habit",
+          "expect": "id=habit_name_0,text=Stretch",
+          "observe": [
+            {
+              "with": "log",
+              "pattern": "ReminderScheduler publish .*hour=8 minute=30 days=63",
+              "expect": "appears",
+              "withinMs": 4000
+            },
+            {
+              "with": "log",
+              "pattern": "ReminderScheduler publish .*title=Stretch content=Did you stretch\\?",
+              "expect": "appears",
+              "withinMs": 4000
+            },
+            {
+              "with": "file",
+              "path": "files/reminders.json",
+              "expect": "matches",
+              "pattern": "\"hour\":8,\"minute\":30,\"days\":\\[1,2,3,4,5,6\\]",
+              "withinMs": 4000
+            }
+          ],
+          "note": "The log line and the registry both are the request handed to reminderAgentManager: hour, minute, weekday mask and the notification's texts."
+        },
+        {
+          "action": "click",
+          "selector": "id=habit_name_0",
+          "expect": "id=detail_title,text=Stretch"
+        },
+        {
+          "action": "wait",
+          "selector": "id=reminder_value,text=08:30"
+        },
+        {
+          "action": "relaunch"
+        },
+        {
+          "action": "wait",
+          "selector": "id=habit_name_0,text=Stretch",
+          "observe": {
+            "with": "log",
+            "pattern": "ReminderScheduler reconcile count=1",
+            "expect": "appears",
+            "withinMs": 6000
+          },
+          "note": "EntryAbility.onCreate reconciles: the reminder is republished after the restart, without a boot subscriber."
+        },
+        {
+          "action": "click",
+          "selector": "id=habit_name_0",
+          "expect": "id=reminder_value,text=08:30"
+        }
+      ]
+    },
+    {
+      "id": "F38",
+      "screen": "HabitList",
+      "description": "Removing a habit's reminder cancels its published native reminder and clears the registry.",
+      "feature": "reminders-schedule",
+      "steps": [
+        {
+          "action": "click",
+          "selector": "id=add_habit"
+        },
+        {
+          "action": "click",
+          "selector": "id=habit_type_yes_no"
+        },
+        {
+          "action": "inputText",
+          "selector": "id=habit_name",
+          "text": "Change mind"
+        },
+        {
+          "action": "click",
+          "selector": "id=habit_reminder",
+          "expect": "id=reminder_time_dialog"
+        },
+        {
+          "action": "inputText",
+          "selector": "id=reminder_hour",
+          "text": "7",
+          "clear": true
+        },
+        {
+          "action": "inputText",
+          "selector": "id=reminder_minute",
+          "text": "15",
+          "clear": true
+        },
+        {
+          "action": "click",
+          "selector": "id=save_reminder_time",
+          "expect": "id=habit_reminder,text=07:15"
+        },
+        {
+          "action": "click",
+          "selector": "id=save_habit",
+          "expect": "id=habit_name_0,text=Change mind"
+        },
+        {
+          "action": "click",
+          "selector": "id=habit_name_0",
+          "expect": "id=detail_title,text=Change mind"
+        },
+        {
+          "action": "click",
+          "selector": "id=edit_habit",
+          "expect": "id=habit_name"
+        },
+        {
+          "action": "click",
+          "selector": "id=reminder_clear",
+          "expect": "id=habit_reminder,text=Off"
+        },
+        {
+          "action": "click",
+          "selector": "id=save_habit",
+          "expect": "id=detail_title,text=Change mind"
+        },
+        {
+          "action": "wait",
+          "selector": "id=reminder_value,text=Off",
+          "observe": [
+            {
+              "with": "log",
+              "pattern": "ReminderScheduler cancel habit=[0-9]+",
+              "expect": "appears",
+              "withinMs": 4000
+            },
+            {
+              "with": "file",
+              "path": "files/reminders.json",
+              "expect": "matches",
+              "pattern": "\"published\":\\[\\]",
+              "withinMs": 4000
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "F39",
+      "screen": "Settings",
+      "description": "Customize notifications opens the notification controls and writes the state of the reminder channel to the system.",
+      "feature": "reminder-notifications",
+      "parts": [
+        "setting:reminderCustomize"
+      ],
+      "steps": [
+        {
+          "action": "click",
+          "selector": "id=pref_reminder_customize",
+          "expect": "id=notification_settings_dialog"
+        },
+        {
+          "action": "wait",
+          "selector": "id=notification_state",
+          "note": "The dialog reports whether the system lets the app post notifications; the allow row asks for the grant, a system prompt the walker does not drive."
+        },
+        {
+          "action": "click",
+          "selector": "id=notification_slot",
+          "observe": {
+            "with": "log",
+            "pattern": "NotificationSlot type=REMINDER enabled=(true|false)",
+            "expect": "appears",
+            "withinMs": 3000
+          },
+          "note": "Toggling the reminder channel calls notificationManager.setSlot; the log is the request."
+        },
+        {
+          "action": "click",
+          "selector": "id=notification_done",
+          "expect": "id=settings_list"
+        }
+      ]
+    },
+    {
+      "id": "F40",
+      "screen": "HabitList",
+      "description": "A yes/no habit's reminder asks the habit's question, offers Snooze and Close, and its sheet is the app's Yes/No entry.",
+      "feature": "reminder-notifications",
+      "steps": [
+        {
+          "action": "click",
+          "selector": "id=add_habit"
+        },
+        {
+          "action": "click",
+          "selector": "id=habit_type_yes_no"
+        },
+        {
+          "action": "inputText",
+          "selector": "id=habit_name",
+          "text": "Notify me"
+        },
+        {
+          "action": "inputText",
+          "selector": "id=habit_question",
+          "text": "Did you notify?"
+        },
+        {
+          "action": "click",
+          "selector": "id=habit_reminder",
+          "expect": "id=reminder_time_dialog"
+        },
+        {
+          "action": "inputText",
+          "selector": "id=reminder_hour",
+          "text": "21",
+          "clear": true
+        },
+        {
+          "action": "inputText",
+          "selector": "id=reminder_minute",
+          "text": "0",
+          "clear": true
+        },
+        {
+          "action": "click",
+          "selector": "id=save_reminder_time",
+          "expect": "id=habit_reminder,text=21:00"
+        },
+        {
+          "action": "click",
+          "selector": "id=reminder_days",
+          "expect": "id=weekday_picker"
+        },
+        {
+          "action": "click",
+          "selector": "id=weekday_saturday"
+        },
+        {
+          "action": "click",
+          "selector": "id=weekday_sunday"
+        },
+        {
+          "action": "click",
+          "selector": "id=dialog_confirm",
+          "expect": "id=reminder_days,text=Monday to Friday"
+        },
+        {
+          "action": "click",
+          "selector": "id=save_habit",
+          "expect": "id=habit_name_0,text=Notify me",
+          "observe": [
+            {
+              "with": "log",
+              "pattern": "ReminderScheduler publish .*hour=21 minute=0 days=31",
+              "expect": "appears",
+              "withinMs": 4000
+            },
+            {
+              "with": "log",
+              "pattern": "ReminderScheduler publish .*buttons=SNOOZE,CLOSE snoozeTimes=2 interval=[0-9]+ tapDismissed=true",
+              "expect": "appears",
+              "withinMs": 4000
+            },
+            {
+              "with": "log",
+              "pattern": "ReminderScheduler publish .*entry=toggle",
+              "expect": "appears",
+              "withinMs": 4000
+            },
+            {
+              "with": "file",
+              "path": "files/reminders.json",
+              "expect": "matches",
+              "pattern": "\"days\":\\[1,2,3,4,5\\]",
+              "withinMs": 4000
+            },
+            {
+              "with": "file",
+              "path": "files/reminders.json",
+              "expect": "matches",
+              "pattern": "\"content\":\"Did you notify\\?\"",
+              "withinMs": 4000
+            }
+          ],
+          "note": "Normal-app signing allows only CLOSE and SNOOZE on the notification; the Yes and No the user acts on are the foreground sheet this habit opens."
+        },
+        {
+          "action": "click",
+          "selector": "id=habit_check_0_0",
+          "expect": "id=checkmark_dialog"
+        },
+        {
+          "action": "wait",
+          "selector": "id=entry_yes"
+        },
+        {
+          "action": "wait",
+          "selector": "id=entry_no"
+        },
+        {
+          "action": "click",
+          "selector": "id=dialog_cancel",
+          "expect": "id=habit_row_0"
+        }
+      ]
+    },
+    {
+      "id": "F41",
+      "screen": "HabitList",
+      "description": "A measurable habit's reminder carries the number entry intent, and its value is filled in the app's own number dialog.",
+      "feature": "reminder-notifications",
+      "steps": [
+        {
+          "action": "click",
+          "selector": "id=add_habit"
+        },
+        {
+          "action": "click",
+          "selector": "id=habit_type_measurable"
+        },
+        {
+          "action": "inputText",
+          "selector": "id=habit_name",
+          "text": "Measure"
+        },
+        {
+          "action": "inputText",
+          "selector": "id=habit_question",
+          "text": "How far?"
+        },
+        {
+          "action": "inputText",
+          "selector": "id=habit_unit",
+          "text": "km"
+        },
+        {
+          "action": "inputText",
+          "selector": "id=habit_target",
+          "text": "5"
+        },
+        {
+          "action": "click",
+          "selector": "id=habit_reminder",
+          "expect": "id=reminder_time_dialog"
+        },
+        {
+          "action": "inputText",
+          "selector": "id=reminder_hour",
+          "text": "6",
+          "clear": true
+        },
+        {
+          "action": "inputText",
+          "selector": "id=reminder_minute",
+          "text": "45",
+          "clear": true
+        },
+        {
+          "action": "click",
+          "selector": "id=save_reminder_time",
+          "expect": "id=habit_reminder,text=06:45"
+        },
+        {
+          "action": "click",
+          "selector": "id=save_habit",
+          "expect": "id=habit_name_0,text=Measure",
+          "observe": [
+            {
+              "with": "log",
+              "pattern": "ReminderScheduler publish .*entry=enter",
+              "expect": "appears",
+              "withinMs": 4000
+            },
+            {
+              "with": "file",
+              "path": "files/reminders.json",
+              "expect": "matches",
+              "pattern": "\"entry\":\"enter\"",
+              "withinMs": 4000
+            }
+          ],
+          "note": "The published reminder carries entry=enter, so a tap opens the number dialog rather than the yes/no sheet."
+        },
+        {
+          "action": "click",
+          "selector": "id=habit_value_0_0",
+          "expect": "id=number_dialog"
+        },
+        {
+          "action": "inputText",
+          "selector": "id=number_value",
+          "text": "4.5",
+          "clear": true
+        },
+        {
+          "action": "click",
+          "selector": "id=save_number",
+          "expect": "id=habit_value_0_0,text=4.5"
+        }
+      ]
+    },
+    {
+      "id": "F42",
+      "screen": "HabitList",
+      "description": "The Score and History chart intervals are remembered for each habit type across a relaunch: Week/Week for a yes/no habit and Day for a measurable one by default, Month and Quarter once picked, and the yes/no History picker has no Day.",
+      "feature": "habit-detail",
+      "steps": [
+        {
+          "action": "click",
+          "selector": "id=add_habit"
+        },
+        {
+          "action": "click",
+          "selector": "id=habit_type_yes_no"
+        },
+        {
+          "action": "inputText",
+          "selector": "id=habit_name",
+          "text": "Interval test"
+        },
+        {
+          "action": "click",
+          "selector": "id=save_habit",
+          "expect": "id=habit_name_0,text=Interval test"
+        },
+        {
+          "action": "click",
+          "selector": "id=habit_name_0",
+          "expect": "id=overview_card"
+        },
+        {
+          "action": "wait",
+          "selector": "id=spinner_value,text=Week",
+          "note": "The Score chart starts weekly."
+        },
+        {
+          "action": "wait",
+          "selector": "id=boolSpinner_value,text=Week",
+          "note": "A yes/no habit's History chart starts weekly too."
+        },
+        {
+          "action": "click",
+          "selector": "id=spinner",
+          "expect": "id=score_interval_dialog"
+        },
+        {
+          "action": "click",
+          "selector": "id=score_interval_month",
+          "expect": "id=spinner_value,text=Month"
+        },
+        {
+          "action": "click",
+          "selector": "id=boolSpinner",
+          "expect": "id=history_interval_dialog"
+        },
+        {
+          "action": "wait",
+          "selector": "id=history_interval_day",
+          "gone": true,
+          "note": "As in the original, the yes/no History picker leaves Day out: Week, Month, Quarter, Year."
+        },
+        {
+          "action": "click",
+          "selector": "id=history_interval_quarter",
+          "expect": "id=boolSpinner_value,text=Quarter"
+        },
+        {
+          "action": "relaunch"
+        },
+        {
+          "action": "wait",
+          "selector": "id=habit_name_0,text=Interval test"
+        },
+        {
+          "action": "click",
+          "selector": "id=habit_name_0",
+          "expect": "id=overview_card"
+        },
+        {
+          "action": "wait",
+          "selector": "id=spinner_value,text=Month",
+          "note": "Read back from preferences: the choice outlived the process."
+        },
+        {
+          "action": "wait",
+          "selector": "id=boolSpinner_value,text=Quarter"
+        },
+        {
+          "action": "click",
+          "selector": "id=nav_back",
+          "expect": "id=add_habit"
+        },
+        {
+          "action": "click",
+          "selector": "id=add_habit"
+        },
+        {
+          "action": "click",
+          "selector": "id=habit_type_measurable"
+        },
+        {
+          "action": "inputText",
+          "selector": "id=habit_name",
+          "text": "Interval measure"
+        },
+        {
+          "action": "inputText",
+          "selector": "id=habit_unit",
+          "text": "km"
+        },
+        {
+          "action": "inputText",
+          "selector": "id=habit_target",
+          "text": "5"
+        },
+        {
+          "action": "click",
+          "selector": "id=save_habit",
+          "expect": "id=habit_name_1,text=Interval measure"
+        },
+        {
+          "action": "click",
+          "selector": "id=habit_name_1",
+          "expect": "id=overview_card"
+        },
+        {
+          "action": "wait",
+          "selector": "id=boolSpinner_value,text=Day",
+          "note": "The measurable History chart has its own preference and starts daily."
+        }
       ]
     }
   ]

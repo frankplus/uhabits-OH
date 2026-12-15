@@ -6,6 +6,8 @@ import { hilog } from '@kit.PerformanceAnalysisKit';
 import { BusinessError } from '@kit.BasicServicesKit';
 import { KeyboardAvoidMode, window } from '@kit.ArkUI';
 import { HabitStore } from '../model/HabitStore';
+import { SettingsStore } from '../model/SettingsStore';
+import { ReminderStore } from '../model/ReminderStore';
 
 const DOMAIN = 0x0000;
 const TAG = 'EntryAbility';
@@ -55,6 +57,16 @@ export default class EntryAbility extends UIAbility {
       await HabitStore.getInstance().init(this.context);
     } catch (err) {
       hilog.error(DOMAIN, TAG, 'HabitStore.init failed: %{public}s', JSON.stringify(err));
+    }
+    try {
+      await SettingsStore.getInstance().init(this.context);
+    } catch (err) {
+      hilog.error(DOMAIN, TAG, 'SettingsStore.init failed: %{public}s', JSON.stringify(err));
+    }
+    try {
+      await ReminderStore.getInstance().init(this.context);
+    } catch (err) {
+      hilog.error(DOMAIN, TAG, 'ReminderStore.init failed: %{public}s', JSON.stringify(err));
     }
   }
 

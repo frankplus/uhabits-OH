@@ -1,6 +1,6 @@
 // Parts of the EditHabit form: a labelled row that opens a picker, and the habit colour row.
 import { AppColors, Radius, Size, Space, Type } from '../../theme/Theme';
-import { Icons, TextButton } from '../../kit/Kit';
+import { Icons, TextButton, TextField } from '../../kit/Kit';
 import { paletteColor } from '../../common/Palette';
 
 /**
@@ -111,6 +111,10 @@ export struct ReminderFields {
     return `${this.twoDigits(this.hour)}:${this.twoDigits(this.minute)}`;
   }
 
+  /**
+   * The weekdays as the original's WeekdayList.toFormattedString reads them: every day, the working week, the
+   * weekend, and otherwise how many days a week it rings on.
+   */
   private daysLabel(): ResourceStr {
     const days = this.days;
     if (days === 127) {
@@ -122,27 +126,6 @@ export struct ReminderFields {
     if (days === 96) {
       return $r('app.string.weekends');
     }
-    if (days === 1) {
-      return $r('app.string.weekday_monday');
-    }
-    if (days === 2) {
-      return $r('app.string.weekday_tuesday');
-    }
-    if (days === 4) {
-      return $r('app.string.weekday_wednesday');
-    }
-    if (days === 8) {
-      return $r('app.string.weekday_thursday');
-    }
-    if (days === 16) {
-      return $r('app.string.weekday_friday');
-    }
-    if (days === 32) {
-      return $r('app.string.weekday_saturday');
-    }
-    if (days === 64) {
-      return $r('app.string.weekday_sunday');
-    }
     let count = 0;
     for (let bit = 0; bit < 7; bit++) {
       if ((days & (1 << bit)) !== 0) {
@@ -150,7 +133,7 @@ export struct ReminderFields {
       }
     }
     if (count === 0) {
-      return $r('app.string.reminder_off');
+      return $r('app.string.any_day');
     }
     return $r('app.string.reminder_days_count', count);
   }
@@ -185,5 +168,40 @@ export struct ReminderFields {
     }
     .width('100%')
     .alignItems(HorizontalAlign.Start)
+  }
+}
+
+/** The reminder time dialog's two number fields: the hour (0-23) and the minute (0-59), as the page keeps them. */
+@ComponentV2
+export struct ReminderTimeFields {
+  @Param hourText: string = '';
+  @Param minuteText: string = '';
+  @Event onHour: (value: string) => void = (value: string) => {
+  };
+  @Event onMinute: (value: string) => void = (value: string) => {
+  };
+
+  build() {
+    Column({ space: Space.m }) {
+      TextField({
+        label: $r('app.string.hour'),
+        text: this.hourText,
+        inputType: InputType.Number,
+        eid: 'reminder_hour',
+        onChange: (value: string) => {
+          this.onHour(value);
+        }
+      })
+      TextField({
+        label: $r('app.string.minute'),
+        text: this.minuteText,
+        inputType: InputType.Number,
+        eid: 'reminder_minute',
+        onChange: (value: string) => {
+          this.onMinute(value);
+        }
+      })
+    }
+    .width('100%')
   }
 }

@@ -5,11 +5,12 @@
 // overlay parts (ConfirmDialog, ContentDialog, BottomSheet, NavDrawer) go last in the Stack.
 // Push other screens with this.pathStack.pushPathByName(<name>, <string param>).
 import { AppColors, Space } from '../theme/Theme';
-import { AppBar, ChoiceRow, ContentDialog, Snackbar, TextButton, TextField } from '../kit/Kit';
+import { AppBar, Snackbar, TextButton, TextField } from '../kit/Kit';
 import { Habit } from '../model/Habit';
 import { HabitStore } from '../model/HabitStore';
 import { ColorField, PickerRow, ReminderFields } from '../components/edithabit/FormRows';
-import { ColorPickerGrid, FrequencyPicker, WeekdayPicker } from '../components/edithabit/Pickers';
+import { EditHabitOverlays } from '../components/edithabit/EditHabitOverlays';
+import { ReminderStore } from '../model/ReminderStore';
 import { formatNumber } from '../common/Palette';
 
 @ComponentV2
@@ -33,6 +34,8 @@ export struct EditHabitPage {
   @Local reminderHour: number = -1;
   @Local reminderMinute: number = -1;
   @Local reminderDays: number = 127;
+  @Local reminderHourText: string = '';
+  @Local reminderMinuteText: string = '';
   @Local nameInvalid: boolean = false;
   @Local targetInvalid: boolean = false;
   @Local saving: boolean = false;
@@ -40,6 +43,7 @@ export struct EditHabitPage {
   @Local frequencyShown: boolean = false;
   @Local targetTypeShown: boolean = false;
   @Local daysShown: boolean = false;
+  @Local timeShown: boolean = false;
   @Local errorShown: boolean = false;
   @Local errorText: ResourceStr = '';
   private store: HabitStore = HabitStore.getInstance();
@@ -121,6 +125,11 @@ export struct EditHabitPage {
         habit.unit = '';
       }
       await this.store.saveHabit(habit);
+      if (habit.reminderHour >= 0 && habit.reminderMinute >= 0 && habit.reminderDays !== 0) {
+        await ReminderStore.getInstance().publish(habit);
+      } else {
+        await ReminderStore.getInstance().cancel(habit.id);
+      }
       this.getUIContext().getFocusController().clearFocus();
       this.saving = false;
       this.pathStack.pop();
@@ -184,20 +193,27 @@ export struct EditHabitPage {
     this.frequencyShown = false;
   }
 
-  private pickReminderTime(): void {
-    const selected = new Date();
-    selected.setHours(this.reminderHour >= 0 ? this.reminderHour : 8);
-    selected.setMinutes(this.reminderMinute >= 0 ? this.reminderMinute : 0);
-    selected.setSeconds(0);
-    selected.setMilliseconds(0);
-    this.getUIContext().showTimePickerDialog({
-      selected: selected,
-      useMilitaryTime: true,
-      onAccept: (value: TimePickerResult) => {
-        this.reminderHour = value.hour;
-        this.reminderMinute = value.minute;
-      }
-    });
+  private twoDigits(value: number): string {
+    return value < 10 ? `0${value}` : `${value}`;
+  }
+
+  /** Seeds the dialog with the current time (08:00 when the habit has none) and opens it. */
+  private openReminderTime(): void {
+    const hour = this.reminderHour >= 0 ? this.reminderHour : 8;
+    const minute = this.reminderMinute >= 0 ? this.reminderMinute : 0;
+    this.reminderHourText = this.twoDigits(hour);
+    this.reminderMinuteText = this.twoDigits(minute);
+    this.timeShown = true;
+  }
+
+  /** The dialog's Save: the typed hour and minute, clamped to a real time of day, and close. */
+  private applyReminderTime(): void {
+    const hour = Number(this.reminderHourText);
+    const minute = Number(this.reminderMinuteText);
+    this.reminderHour = Number.isFinite(hour) ? Math.min(23, Math.max(0, Math.floor(hour))) : 0;
+    this.reminderMinute = Number.isFinite(minute) ? Math.min(59, Math.max(0, Math.floor(minute))) : 0;
+    this.getUIContext().getFocusController().clearFocus();
+    this.timeShown = false;
   }
 
   @Builder
@@ -261,38 +277,6 @@ export struct EditHabitPage {
   }
 
   @Builder
-  colorPickerContent() {
-    ColorPickerGrid({
-      selected: this.colorIndex,
-      onPick: (index: number) => {
-        this.colorIndex = index;
-        this.colorShown = false;
-      }
-    })
-  }
-
-  @Builder
-  frequencyContent() {
-    FrequencyPicker({
-      num: this.freqNum,
-      den: this.freqDen,
-      customNum: this.customNum,
-      customDen: this.customDen,
-      onPick: (num: number, den: number) => {
-        this.freqNum = num;
-        this.freqDen = den;
-        this.frequencyShown = false;
-      },
-      onCustomNum: (value: string) => {
-        this.customNum = value;
-      },
-      onCustomDen: (value: string) => {
-        this.customDen = value;
-      }
-    })
-  }
-
-  @Builder
   barActions() {
     TextButton({
       label: $r('app.string.save'),
@@ -305,36 +289,76 @@ export struct EditHabitPage {
   }
 
   @Builder
-  targetTypeContent() {
-    Column() {
-      ChoiceRow({
-        title: $r('app.string.target_type_at_least'),
-        selected: this.targetType === 0,
-        eid: 'target_at_least',
-        onTap: () => {
-          this.targetType = 0;
-          this.targetTypeShown = false;
-        }
-      })
-      ChoiceRow({
-        title: $r('app.string.target_type_at_most'),
-        selected: this.targetType === 1,
-        eid: 'target_at_most',
-        onTap: () => {
-          this.targetType = 1;
-          this.targetTypeShown = false;
-        }
-      })
-    }
-    .width('100%')
-  }
-
-  @Builder
-  weekdayContent() {
-    WeekdayPicker({
-      days: this.reminderDays,
-      onToggle: (days: number) => {
+  overlays() {
+    EditHabitOverlays({
+      colorShown: this.colorShown,
+      frequencyShown: this.frequencyShown,
+      targetTypeShown: this.targetTypeShown,
+      daysShown: this.daysShown,
+      timeShown: this.timeShown,
+      colorIndex: this.colorIndex,
+      freqNum: this.freqNum,
+      freqDen: this.freqDen,
+      customNum: this.customNum,
+      customDen: this.customDen,
+      targetType: this.targetType,
+      reminderDays: this.reminderDays,
+      reminderHourText: this.reminderHourText,
+      reminderMinuteText: this.reminderMinuteText,
+      onCloseColor: () => {
+        this.colorShown = false;
+      },
+      onPickColor: (index: number) => {
+        this.colorIndex = index;
+        this.colorShown = false;
+      },
+      onCloseFrequency: () => {
+        this.frequencyShown = false;
+      },
+      onPickFrequency: (num: number, den: number) => {
+        this.freqNum = num;
+        this.freqDen = den;
+        this.frequencyShown = false;
+      },
+      onCustomNum: (value: string) => {
+        this.customNum = value;
+      },
+      onCustomDen: (value: string) => {
+        this.customDen = value;
+      },
+      onSaveFrequency: () => {
+        this.applyCustomFrequency();
+      },
+      onCloseTargetType: () => {
+        this.targetTypeShown = false;
+      },
+      onPickTargetType: (type: number) => {
+        this.targetType = type;
+        this.targetTypeShown = false;
+      },
+      onCloseDays: () => {
+        this.daysShown = false;
+      },
+      onToggleDays: (days: number) => {
         this.reminderDays = days;
+      },
+      onSaveDays: () => {
+        if (this.reminderDays === 0) {
+          this.reminderDays = 127;
+        }
+        this.daysShown = false;
+      },
+      onCloseTime: () => {
+        this.timeShown = false;
+      },
+      onHour: (value: string) => {
+        this.reminderHourText = value;
+      },
+      onMinute: (value: string) => {
+        this.reminderMinuteText = value;
+      },
+      onSaveTime: () => {
+        this.applyReminderTime();
       }
     })
   }
@@ -396,7 +420,7 @@ export struct EditHabitPage {
                 minute: this.reminderMinute,
                 days: this.reminderDays,
                 onPickTime: () => {
-                  this.pickReminderTime();
+                  this.openReminderTime();
                 },
                 onPickDays: () => {
                   this.daysShown = true;
@@ -421,59 +445,7 @@ export struct EditHabitPage {
         }
         .width('100%')
         .height('100%')
-        ContentDialog({
-          shown: this.colorShown,
-          title: $r('app.string.change_color'),
-          showCancel: false,
-          eid: 'color_picker',
-          content: () => {
-            this.colorPickerContent();
-          },
-          onClose: () => {
-            this.colorShown = false;
-          }
-        })
-        ContentDialog({
-          shown: this.frequencyShown,
-          confirmLabel: $r('app.string.save'),
-          confirmId: 'save_frequency',
-          eid: 'frequency_picker',
-          content: () => {
-            this.frequencyContent();
-          },
-          onConfirm: () => {
-            this.applyCustomFrequency();
-          },
-          onClose: () => {
-            this.frequencyShown = false;
-          }
-        })
-        ContentDialog({
-          shown: this.targetTypeShown,
-          showCancel: false,
-          eid: 'target_type_picker',
-          content: () => {
-            this.targetTypeContent();
-          },
-          onClose: () => {
-            this.targetTypeShown = false;
-          }
-        })
-        ContentDialog({
-          shown: this.daysShown,
-          title: $r('app.string.select_weekdays'),
-          confirmLabel: $r('app.string.yes'),
-          eid: 'weekday_picker',
-          content: () => {
-            this.weekdayContent();
-          },
-          onConfirm: () => {
-            this.daysShown = false;
-          },
-          onClose: () => {
-            this.daysShown = false;
-          }
-        })
+        this.overlays()
         if (this.errorShown) {
           Snackbar({ message: this.errorText, eid: 'edit_habit_error', lifted: false })
         }
