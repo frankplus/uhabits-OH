@@ -1,0 +1,367 @@
+{
+ "display": {
+  "width": 1080,
+  "height": 2400
+ },
+ "tree": {
+  "type": "root",
+  "b": [
+   0,
+   0,
+   1,
+   1
+  ],
+  "children": [
+   {
+    "type": "FrameLayout",
+    "id": "action_bar_root",
+    "b": [
+     0,
+     0.0533,
+     1,
+     0.9738
+    ]
+   },
+   {
+    "type": "FrameLayout",
+    "id": "content",
+    "b": [
+     0,
+     0.0533,
+     1,
+     0.9738
+    ]
+   },
+   {
+    "type": "RelativeLayout",
+    "id": "container",
+    "b": [
+     0,
+     0.0533,
+     1,
+     0.9738
+    ]
+   },
+   {
+    "type": "ViewGroup",
+    "id": "toolbar",
+    "b": [
+     0,
+     0.0533,
+     1,
+     0.1146
+    ]
+   },
+   {
+    "type": "ImageButton",
+    "desc": "Navigate up",
+    "click": true,
+    "b": [
+     0,
+     0.0533,
+     0.1361,
+     0.1146
+    ]
+   },
+   {
+    "type": "TextView",
+    "text": "Run",
+    "b": [
+     0.175,
+     0.0692,
+     0.262,
+     0.0988
+    ],
+    "leaf": true
+   },
+   {
+    "type": "Button",
+    "id": "action_edit_habit",
+    "desc": "Edit",
+    "click": true,
+    "b": [
+     0.7657,
+     0.0575,
+     0.9028,
+     0.11
+    ]
+   },
+   {
+    "type": "ImageView",
+    "desc": "More options",
+    "click": true,
+    "b": [
+     0.9028,
+     0.0575,
+     1,
+     0.11
+    ]
+   },
+   {
+    "type": "ScrollView",
+    "id": "scrollView",
+    "scroll": true,
+    "b": [
+     0,
+     0.1146,
+     1,
+     0.9738
+    ]
+   },
+   {
+    "type": "LinearLayout",
+    "id": "linearLayout",
+    "b": [
+     0,
+     0.1146,
+     1,
+     0.9738
+    ]
+   },
+   {
+    "type": "LinearLayout",
+    "id": "subtitleCard",
+    "b": [
+     0,
+     0.1146,
+     1,
+     0.1663
+    ]
+   },
+   {
+    "type": "TextView",
+    "id": "targetIcon",
+    "text": "",
+    "b": [
+     0.1463,
+     0.1325,
+     0.1852,
+     0.1513
+    ],
+    "leaf": true
+   },
+   {
+    "type": "TextView",
+    "id": "targetText",
+    "text": "5 km",
+    "b": [
+     0.1954,
+     0.1313,
+     0.2704,
+     0.1525
+    ],
+    "leaf": true
+   },
+   {
+    "type": "TextView",
+    "id": "frequencyIcon",
+    "text": "",
+    "b": [
+     0.3093,
+     0.1338,
+     0.3389,
+     0.1504
+    ],
+    "leaf": true
+   },
+   {
+    "type": "TextView",
+    "id": "frequencyLabel",
+    "text": "Every day",
+    "b": [
+     0.3491,
+     0.1313,
+     0.4954,
+     0.1525
+    ],
+    "leaf": true
+   },
+   {
+    "type": "TextView",
+    "id": "reminderIcon",
+    "text": "",
+    "b": [
+     0.5343,
+     0.1338,
+     0.5639,
+     0.1504
+    ],
+    "leaf": true
+   },
+   {
+    "type": "TextView",
+    "id": "reminderLabel",
+    "text": "Off",
+    "b": [
+     0.5741,
+     0.1308,
+     0.6213,
+     0.1533
+    ],
+    "leaf": true
+   },
+   {
+    "type": "LinearLayout",
+    "id": "targetCard",
+    "b": [
+     0.0074,
+     0.1663,
+     0.9926,
+     0.3446
+    ]
+   },
+   {
+    "type": "TextView",
+    "id": "title",
+    "text": "Target",
+    "b": [
+     0.0463,
+     0.1796,
+     0.9824,
+     0.2033
+    ],
+    "leaf": true
+   },
+   {
+    "type": "View",
+    "id": "targetChart",
+    "b": [
+     0.0463,
+     0.2167,
+     0.9824,
+     0.3271
+    ]
+   },
+   {
+    "type": "LinearLayout",
+    "id": "scoreCard",
+    "b": [
+     0.0074,
+     0.3458,
+     0.9926,
+     0.6587
+    ]
+   },
+   {
+    "type": "TextView",
+    "id": "title",
+    "text": "Score",
+    "b": [
+     0.0463,
+     0.3633,
+     0.9824,
+     0.3871
+    ],
+    "leaf": true
+   },
+   {
+    "type": "Spinner",
+    "id": "spinner",
+    "click": true,
+    "scroll": true,
+    "b": [
+     0.712,
+     0.3633,
+     0.9824,
+     0.3875
+    ]
+   },
+   {
+    "type": "TextView",
+    "id": "text1",
+    "text": "Week",
+    "b": [
+     0.712,
+     0.3646,
+     0.8657,
+     0.3858
+    ]
+   },
+   {
+    "type": "View",
+    "id": "scoreView",
+    "b": [
+     0.0463,
+     0.4004,
+     0.9824,
+     0.6413
+    ]
+   },
+   {
+    "type": "LinearLayout",
+    "id": "barCard",
+    "b": [
+     0.0074,
+     0.66,
+     0.9926,
+     0.9729
+    ]
+   },
+   {
+    "type": "TextView",
+    "id": "title",
+    "text": "History",
+    "b": [
+     0.0463,
+     0.6775,
+     0.9824,
+     0.7013
+    ],
+    "leaf": true
+   },
+   {
+    "type": "Spinner",
+    "id": "numericalSpinner",
+    "click": true,
+    "scroll": true,
+    "b": [
+     0.712,
+     0.6775,
+     0.9824,
+     0.7017
+    ]
+   },
+   {
+    "type": "TextView",
+    "id": "text1",
+    "text": "Day",
+    "b": [
+     0.712,
+     0.6788,
+     0.8657,
+     0.7
+    ]
+   },
+   {
+    "type": "View",
+    "id": "chart",
+    "b": [
+     0.0463,
+     0.7146,
+     0.9824,
+     0.9554
+    ]
+   },
+   {
+    "type": "View",
+    "id": "statusBarBackground",
+    "b": [
+     0,
+     0,
+     1,
+     0.0533
+    ]
+   },
+   {
+    "type": "View",
+    "id": "navigationBarBackground",
+    "b": [
+     0,
+     0.9738,
+     1,
+     1
+    ]
+   }
+  ]
+ }
+}

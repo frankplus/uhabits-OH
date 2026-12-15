@@ -1,0 +1,116 @@
+{
+ "display": {
+  "width": 1080,
+  "height": 2400
+ },
+ "tree": {
+  "type": "root",
+  "b": [
+   0,
+   0,
+   1,
+   1
+  ],
+  "children": [
+   {
+    "type": "LinearLayout",
+    "id": "content",
+    "b": [
+     0.5139,
+     0.0667,
+     0.9907,
+     0.1192
+    ]
+   },
+   {
+    "type": "TextView",
+    "id": "title",
+    "text": "Dark theme",
+    "b": [
+     0.5528,
+     0.0808,
+     0.8352,
+     0.1046
+    ],
+    "leaf": true
+   },
+   {
+    "type": "CheckBox",
+    "id": "checkbox",
+    "checked": false,
+    "b": [
+     0.8352,
+     0.0667,
+     0.9519,
+     0.1192
+    ]
+   },
+   {
+    "type": "LinearLayout",
+    "id": "content",
+    "b": [
+     0.5139,
+     0.1192,
+     0.9907,
+     0.1717
+    ]
+   },
+   {
+    "type": "TextView",
+    "id": "title",
+    "text": "Settings",
+    "b": [
+     0.5528,
+     0.1333,
+     0.9519,
+     0.1571
+    ],
+    "leaf": true
+   },
+   {
+    "type": "LinearLayout",
+    "id": "content",
+    "b": [
+     0.5139,
+     0.1717,
+     0.9907,
+     0.2242
+    ]
+   },
+   {
+    "type": "TextView",
+    "id": "title",
+    "text": "Help & FAQ",
+    "b": [
+     0.5528,
+     0.1858,
+     0.9519,
+     0.2096
+    ],
+    "leaf": true
+   },
+   {
+    "type": "LinearLayout",
+    "id": "content",
+    "b": [
+     0.5139,
+     0.2242,
+     0.9907,
+     0.2767
+    ]
+   },
+   {
+    "type": "TextView",
+    "id": "title",
+    "text": "About",
+    "b": [
+     0.5528,
+     0.2383,
+     0.9519,
+     0.2621
+    ],
+    "leaf": true
+   }
+  ]
+ }
+}

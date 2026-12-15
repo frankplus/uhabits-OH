@@ -1,0 +1,115 @@
+{
+ "display": {
+  "width": 1080,
+  "height": 2400
+ },
+ "tree": {
+  "type": "root",
+  "b": [
+   0,
+   0,
+   1,
+   1
+  ],
+  "children": [
+   {
+    "type": "LinearLayout",
+    "id": "content",
+    "b": [
+     0.5231,
+     0.0667,
+     1,
+     0.1192
+    ]
+   },
+   {
+    "type": "TextView",
+    "id": "title",
+    "text": "Hide archived",
+    "b": [
+     0.562,
+     0.0808,
+     0.8444,
+     0.1046
+    ],
+    "leaf": true
+   },
+   {
+    "type": "CheckBox",
+    "id": "checkbox",
+    "checked": true,
+    "b": [
+     0.8444,
+     0.0667,
+     0.9611,
+     0.1192
+    ]
+   },
+   {
+    "type": "LinearLayout",
+    "id": "content",
+    "b": [
+     0.5231,
+     0.1192,
+     1,
+     0.1717
+    ]
+   },
+   {
+    "type": "TextView",
+    "id": "title",
+    "text": "Hide completed",
+    "b": [
+     0.562,
+     0.1333,
+     0.8444,
+     0.1571
+    ],
+    "leaf": true
+   },
+   {
+    "type": "CheckBox",
+    "id": "checkbox",
+    "checked": false,
+    "b": [
+     0.8444,
+     0.1192,
+     0.9611,
+     0.1717
+    ]
+   },
+   {
+    "type": "LinearLayout",
+    "id": "content",
+    "b": [
+     0.5231,
+     0.1717,
+     1,
+     0.2242
+    ]
+   },
+   {
+    "type": "TextView",
+    "id": "title",
+    "text": "Sort",
+    "b": [
+     0.562,
+     0.1858,
+     0.8833,
+     0.2096
+    ],
+    "leaf": true
+   },
+   {
+    "type": "ImageView",
+    "id": "submenuarrow",
+    "b": [
+     0.9028,
+     0.1846,
+     0.9611,
+     0.2108
+    ]
+   }
+  ]
+ }
+}

@@ -1,0 +1,248 @@
+{
+ "display": {
+  "width": 1080,
+  "height": 2400
+ },
+ "tree": {
+  "type": "root",
+  "b": [
+   0,
+   0,
+   1,
+   1
+  ],
+  "children": [
+   {
+    "type": "FrameLayout",
+    "id": "action_bar_root",
+    "b": [
+     0,
+     0.0533,
+     1,
+     0.9738
+    ]
+   },
+   {
+    "type": "FrameLayout",
+    "id": "content",
+    "b": [
+     0,
+     0.0533,
+     1,
+     0.9738
+    ]
+   },
+   {
+    "type": "ViewGroup",
+    "id": "toolbar",
+    "b": [
+     0,
+     0.0533,
+     1,
+     0.1146
+    ]
+   },
+   {
+    "type": "ImageButton",
+    "desc": "Navigate up",
+    "click": true,
+    "b": [
+     0,
+     0.0533,
+     0.1361,
+     0.1146
+    ]
+   },
+   {
+    "type": "TextView",
+    "text": "Edit habit",
+    "b": [
+     0.175,
+     0.0692,
+     0.3898,
+     0.0988
+    ],
+    "leaf": true
+   },
+   {
+    "type": "Button",
+    "id": "buttonSave",
+    "text": "SAVE",
+    "click": true,
+    "b": [
+     0.7472,
+     0.0575,
+     0.9611,
+     0.11
+    ]
+   },
+   {
+    "type": "EditText",
+    "id": "nameInput",
+    "text": "Exercise",
+    "click": true,
+    "b": [
+     0.0204,
+     0.1338,
+     0.7852,
+     0.1925
+    ]
+   },
+   {
+    "type": "TextView",
+    "text": "Name",
+    "b": [
+     0.0398,
+     0.1279,
+     0.1574,
+     0.1383
+    ],
+    "leaf": true
+   },
+   {
+    "type": "TextView",
+    "text": "Color",
+    "b": [
+     0.825,
+     0.1279,
+     0.9343,
+     0.1383
+    ],
+    "leaf": true
+   },
+   {
+    "type": "Button",
+    "id": "colorButton",
+    "click": true,
+    "b": [
+     0.8444,
+     0.1425,
+     0.9407,
+     0.1838
+    ]
+   },
+   {
+    "type": "EditText",
+    "id": "questionInput",
+    "text": "Did%20you%20exercise%20today%3F",
+    "click": true,
+    "b": [
+     0.0204,
+     0.2146,
+     0.9796,
+     0.2733
+    ]
+   },
+   {
+    "type": "TextView",
+    "text": "Question",
+    "b": [
+     0.0398,
+     0.2088,
+     0.1972,
+     0.2192
+    ],
+    "leaf": true
+   },
+   {
+    "type": "FrameLayout",
+    "id": "frequencyOuterBox",
+    "b": [
+     0.0102,
+     0.285,
+     0.9898,
+     0.3663
+    ]
+   },
+   {
+    "type": "TextView",
+    "id": "boolean_frequency_picker",
+    "text": "Every day",
+    "click": true,
+    "b": [
+     0.0204,
+     0.2954,
+     0.9796,
+     0.3546
+    ]
+   },
+   {
+    "type": "TextView",
+    "text": "Frequency",
+    "b": [
+     0.0398,
+     0.2896,
+     0.2167,
+     0.3
+    ],
+    "leaf": true
+   },
+   {
+    "type": "TextView",
+    "id": "reminderTimePicker",
+    "text": "Off",
+    "click": true,
+    "b": [
+     0.0204,
+     0.3767,
+     0.9796,
+     0.4358
+    ]
+   },
+   {
+    "type": "TextView",
+    "text": "Reminder",
+    "b": [
+     0.0398,
+     0.3708,
+     0.2056,
+     0.3813
+    ],
+    "leaf": true
+   },
+   {
+    "type": "EditText",
+    "id": "notesInput",
+    "text": "Morning%20workout",
+    "click": true,
+    "b": [
+     0.0204,
+     0.4579,
+     0.9796,
+     0.5167
+    ]
+   },
+   {
+    "type": "TextView",
+    "text": "Notes",
+    "b": [
+     0.0398,
+     0.4521,
+     0.1574,
+     0.4625
+    ],
+    "leaf": true
+   },
+   {
+    "type": "View",
+    "id": "statusBarBackground",
+    "b": [
+     0,
+     0,
+     1,
+     0.0533
+    ]
+   },
+   {
+    "type": "View",
+    "id": "navigationBarBackground",
+    "b": [
+     0,
+     0.9738,
+     1,
+     1
+    ]
+   }
+  ]
+ }
+}

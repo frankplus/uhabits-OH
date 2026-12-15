@@ -1,0 +1,21 @@
+# Loop Habit Tracker OpenHarmony port
+
+- Source release: iSoron/uhabits v2.3.2, commit 7afc799cfb6959f8a9d892417d6427a262bfb13a.
+- Reference APK: loop-2.3.2-release.apk; reference device: factory-android, Android 14 (emulator-5554).
+- Verification device: GS6EVCTU800927, OpenHarmony API 26.
+- Native ArkTS/ArkUI implementation. No WebView or embedded cross-platform app runtime.
+- Preserve Loop's yes/no and measurable habits, entry states (unknown, no, auto-yes, manual-yes, skip), frequencies, targets, scores, streaks, charts, reminders, import/export, settings and widgets where the platform exposes equivalent facilities.
+- Habits and entries belong in relational storage; settings belong in preferences. Data mutations must be persisted and unit-tested across store re-creation.
+- Match original user-visible strings and external URLs verbatim. Use platform chrome and native controls, with Loop's palette and compact data-dense habit rows.
+- Keep the generated factory shell intact unless a required capability explicitly requires taking ownership through `factory scaffold own`.
+- Reference s01 contains an unrelated Android "Birthday Reminder" notification and device status-bar content; neither belongs to Loop and neither is to be reproduced.
+- Original intro artwork: `drawable/intro_icon_1.png`, `intro_icon_2.png`, `intro_icon_4.png`; slide backgrounds are #194673, #FFA726 and #9575CD.
+- The manually seeded Android question/notes contain literal `%20`/`%3F` text because of `adb input text`; those strings are sample data, not UI copy to reproduce. Recorded screenshots s07/s08 confirm that native line, bar and target charts are required for visual completeness.
+- API 23 `reminderAgentManager` supports calendar recurrence, up to three action buttons, snooze times/intervals, tap dismissal, custom ring URIs and notification ring channels. Use these native facilities for the reminder slice rather than a reduced in-app-only alarm.
+- `RdbStore.backup`/`restore` and manual backup documentation are available in API 23; use them for full local backups rather than serializing the database by hand. Regular apps are limited to 30 simultaneous agent reminders; record that platform limit when the reminder slice is scoped.
+- Q2's default is normal-app signing. Under that signing, custom silent notification action buttons, unremovable notifications and static boot subscribers are privileged and cannot be faked. Recurring reminders and native snooze remain available; foreground actions and reconciliation on `EntryAbility.onCreate` are the fallback. The user was offered a system_basic signing attempt instead.
+- Form Kit cards need the older `@StorageLink`/`@LocalStorageProp` model and a restricted component set; the factory Kit and SymbolGlyph cannot be reused there. Charts can use Polyline/Rect/Progress. Keep the extension in the app process for RDB access.
+- `/tmp/opencode/uhabits-slice2-spec.json` was drafted before F16/F17 were added for native chart intervals and arbitrary frequencies. When applying it, shift its F16–F39 ids by +2 to F18–F41.
+- All 26 features are assigned: slice 1 core, slice 2 management/settings/reminders, slice 3 data/help/onboarding, slice 4 Form Kit widgets/Want automation/developer extras. Nothing is intentionally left in an unplanned `later` state.
+- Slice 2's preferences model must also persist Score interval plus yes/no and measurable History intervals (currently per-screen defaults Week/Week/Day), and restore them in ShowHabit. The original boolean History picker omits Day; retain the native chart rendering but match those options.
+- Implementation drafts exist in `/tmp/opencode/uhabits-slice2-spec.json`, `uhabits-slice3-spec.json`, and `uhabits-slice4-spec.json`. Slice 2 is renumbered F18–F42. Slice 3/4 use symbolic ids and need a renumber pass when merged.

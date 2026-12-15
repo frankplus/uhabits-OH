@@ -1,0 +1,130 @@
+{
+ "display": {
+  "width": 1080,
+  "height": 2400
+ },
+ "tree": {
+  "type": "root",
+  "b": [
+   0,
+   0,
+   1,
+   1
+  ],
+  "children": [
+   {
+    "type": "FrameLayout",
+    "id": "action_bar_root",
+    "b": [
+     0,
+     0,
+     1,
+     0.9738
+    ]
+   },
+   {
+    "type": "FrameLayout",
+    "id": "content",
+    "b": [
+     0,
+     0,
+     1,
+     0.9738
+    ]
+   },
+   {
+    "type": "LinearLayout",
+    "id": "background",
+    "click": true,
+    "b": [
+     0,
+     0,
+     1,
+     0.9738
+    ]
+   },
+   {
+    "type": "LinearLayout",
+    "id": "buttonYesNo",
+    "click": true,
+    "b": [
+     0.0389,
+     0.3625,
+     0.9611,
+     0.4779
+    ]
+   },
+   {
+    "type": "TextView",
+    "text": "Yes or No",
+    "b": [
+     0.0778,
+     0.3779,
+     0.2907,
+     0.4075
+    ]
+   },
+   {
+    "type": "TextView",
+    "text": "e.g. Did you wake up early today? Did you exercise? Did you play chess?",
+    "b": [
+     0.0778,
+     0.4163,
+     0.9222,
+     0.4604
+    ]
+   },
+   {
+    "type": "LinearLayout",
+    "id": "buttonMeasurable",
+    "click": true,
+    "b": [
+     0.0389,
+     0.4954,
+     0.9611,
+     0.6108
+    ]
+   },
+   {
+    "type": "TextView",
+    "text": "Measurable",
+    "b": [
+     0.0778,
+     0.5108,
+     0.337,
+     0.5404
+    ]
+   },
+   {
+    "type": "TextView",
+    "text": "e.g. How many miles did you run today? How many pages did you read?",
+    "b": [
+     0.0778,
+     0.5492,
+     0.9222,
+     0.5933
+    ]
+   },
+   {
+    "type": "View",
+    "id": "statusBarBackground",
+    "b": [
+     0,
+     0,
+     1,
+     0.0533
+    ]
+   },
+   {
+    "type": "View",
+    "id": "navigationBarBackground",
+    "b": [
+     0,
+     0.9738,
+     1,
+     1
+    ]
+   }
+  ]
+ }
+}

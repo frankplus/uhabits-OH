@@ -1,0 +1,125 @@
+{
+ "display": {
+  "width": 1080,
+  "height": 2400
+ },
+ "tree": {
+  "type": "root",
+  "b": [
+   0,
+   0,
+   1,
+   1
+  ],
+  "children": [
+   {
+    "type": "FrameLayout",
+    "id": "action_bar_root",
+    "b": [
+     0,
+     0.0533,
+     1,
+     0.9738
+    ]
+   },
+   {
+    "type": "FrameLayout",
+    "id": "content",
+    "b": [
+     0,
+     0.0533,
+     1,
+     0.9738
+    ]
+   },
+   {
+    "type": "TextView",
+    "text": "Habits",
+    "b": [
+     0.0389,
+     0.0692,
+     0.187,
+     0.0988
+    ],
+    "leaf": true
+   },
+   {
+    "type": "Button",
+    "id": "actionCreateHabit",
+    "desc": "Add habit",
+    "click": true,
+    "b": [
+     0.6481,
+     0.0575,
+     0.7852,
+     0.11
+    ]
+   },
+   {
+    "type": "Button",
+    "id": "action_filter",
+    "desc": "Filter",
+    "click": true,
+    "b": [
+     0.7852,
+     0.0575,
+     0.9028,
+     0.11
+    ]
+   },
+   {
+    "type": "ImageView",
+    "desc": "More options",
+    "click": true,
+    "b": [
+     0.9028,
+     0.0575,
+     1,
+     0.11
+    ]
+   },
+   {
+    "type": "TextView",
+    "text": "",
+    "b": [
+     0,
+     0.4883,
+     1,
+     0.6092
+    ],
+    "leaf": true
+   },
+   {
+    "type": "TextView",
+    "text": "You have no active habits",
+    "b": [
+     0,
+     0.6092,
+     1,
+     0.6521
+    ],
+    "leaf": true
+   },
+   {
+    "type": "View",
+    "id": "statusBarBackground",
+    "b": [
+     0,
+     0,
+     1,
+     0.0533
+    ]
+   },
+   {
+    "type": "View",
+    "id": "navigationBarBackground",
+    "b": [
+     0,
+     0.9738,
+     1,
+     1
+    ]
+   }
+  ]
+ }
+}

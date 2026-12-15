@@ -1,0 +1,554 @@
+{
+ "display": {
+  "width": 1080,
+  "height": 2400
+ },
+ "tree": {
+  "type": "root",
+  "b": [
+   0,
+   0,
+   1,
+   1
+  ],
+  "children": [
+   {
+    "type": "FrameLayout",
+    "id": "action_bar_root",
+    "b": [
+     0,
+     0.0533,
+     1,
+     0.9738
+    ]
+   },
+   {
+    "type": "FrameLayout",
+    "id": "content",
+    "b": [
+     0,
+     0.0533,
+     1,
+     0.9738
+    ]
+   },
+   {
+    "type": "RelativeLayout",
+    "id": "container",
+    "b": [
+     0,
+     0.0533,
+     1,
+     0.9738
+    ]
+   },
+   {
+    "type": "ViewGroup",
+    "id": "toolbar",
+    "b": [
+     0,
+     0.0533,
+     1,
+     0.1146
+    ]
+   },
+   {
+    "type": "ImageButton",
+    "desc": "Navigate up",
+    "click": true,
+    "b": [
+     0,
+     0.0533,
+     0.1361,
+     0.1146
+    ]
+   },
+   {
+    "type": "TextView",
+    "text": "Settings",
+    "b": [
+     0.175,
+     0.0692,
+     0.363,
+     0.0988
+    ],
+    "leaf": true
+   },
+   {
+    "type": "LinearLayout",
+    "id": "fragment",
+    "b": [
+     0,
+     0.1146,
+     1,
+     0.9738
+    ]
+   },
+   {
+    "type": "FrameLayout",
+    "id": "list_container",
+    "b": [
+     0,
+     0.1146,
+     1,
+     0.9738
+    ]
+   },
+   {
+    "type": "RecyclerView",
+    "id": "recycler_view",
+    "scroll": true,
+    "b": [
+     0,
+     0.1146,
+     1,
+     0.9738
+    ]
+   },
+   {
+    "type": "TextView",
+    "text": "Interface",
+    "b": [
+     0,
+     0.1146,
+     1,
+     0.1446
+    ],
+    "leaf": true
+   },
+   {
+    "type": "LinearLayout",
+    "click": true,
+    "b": [
+     0,
+     0.1446,
+     1,
+     0.2425
+    ]
+   },
+   {
+    "type": "TextView",
+    "id": "title",
+    "text": "Toggle with short press",
+    "b": [
+     0.0389,
+     0.1621,
+     0.4444,
+     0.1858
+    ]
+   },
+   {
+    "type": "TextView",
+    "id": "summary",
+    "text": "Put checkmarks with a single tap instead of press-and-hold.",
+    "b": [
+     0.0389,
+     0.1858,
+     0.8056,
+     0.225
+    ]
+   },
+   {
+    "type": "LinearLayout",
+    "id": "widget_frame",
+    "b": [
+     0.8056,
+     0.1446,
+     0.9611,
+     0.2425
+    ]
+   },
+   {
+    "type": "Switch",
+    "id": "switchWidget",
+    "checked": false,
+    "b": [
+     0.8444,
+     0.1671,
+     0.9611,
+     0.2196
+    ]
+   },
+   {
+    "type": "LinearLayout",
+    "click": true,
+    "b": [
+     0,
+     0.2425,
+     1,
+     0.3583
+    ]
+   },
+   {
+    "type": "TextView",
+    "id": "title",
+    "text": "Extend day a few hours past midnight",
+    "b": [
+     0.0389,
+     0.26,
+     0.688,
+     0.2838
+    ]
+   },
+   {
+    "type": "TextView",
+    "id": "summary",
+    "text": "Wait until 3:00 AM to show a new day. Useful if you typically go to sleep after midnight. Requires app restart.",
+    "b": [
+     0.0389,
+     0.2838,
+     0.8056,
+     0.3408
+    ]
+   },
+   {
+    "type": "LinearLayout",
+    "id": "widget_frame",
+    "b": [
+     0.8056,
+     0.2425,
+     0.9611,
+     0.3583
+    ]
+   },
+   {
+    "type": "Switch",
+    "id": "switchWidget",
+    "checked": false,
+    "b": [
+     0.8444,
+     0.2742,
+     0.9611,
+     0.3267
+    ]
+   },
+   {
+    "type": "LinearLayout",
+    "click": true,
+    "b": [
+     0,
+     0.3583,
+     1,
+     0.4742
+    ]
+   },
+   {
+    "type": "TextView",
+    "id": "title",
+    "text": "Enable skip days",
+    "b": [
+     0.0389,
+     0.3758,
+     0.3278,
+     0.3996
+    ]
+   },
+   {
+    "type": "TextView",
+    "id": "summary",
+    "text": "Toggle twice to add a skip instead of a checkmark. Skips keep your score unchanged and don't break your streak.",
+    "b": [
+     0.0389,
+     0.3996,
+     0.8056,
+     0.4567
+    ]
+   },
+   {
+    "type": "LinearLayout",
+    "id": "widget_frame",
+    "b": [
+     0.8056,
+     0.3583,
+     0.9611,
+     0.4742
+    ]
+   },
+   {
+    "type": "Switch",
+    "id": "switchWidget",
+    "checked": false,
+    "b": [
+     0.8444,
+     0.39,
+     0.9611,
+     0.4425
+    ]
+   },
+   {
+    "type": "LinearLayout",
+    "click": true,
+    "b": [
+     0,
+     0.4742,
+     1,
+     0.5721
+    ]
+   },
+   {
+    "type": "TextView",
+    "id": "title",
+    "text": "Show question marks for missing data",
+    "b": [
+     0.0389,
+     0.4917,
+     0.7037,
+     0.5154
+    ]
+   },
+   {
+    "type": "TextView",
+    "id": "summary",
+    "text": "Differentiate days without data from actual lapses. To enter a lapse, toggle twice.",
+    "b": [
+     0.0389,
+     0.5154,
+     0.8056,
+     0.5546
+    ]
+   },
+   {
+    "type": "LinearLayout",
+    "id": "widget_frame",
+    "b": [
+     0.8056,
+     0.4742,
+     0.9611,
+     0.5721
+    ]
+   },
+   {
+    "type": "Switch",
+    "id": "switchWidget",
+    "checked": false,
+    "b": [
+     0.8444,
+     0.4967,
+     0.9611,
+     0.5492
+    ]
+   },
+   {
+    "type": "LinearLayout",
+    "click": true,
+    "b": [
+     0,
+     0.5721,
+     1,
+     0.6521
+    ]
+   },
+   {
+    "type": "TextView",
+    "id": "title",
+    "text": "Reverse order of days",
+    "b": [
+     0.0389,
+     0.5896,
+     0.412,
+     0.6133
+    ]
+   },
+   {
+    "type": "TextView",
+    "id": "summary",
+    "text": "Show days in reverse order on the main screen.",
+    "b": [
+     0.0389,
+     0.6133,
+     0.7565,
+     0.6346
+    ]
+   },
+   {
+    "type": "LinearLayout",
+    "id": "widget_frame",
+    "b": [
+     0.8056,
+     0.5721,
+     0.9611,
+     0.6521
+    ]
+   },
+   {
+    "type": "Switch",
+    "id": "switchWidget",
+    "checked": false,
+    "b": [
+     0.8444,
+     0.5858,
+     0.9611,
+     0.6383
+    ]
+   },
+   {
+    "type": "LinearLayout",
+    "click": true,
+    "b": [
+     0,
+     0.6521,
+     1,
+     0.7679
+    ]
+   },
+   {
+    "type": "TextView",
+    "id": "title",
+    "text": "Use pure black in dark theme",
+    "b": [
+     0.0389,
+     0.6696,
+     0.5361,
+     0.6933
+    ]
+   },
+   {
+    "type": "TextView",
+    "id": "summary",
+    "text": "Replaces gray backgrounds with pure black in dark theme. Reduces battery usage in phones with AMOLED display.",
+    "b": [
+     0.0389,
+     0.6933,
+     0.8056,
+     0.7504
+    ]
+   },
+   {
+    "type": "LinearLayout",
+    "id": "widget_frame",
+    "b": [
+     0.8056,
+     0.6521,
+     0.9611,
+     0.7679
+    ]
+   },
+   {
+    "type": "Switch",
+    "id": "switchWidget",
+    "checked": false,
+    "b": [
+     0.8444,
+     0.6838,
+     0.9611,
+     0.7363
+    ]
+   },
+   {
+    "type": "LinearLayout",
+    "click": true,
+    "b": [
+     0,
+     0.7679,
+     1,
+     0.8658
+    ]
+   },
+   {
+    "type": "TextView",
+    "id": "title",
+    "text": "Disable animations",
+    "b": [
+     0.0389,
+     0.7854,
+     0.3704,
+     0.8092
+    ]
+   },
+   {
+    "type": "TextView",
+    "id": "summary",
+    "text": "Disable confetti animation after adding a checkmark.",
+    "b": [
+     0.0389,
+     0.8092,
+     0.8056,
+     0.8483
+    ]
+   },
+   {
+    "type": "LinearLayout",
+    "id": "widget_frame",
+    "b": [
+     0.8056,
+     0.7679,
+     0.9611,
+     0.8658
+    ]
+   },
+   {
+    "type": "Switch",
+    "id": "switchWidget",
+    "checked": false,
+    "b": [
+     0.8444,
+     0.7904,
+     0.9611,
+     0.8429
+    ]
+   },
+   {
+    "type": "LinearLayout",
+    "click": true,
+    "b": [
+     0,
+     0.8658,
+     1,
+     0.9638
+    ]
+   },
+   {
+    "type": "TextView",
+    "id": "title",
+    "text": "Widget opacity",
+    "b": [
+     0.0389,
+     0.8833,
+     0.2963,
+     0.9071
+    ]
+   },
+   {
+    "type": "TextView",
+    "id": "summary",
+    "text": "Makes widgets more transparent or more opaque in your home screen.",
+    "b": [
+     0.0389,
+     0.9071,
+     0.9611,
+     0.9463
+    ]
+   },
+   {
+    "type": "LinearLayout",
+    "click": true,
+    "b": [
+     0,
+     0.9638,
+     1,
+     0.9738
+    ]
+   },
+   {
+    "type": "View",
+    "id": "statusBarBackground",
+    "b": [
+     0,
+     0,
+     1,
+     0.0533
+    ]
+   },
+   {
+    "type": "View",
+    "id": "navigationBarBackground",
+    "b": [
+     0,
+     0.9738,
+     1,
+     1
+    ]
+   }
+  ]
+ }
+}

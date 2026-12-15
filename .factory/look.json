@@ -1,0 +1,163 @@
+{
+  "version": 1,
+  "tokens": {
+    "type": {
+      "display": 30,
+      "subtitle": 16,
+      "body": 14,
+      "secondary": 12
+    },
+    "space": {
+      "l": 16
+    },
+    "radius": {
+      "m": 4
+    },
+    "size": {
+      "button": 48
+    }
+  },
+  "evidence": [
+    {
+      "token": "type.body",
+      "value": 14,
+      "unit": "sp",
+      "from": "a style in styles.xml, and 16 more use(s)",
+      "uses": 17
+    },
+    {
+      "token": "type.secondary",
+      "value": 12,
+      "unit": "sp",
+      "from": "a style in styles.xml, and 2 more use(s)",
+      "uses": 3
+    },
+    {
+      "token": "type.subtitle",
+      "value": 16,
+      "unit": "sp",
+      "from": "a style in pickers.xml, and 9 more use(s)",
+      "uses": 10
+    },
+    {
+      "token": "type.display",
+      "value": 30,
+      "unit": "sp",
+      "from": "android:textSize in date_picker_selected_date.xml, and 1 more use(s)",
+      "uses": 2
+    },
+    {
+      "token": "space.l",
+      "value": 16,
+      "unit": "dp",
+      "from": "padding or margin in activity_edit_habit.xml, and 7 more use(s)",
+      "uses": 8
+    },
+    {
+      "token": "radius.m",
+      "value": 4,
+      "unit": "dp",
+      "from": "a corner radius in bg_input_box.xml, and 4 more use(s)",
+      "uses": 5
+    },
+    {
+      "token": "size.button",
+      "value": 48,
+      "unit": "dp",
+      "from": "a button in date_picker_done_button.xml, and 3 more use(s)",
+      "uses": 4
+    },
+    {
+      "token": "",
+      "value": 20,
+      "unit": "sp",
+      "from": "a text size: a style in styles.xml",
+      "uses": 1
+    },
+    {
+      "token": "",
+      "value": 22,
+      "unit": "sp",
+      "from": "a text size: android:textSize in year_label_text_view.xml",
+      "uses": 1
+    },
+    {
+      "token": "",
+      "value": 60,
+      "unit": "sp",
+      "from": "a text size: a style in pickers.xml",
+      "uses": 1
+    },
+    {
+      "token": "",
+      "value": 75,
+      "unit": "sp",
+      "from": "a text size: android:textSize in date_picker_selected_date.xml",
+      "uses": 1
+    },
+    {
+      "token": "",
+      "value": 8,
+      "unit": "dp",
+      "from": "a side padding: padding or margin in automation.xml",
+      "uses": 14
+    },
+    {
+      "token": "",
+      "value": 4,
+      "unit": "dp",
+      "from": "a side padding: padding or margin in activity_edit_habit.xml",
+      "uses": 8
+    },
+    {
+      "token": "",
+      "value": 5,
+      "unit": "dp",
+      "from": "a side padding: padding or margin in number_picker_dialog.xml",
+      "uses": 2
+    },
+    {
+      "token": "",
+      "value": 6,
+      "unit": "dp",
+      "from": "a side padding: padding or margin in time_header_label.xml",
+      "uses": 2
+    },
+    {
+      "token": "",
+      "value": 10,
+      "unit": "dp",
+      "from": "a side padding: padding or margin in number_picker_dialog.xml",
+      "uses": 2
+    },
+    {
+      "token": "",
+      "value": 28,
+      "unit": "dp",
+      "from": "a side padding: padding or margin in color_picker_dialog.xml",
+      "uses": 1
+    },
+    {
+      "token": "",
+      "value": 5,
+      "unit": "dp",
+      "from": "a corner radius: a corner radius in checkmark_dialog_bg.xml",
+      "uses": 2
+    },
+    {
+      "token": "",
+      "value": 18,
+      "unit": "dp",
+      "from": "a corner radius: a corner radius in widget_button_background.xml",
+      "uses": 1
+    },
+    {
+      "token": "",
+      "value": 100,
+      "unit": "dp",
+      "from": "an icon size: an image in about.xml",
+      "uses": 1
+    }
+  ],
+  "corrections": []
+}

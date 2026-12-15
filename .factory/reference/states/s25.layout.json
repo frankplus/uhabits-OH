@@ -1,0 +1,326 @@
+{
+ "display": {
+  "width": 1080,
+  "height": 2400
+ },
+ "tree": {
+  "type": "root",
+  "b": [
+   0,
+   0,
+   1,
+   1
+  ],
+  "children": [
+   {
+    "type": "FrameLayout",
+    "id": "action_bar_root",
+    "b": [
+     0.0648,
+     0.3425,
+     0.9352,
+     0.6842
+    ]
+   },
+   {
+    "type": "FrameLayout",
+    "id": "content",
+    "b": [
+     0.0648,
+     0.3425,
+     0.9352,
+     0.6842
+    ]
+   },
+   {
+    "type": "LinearLayoutCompat",
+    "id": "parentPanel",
+    "b": [
+     0.0648,
+     0.3425,
+     0.9352,
+     0.6842
+    ]
+   },
+   {
+    "type": "FrameLayout",
+    "id": "customPanel",
+    "b": [
+     0.0648,
+     0.3425,
+     0.9352,
+     0.6225
+    ]
+   },
+   {
+    "type": "FrameLayout",
+    "id": "custom",
+    "b": [
+     0.0648,
+     0.3425,
+     0.9352,
+     0.6225
+    ]
+   },
+   {
+    "type": "RadioButton",
+    "id": "everyDayRadioButton",
+    "click": true,
+    "checked": true,
+    "b": [
+     0.1037,
+     0.36,
+     0.2204,
+     0.4125
+    ]
+   },
+   {
+    "type": "TextView",
+    "text": "Every day",
+    "b": [
+     0.2204,
+     0.3754,
+     0.3667,
+     0.3967
+    ],
+    "leaf": true
+   },
+   {
+    "type": "LinearLayout",
+    "id": "everyXDaysContainer",
+    "b": [
+     0.1037,
+     0.4125,
+     0.8963,
+     0.465
+    ]
+   },
+   {
+    "type": "RadioButton",
+    "id": "everyXDaysRadioButton",
+    "click": true,
+    "checked": false,
+    "b": [
+     0.1037,
+     0.4125,
+     0.2204,
+     0.465
+    ]
+   },
+   {
+    "type": "TextView",
+    "text": "Every",
+    "b": [
+     0.2204,
+     0.4279,
+     0.3037,
+     0.4492
+    ],
+    "leaf": true
+   },
+   {
+    "type": "EditText",
+    "id": "everyXDaysTextView",
+    "text": "3",
+    "click": true,
+    "b": [
+     0.3231,
+     0.4167,
+     0.4444,
+     0.4604
+    ]
+   },
+   {
+    "type": "TextView",
+    "text": "days",
+    "b": [
+     0.4639,
+     0.4279,
+     0.5361,
+     0.4492
+    ],
+    "leaf": true
+   },
+   {
+    "type": "LinearLayout",
+    "id": "xTimesPerWeekContainer",
+    "b": [
+     0.1037,
+     0.465,
+     0.8963,
+     0.5175
+    ]
+   },
+   {
+    "type": "RadioButton",
+    "id": "xTimesPerWeekRadioButton",
+    "click": true,
+    "checked": false,
+    "b": [
+     0.1037,
+     0.465,
+     0.2204,
+     0.5175
+    ]
+   },
+   {
+    "type": "EditText",
+    "id": "xTimesPerWeekTextView",
+    "text": "3",
+    "click": true,
+    "b": [
+     0.2398,
+     0.4692,
+     0.3611,
+     0.5129
+    ]
+   },
+   {
+    "type": "TextView",
+    "text": "times per week",
+    "b": [
+     0.3806,
+     0.4804,
+     0.613,
+     0.5017
+    ],
+    "leaf": true
+   },
+   {
+    "type": "LinearLayout",
+    "id": "xTimesPerMonthContainer",
+    "b": [
+     0.1037,
+     0.5175,
+     0.8963,
+     0.57
+    ]
+   },
+   {
+    "type": "RadioButton",
+    "id": "xTimesPerMonthRadioButton",
+    "click": true,
+    "checked": false,
+    "b": [
+     0.1037,
+     0.5175,
+     0.2204,
+     0.57
+    ]
+   },
+   {
+    "type": "EditText",
+    "id": "xTimesPerMonthTextView",
+    "text": "10",
+    "click": true,
+    "b": [
+     0.2398,
+     0.5217,
+     0.3611,
+     0.5654
+    ]
+   },
+   {
+    "type": "TextView",
+    "text": "times per month",
+    "b": [
+     0.3806,
+     0.5329,
+     0.6296,
+     0.5542
+    ],
+    "leaf": true
+   },
+   {
+    "type": "LinearLayout",
+    "id": "xTimesPerYDaysContainer",
+    "b": [
+     0.1037,
+     0.57,
+     0.8963,
+     0.6225
+    ]
+   },
+   {
+    "type": "RadioButton",
+    "id": "xTimesPerYDaysRadioButton",
+    "click": true,
+    "checked": false,
+    "b": [
+     0.1037,
+     0.57,
+     0.2204,
+     0.6225
+    ]
+   },
+   {
+    "type": "EditText",
+    "id": "xTimesPerYDaysXTextView",
+    "text": "3",
+    "click": true,
+    "b": [
+     0.2398,
+     0.5742,
+     0.3611,
+     0.6179
+    ]
+   },
+   {
+    "type": "TextView",
+    "text": "times in",
+    "b": [
+     0.3806,
+     0.5854,
+     0.5009,
+     0.6067
+    ],
+    "leaf": true
+   },
+   {
+    "type": "EditText",
+    "id": "xTimesPerYDaysYTextView",
+    "text": "14",
+    "click": true,
+    "b": [
+     0.5204,
+     0.5742,
+     0.6417,
+     0.6179
+    ]
+   },
+   {
+    "type": "TextView",
+    "text": "days",
+    "b": [
+     0.6611,
+     0.5854,
+     0.7333,
+     0.6067
+    ],
+    "leaf": true
+   },
+   {
+    "type": "ScrollView",
+    "id": "buttonPanel",
+    "b": [
+     0.0648,
+     0.6225,
+     0.9352,
+     0.6842
+    ]
+   },
+   {
+    "type": "Button",
+    "id": "button1",
+    "text": "SAVE",
+    "click": true,
+    "b": [
+     0.75,
+     0.6271,
+     0.9056,
+     0.6796
+    ]
+   }
+  ]
+ }
+}

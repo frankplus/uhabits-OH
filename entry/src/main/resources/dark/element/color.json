@@ -1,0 +1,31 @@
+{
+  "color": [
+    {"name": "start_window_background", "value": "#000000"},
+    {"name": "brand", "value": "#3586D7"},
+    {"name": "on_brand", "value": "#1A1A1A"},
+    {"name": "brand_soft", "value": "#333586D7"},
+    {"name": "habit_00", "value": "#EF9A9A"},
+    {"name": "habit_01", "value": "#FFAB91"},
+    {"name": "habit_02", "value": "#FFCC80"},
+    {"name": "habit_03", "value": "#FFECB3"},
+    {"name": "habit_04", "value": "#FFF59D"},
+    {"name": "habit_05", "value": "#E6EE9C"},
+    {"name": "habit_06", "value": "#C5E1A5"},
+    {"name": "habit_07", "value": "#69F0AE"},
+    {"name": "habit_08", "value": "#80CBC4"},
+    {"name": "habit_09", "value": "#80DEEA"},
+    {"name": "habit_10", "value": "#81D4FA"},
+    {"name": "habit_11", "value": "#64B5F6"},
+    {"name": "habit_12", "value": "#9FA8DA"},
+    {"name": "habit_13", "value": "#B39DDB"},
+    {"name": "habit_14", "value": "#CE93D8"},
+    {"name": "habit_15", "value": "#F48FB1"},
+    {"name": "habit_16", "value": "#BCAAA4"},
+    {"name": "habit_17", "value": "#F5F5F5"},
+    {"name": "habit_18", "value": "#E0E0E0"},
+    {"name": "habit_19", "value": "#9E9E9E"},
+    {"name": "HabitList_muted_mark", "value": "#424242"},
+    {"name": "HabitList_header", "value": "#212121"},
+    {"name": "HabitList_toolbar", "value": "#363636"}
+  ]
+}

@@ -1,0 +1,539 @@
+{
+ "display": {
+  "width": 1080,
+  "height": 2400
+ },
+ "tree": {
+  "type": "root",
+  "b": [
+   0,
+   0,
+   1,
+   1
+  ],
+  "children": [
+   {
+    "type": "FrameLayout",
+    "id": "action_bar_root",
+    "b": [
+     0.0648,
+     0.3038,
+     0.9352,
+     0.7229
+    ]
+   },
+   {
+    "type": "FrameLayout",
+    "id": "content",
+    "b": [
+     0.0648,
+     0.3038,
+     0.9352,
+     0.7229
+    ]
+   },
+   {
+    "type": "LinearLayoutCompat",
+    "id": "parentPanel",
+    "b": [
+     0.0648,
+     0.3038,
+     0.9352,
+     0.7229
+    ]
+   },
+   {
+    "type": "LinearLayout",
+    "id": "topPanel",
+    "b": [
+     0.0648,
+     0.3038,
+     0.9352,
+     0.3529
+    ]
+   },
+   {
+    "type": "LinearLayout",
+    "id": "title_template",
+    "b": [
+     0.0648,
+     0.3038,
+     0.9352,
+     0.3529
+    ]
+   },
+   {
+    "type": "TextView",
+    "id": "alertTitle",
+    "text": "Change color",
+    "b": [
+     0.1231,
+     0.3233,
+     0.8769,
+     0.3529
+    ],
+    "leaf": true
+   },
+   {
+    "type": "FrameLayout",
+    "id": "customPanel",
+    "b": [
+     0.0648,
+     0.3529,
+     0.9352,
+     0.7229
+    ]
+   },
+   {
+    "type": "FrameLayout",
+    "id": "custom",
+    "b": [
+     0.0648,
+     0.3529,
+     0.9352,
+     0.7229
+    ]
+   },
+   {
+    "type": "TableLayout",
+    "id": "color_picker",
+    "b": [
+     0.2259,
+     0.3838,
+     0.7741,
+     0.6921
+    ]
+   },
+   {
+    "type": "FrameLayout",
+    "desc": "Color 1",
+    "click": true,
+    "b": [
+     0.2361,
+     0.3883,
+     0.3528,
+     0.4408
+    ]
+   },
+   {
+    "type": "ImageView",
+    "id": "color_picker_swatch",
+    "b": [
+     0.2361,
+     0.3883,
+     0.3528,
+     0.4408
+    ]
+   },
+   {
+    "type": "FrameLayout",
+    "desc": "Color 2",
+    "click": true,
+    "b": [
+     0.3731,
+     0.3883,
+     0.4898,
+     0.4408
+    ]
+   },
+   {
+    "type": "ImageView",
+    "id": "color_picker_swatch",
+    "b": [
+     0.3731,
+     0.3883,
+     0.4898,
+     0.4408
+    ]
+   },
+   {
+    "type": "FrameLayout",
+    "desc": "Color 3",
+    "click": true,
+    "b": [
+     0.5102,
+     0.3883,
+     0.6269,
+     0.4408
+    ]
+   },
+   {
+    "type": "ImageView",
+    "id": "color_picker_swatch",
+    "b": [
+     0.5102,
+     0.3883,
+     0.6269,
+     0.4408
+    ]
+   },
+   {
+    "type": "FrameLayout",
+    "desc": "Color 4",
+    "click": true,
+    "b": [
+     0.6472,
+     0.3883,
+     0.7639,
+     0.4408
+    ]
+   },
+   {
+    "type": "ImageView",
+    "id": "color_picker_swatch",
+    "b": [
+     0.6472,
+     0.3883,
+     0.7639,
+     0.4408
+    ]
+   },
+   {
+    "type": "FrameLayout",
+    "desc": "Color 5",
+    "click": true,
+    "b": [
+     0.2361,
+     0.45,
+     0.3528,
+     0.5025
+    ]
+   },
+   {
+    "type": "ImageView",
+    "id": "color_picker_swatch",
+    "b": [
+     0.2361,
+     0.45,
+     0.3528,
+     0.5025
+    ]
+   },
+   {
+    "type": "FrameLayout",
+    "desc": "Color 6",
+    "click": true,
+    "b": [
+     0.3731,
+     0.45,
+     0.4898,
+     0.5025
+    ]
+   },
+   {
+    "type": "ImageView",
+    "id": "color_picker_swatch",
+    "b": [
+     0.3731,
+     0.45,
+     0.4898,
+     0.5025
+    ]
+   },
+   {
+    "type": "FrameLayout",
+    "desc": "Color 7",
+    "click": true,
+    "b": [
+     0.5102,
+     0.45,
+     0.6269,
+     0.5025
+    ]
+   },
+   {
+    "type": "ImageView",
+    "id": "color_picker_swatch",
+    "b": [
+     0.5102,
+     0.45,
+     0.6269,
+     0.5025
+    ]
+   },
+   {
+    "type": "FrameLayout",
+    "desc": "Color 8",
+    "click": true,
+    "b": [
+     0.6472,
+     0.45,
+     0.7639,
+     0.5025
+    ]
+   },
+   {
+    "type": "ImageView",
+    "id": "color_picker_swatch",
+    "b": [
+     0.6472,
+     0.45,
+     0.7639,
+     0.5025
+    ]
+   },
+   {
+    "type": "FrameLayout",
+    "desc": "Color 9",
+    "click": true,
+    "b": [
+     0.2361,
+     0.5117,
+     0.3528,
+     0.5642
+    ]
+   },
+   {
+    "type": "ImageView",
+    "id": "color_picker_swatch",
+    "b": [
+     0.2361,
+     0.5117,
+     0.3528,
+     0.5642
+    ]
+   },
+   {
+    "type": "FrameLayout",
+    "desc": "Color 10",
+    "click": true,
+    "b": [
+     0.3731,
+     0.5117,
+     0.4898,
+     0.5642
+    ]
+   },
+   {
+    "type": "ImageView",
+    "id": "color_picker_swatch",
+    "b": [
+     0.3731,
+     0.5117,
+     0.4898,
+     0.5642
+    ]
+   },
+   {
+    "type": "FrameLayout",
+    "desc": "Color 11",
+    "click": true,
+    "b": [
+     0.5102,
+     0.5117,
+     0.6269,
+     0.5642
+    ]
+   },
+   {
+    "type": "ImageView",
+    "id": "color_picker_swatch",
+    "b": [
+     0.5102,
+     0.5117,
+     0.6269,
+     0.5642
+    ]
+   },
+   {
+    "type": "FrameLayout",
+    "desc": "Color 12 selected",
+    "click": true,
+    "b": [
+     0.6472,
+     0.5117,
+     0.7639,
+     0.5642
+    ]
+   },
+   {
+    "type": "ImageView",
+    "id": "color_picker_swatch",
+    "b": [
+     0.6472,
+     0.5117,
+     0.7639,
+     0.5642
+    ]
+   },
+   {
+    "type": "ImageView",
+    "id": "color_picker_checkmark",
+    "b": [
+     0.6472,
+     0.5117,
+     0.7639,
+     0.5642
+    ]
+   },
+   {
+    "type": "FrameLayout",
+    "desc": "Color 13",
+    "click": true,
+    "b": [
+     0.2361,
+     0.5733,
+     0.3528,
+     0.6258
+    ]
+   },
+   {
+    "type": "ImageView",
+    "id": "color_picker_swatch",
+    "b": [
+     0.2361,
+     0.5733,
+     0.3528,
+     0.6258
+    ]
+   },
+   {
+    "type": "FrameLayout",
+    "desc": "Color 14",
+    "click": true,
+    "b": [
+     0.3731,
+     0.5733,
+     0.4898,
+     0.6258
+    ]
+   },
+   {
+    "type": "ImageView",
+    "id": "color_picker_swatch",
+    "b": [
+     0.3731,
+     0.5733,
+     0.4898,
+     0.6258
+    ]
+   },
+   {
+    "type": "FrameLayout",
+    "desc": "Color 15",
+    "click": true,
+    "b": [
+     0.5102,
+     0.5733,
+     0.6269,
+     0.6258
+    ]
+   },
+   {
+    "type": "ImageView",
+    "id": "color_picker_swatch",
+    "b": [
+     0.5102,
+     0.5733,
+     0.6269,
+     0.6258
+    ]
+   },
+   {
+    "type": "FrameLayout",
+    "desc": "Color 16",
+    "click": true,
+    "b": [
+     0.6472,
+     0.5733,
+     0.7639,
+     0.6258
+    ]
+   },
+   {
+    "type": "ImageView",
+    "id": "color_picker_swatch",
+    "b": [
+     0.6472,
+     0.5733,
+     0.7639,
+     0.6258
+    ]
+   },
+   {
+    "type": "FrameLayout",
+    "desc": "Color 17",
+    "click": true,
+    "b": [
+     0.2361,
+     0.635,
+     0.3528,
+     0.6875
+    ]
+   },
+   {
+    "type": "ImageView",
+    "id": "color_picker_swatch",
+    "b": [
+     0.2361,
+     0.635,
+     0.3528,
+     0.6875
+    ]
+   },
+   {
+    "type": "FrameLayout",
+    "desc": "Color 18",
+    "click": true,
+    "b": [
+     0.3731,
+     0.635,
+     0.4898,
+     0.6875
+    ]
+   },
+   {
+    "type": "ImageView",
+    "id": "color_picker_swatch",
+    "b": [
+     0.3731,
+     0.635,
+     0.4898,
+     0.6875
+    ]
+   },
+   {
+    "type": "FrameLayout",
+    "desc": "Color 19",
+    "click": true,
+    "b": [
+     0.5102,
+     0.635,
+     0.6269,
+     0.6875
+    ]
+   },
+   {
+    "type": "ImageView",
+    "id": "color_picker_swatch",
+    "b": [
+     0.5102,
+     0.635,
+     0.6269,
+     0.6875
+    ]
+   },
+   {
+    "type": "FrameLayout",
+    "desc": "Color 20",
+    "click": true,
+    "b": [
+     0.6472,
+     0.635,
+     0.7639,
+     0.6875
+    ]
+   },
+   {
+    "type": "ImageView",
+    "id": "color_picker_swatch",
+    "b": [
+     0.6472,
+     0.635,
+     0.7639,
+     0.6875
+    ]
+   }
+  ]
+ }
+}

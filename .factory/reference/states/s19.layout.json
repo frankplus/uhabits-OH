@@ -1,0 +1,77 @@
+{
+ "display": {
+  "width": 1080,
+  "height": 2400
+ },
+ "tree": {
+  "type": "root",
+  "b": [
+   0,
+   0,
+   1,
+   1
+  ],
+  "children": [
+   {
+    "type": "TextView",
+    "id": "text1",
+    "text": "Day",
+    "b": [
+     0.712,
+     0.3854,
+     0.8657,
+     0.4379
+    ],
+    "leaf": true
+   },
+   {
+    "type": "TextView",
+    "id": "text1",
+    "text": "Week",
+    "b": [
+     0.712,
+     0.4379,
+     0.8657,
+     0.4904
+    ],
+    "leaf": true
+   },
+   {
+    "type": "TextView",
+    "id": "text1",
+    "text": "Month",
+    "b": [
+     0.712,
+     0.4904,
+     0.8657,
+     0.5429
+    ],
+    "leaf": true
+   },
+   {
+    "type": "TextView",
+    "id": "text1",
+    "text": "Quarter",
+    "b": [
+     0.712,
+     0.5429,
+     0.8657,
+     0.5954
+    ],
+    "leaf": true
+   },
+   {
+    "type": "TextView",
+    "id": "text1",
+    "text": "Year",
+    "b": [
+     0.712,
+     0.5954,
+     0.8657,
+     0.6479
+    ],
+    "leaf": true
+   }
+  ]
+ }
+}

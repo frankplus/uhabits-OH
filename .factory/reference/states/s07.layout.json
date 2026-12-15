@@ -1,0 +1,479 @@
+{
+ "display": {
+  "width": 1080,
+  "height": 2400
+ },
+ "tree": {
+  "type": "root",
+  "b": [
+   0,
+   0,
+   1,
+   1
+  ],
+  "children": [
+   {
+    "type": "FrameLayout",
+    "id": "action_bar_root",
+    "b": [
+     0,
+     0.0533,
+     1,
+     0.9738
+    ]
+   },
+   {
+    "type": "FrameLayout",
+    "id": "content",
+    "b": [
+     0,
+     0.0533,
+     1,
+     0.9738
+    ]
+   },
+   {
+    "type": "RelativeLayout",
+    "id": "container",
+    "b": [
+     0,
+     0.0533,
+     1,
+     0.9738
+    ]
+   },
+   {
+    "type": "ViewGroup",
+    "id": "toolbar",
+    "b": [
+     0,
+     0.0533,
+     1,
+     0.1146
+    ]
+   },
+   {
+    "type": "ImageButton",
+    "desc": "Navigate up",
+    "click": true,
+    "b": [
+     0,
+     0.0533,
+     0.1361,
+     0.1146
+    ]
+   },
+   {
+    "type": "TextView",
+    "text": "Exercise",
+    "b": [
+     0.175,
+     0.0692,
+     0.3657,
+     0.0988
+    ],
+    "leaf": true
+   },
+   {
+    "type": "Button",
+    "id": "action_edit_habit",
+    "desc": "Edit",
+    "click": true,
+    "b": [
+     0.7657,
+     0.0575,
+     0.9028,
+     0.11
+    ]
+   },
+   {
+    "type": "ImageView",
+    "desc": "More options",
+    "click": true,
+    "b": [
+     0.9028,
+     0.0575,
+     1,
+     0.11
+    ]
+   },
+   {
+    "type": "ScrollView",
+    "id": "scrollView",
+    "scroll": true,
+    "b": [
+     0,
+     0.1146,
+     1,
+     0.9738
+    ]
+   },
+   {
+    "type": "LinearLayout",
+    "id": "linearLayout",
+    "b": [
+     0,
+     0.1146,
+     1,
+     0.9738
+    ]
+   },
+   {
+    "type": "LinearLayout",
+    "id": "subtitleCard",
+    "b": [
+     0,
+     0.1146,
+     1,
+     0.1988
+    ]
+   },
+   {
+    "type": "TextView",
+    "id": "questionLabel",
+    "text": "Did%20you%20exercise%20today%3F",
+    "b": [
+     0.1463,
+     0.1308,
+     0.9759,
+     0.1546
+    ],
+    "leaf": true
+   },
+   {
+    "type": "TextView",
+    "id": "frequencyIcon",
+    "text": "",
+    "b": [
+     0.1463,
+     0.1663,
+     0.1759,
+     0.1829
+    ],
+    "leaf": true
+   },
+   {
+    "type": "TextView",
+    "id": "frequencyLabel",
+    "text": "Every day",
+    "b": [
+     0.1861,
+     0.1638,
+     0.3324,
+     0.185
+    ],
+    "leaf": true
+   },
+   {
+    "type": "TextView",
+    "id": "reminderIcon",
+    "text": "",
+    "b": [
+     0.3713,
+     0.1663,
+     0.4009,
+     0.1829
+    ],
+    "leaf": true
+   },
+   {
+    "type": "TextView",
+    "id": "reminderLabel",
+    "text": "Off",
+    "b": [
+     0.4111,
+     0.1633,
+     0.4583,
+     0.1858
+    ],
+    "leaf": true
+   },
+   {
+    "type": "LinearLayout",
+    "id": "notesCard",
+    "b": [
+     0.0074,
+     0.1988,
+     0.9926,
+     0.255
+    ]
+   },
+   {
+    "type": "TextView",
+    "id": "habitNotes",
+    "text": "Morning%20workout",
+    "b": [
+     0.0463,
+     0.2163,
+     0.9824,
+     0.2375
+    ],
+    "leaf": true
+   },
+   {
+    "type": "LinearLayout",
+    "id": "overviewCard",
+    "b": [
+     0.0074,
+     0.2563,
+     0.9926,
+     0.3667
+    ]
+   },
+   {
+    "type": "TextView",
+    "id": "title",
+    "text": "Overview",
+    "b": [
+     0.0463,
+     0.2696,
+     0.9824,
+     0.2933
+    ],
+    "leaf": true
+   },
+   {
+    "type": "LinearLayout",
+    "id": "llOverview",
+    "b": [
+     0.0463,
+     0.3067,
+     0.9824,
+     0.3492
+    ]
+   },
+   {
+    "type": "View",
+    "id": "scoreRing",
+    "b": [
+     0.1204,
+     0.3113,
+     0.1935,
+     0.3442
+    ]
+   },
+   {
+    "type": "TextView",
+    "id": "scoreLabel",
+    "text": "9%",
+    "b": [
+     0.2685,
+     0.3067,
+     0.313,
+     0.3279
+    ],
+    "leaf": true
+   },
+   {
+    "type": "TextView",
+    "text": "Score",
+    "b": [
+     0.2685,
+     0.3279,
+     0.3565,
+     0.3492
+    ],
+    "leaf": true
+   },
+   {
+    "type": "TextView",
+    "id": "monthDiffLabel",
+    "text": "+9%",
+    "b": [
+     0.4463,
+     0.3067,
+     0.5102,
+     0.3279
+    ],
+    "leaf": true
+   },
+   {
+    "type": "TextView",
+    "text": "Month",
+    "b": [
+     0.4463,
+     0.3279,
+     0.5435,
+     0.3492
+    ],
+    "leaf": true
+   },
+   {
+    "type": "TextView",
+    "id": "yearDiffLabel",
+    "text": "+9%",
+    "b": [
+     0.625,
+     0.3067,
+     0.6889,
+     0.3279
+    ],
+    "leaf": true
+   },
+   {
+    "type": "TextView",
+    "text": "Year",
+    "b": [
+     0.625,
+     0.3279,
+     0.6935,
+     0.3492
+    ],
+    "leaf": true
+   },
+   {
+    "type": "TextView",
+    "id": "totalCountLabel",
+    "text": "2",
+    "b": [
+     0.8037,
+     0.3067,
+     0.8231,
+     0.3279
+    ],
+    "leaf": true
+   },
+   {
+    "type": "TextView",
+    "text": "Total",
+    "b": [
+     0.8037,
+     0.3279,
+     0.8806,
+     0.3492
+    ],
+    "leaf": true
+   },
+   {
+    "type": "LinearLayout",
+    "id": "scoreCard",
+    "b": [
+     0.0074,
+     0.3679,
+     0.9926,
+     0.6808
+    ]
+   },
+   {
+    "type": "TextView",
+    "id": "title",
+    "text": "Score",
+    "b": [
+     0.0463,
+     0.3854,
+     0.9824,
+     0.4092
+    ],
+    "leaf": true
+   },
+   {
+    "type": "Spinner",
+    "id": "spinner",
+    "click": true,
+    "scroll": true,
+    "b": [
+     0.712,
+     0.3854,
+     0.9824,
+     0.4096
+    ]
+   },
+   {
+    "type": "TextView",
+    "id": "text1",
+    "text": "Week",
+    "b": [
+     0.712,
+     0.3867,
+     0.8657,
+     0.4079
+    ]
+   },
+   {
+    "type": "View",
+    "id": "scoreView",
+    "b": [
+     0.0463,
+     0.4225,
+     0.9824,
+     0.6633
+    ]
+   },
+   {
+    "type": "LinearLayout",
+    "id": "barCard",
+    "b": [
+     0.0074,
+     0.6821,
+     0.9926,
+     0.9738
+    ]
+   },
+   {
+    "type": "TextView",
+    "id": "title",
+    "text": "History",
+    "b": [
+     0.0463,
+     0.6996,
+     0.9824,
+     0.7233
+    ],
+    "leaf": true
+   },
+   {
+    "type": "Spinner",
+    "id": "boolSpinner",
+    "click": true,
+    "scroll": true,
+    "b": [
+     0.712,
+     0.6996,
+     0.9824,
+     0.7238
+    ]
+   },
+   {
+    "type": "TextView",
+    "id": "text1",
+    "text": "Week",
+    "b": [
+     0.712,
+     0.7008,
+     0.8657,
+     0.7221
+    ]
+   },
+   {
+    "type": "View",
+    "id": "chart",
+    "b": [
+     0.0463,
+     0.7367,
+     0.9824,
+     0.9738
+    ]
+   },
+   {
+    "type": "View",
+    "id": "statusBarBackground",
+    "b": [
+     0,
+     0,
+     1,
+     0.0533
+    ]
+   },
+   {
+    "type": "View",
+    "id": "navigationBarBackground",
+    "b": [
+     0,
+     0.9738,
+     1,
+     1
+    ]
+   }
+  ]
+ }
+}

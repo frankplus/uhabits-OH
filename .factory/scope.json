@@ -1,0 +1,1349 @@
+{
+  "version": 1,
+  "app": "Habits",
+  "original": {
+    "repo": "/home/francesco/Desktop/oniro/oniro_apps/uhabits-v2.3.2",
+    "commit": "7afc799cfb6959f8a9d892417d6427a262bfb13a",
+    "package": "org.isoron.uhabits"
+  },
+  "seeds": [
+    {
+      "ref": "activity:EditHabitActivity",
+      "kind": "activity",
+      "label": "EditHabitActivity",
+      "file": "uhabits-android/src/main/java/org/isoron/uhabits/activities/habits/edit/EditHabitActivity.kt"
+    },
+    {
+      "ref": "activity:ListHabitsActivity",
+      "kind": "activity",
+      "label": "ListHabitsActivity",
+      "file": "uhabits-android/src/main/java/org/isoron/uhabits/activities/habits/list/ListHabitsActivity.kt"
+    },
+    {
+      "ref": "activity:ShowHabitActivity",
+      "kind": "activity",
+      "label": "ShowHabitActivity",
+      "file": "uhabits-android/src/main/java/org/isoron/uhabits/activities/habits/show/ShowHabitActivity.kt"
+    },
+    {
+      "ref": "activity:SettingsActivity",
+      "kind": "activity",
+      "label": "SettingsActivity",
+      "file": "uhabits-android/src/main/java/org/isoron/uhabits/activities/settings/SettingsActivity.kt"
+    },
+    {
+      "ref": "activity:IntroActivity",
+      "kind": "activity",
+      "label": "IntroActivity",
+      "file": "uhabits-android/src/main/java/org/isoron/uhabits/activities/intro/IntroActivity.kt"
+    },
+    {
+      "ref": "activity:HabitPickerDialog",
+      "kind": "activity",
+      "label": "HabitPickerDialog, handles APPWIDGET_CONFIGURE",
+      "file": "uhabits-android/src/main/java/org/isoron/uhabits/widgets/activities/HabitPickerDialog.kt"
+    },
+    {
+      "ref": "activity:BooleanHabitPickerDialog",
+      "kind": "activity",
+      "label": "BooleanHabitPickerDialog, handles APPWIDGET_CONFIGURE"
+    },
+    {
+      "ref": "activity:NumericalHabitPickerDialog",
+      "kind": "activity",
+      "label": "NumericalHabitPickerDialog, handles APPWIDGET_CONFIGURE"
+    },
+    {
+      "ref": "activity:AboutActivity",
+      "kind": "activity",
+      "label": "AboutActivity",
+      "file": "uhabits-android/src/main/java/org/isoron/uhabits/activities/about/AboutActivity.kt"
+    },
+    {
+      "ref": "activity:SnoozeDelayPickerActivity",
+      "kind": "activity",
+      "label": "SnoozeDelayPickerActivity",
+      "file": "uhabits-android/src/main/java/org/isoron/uhabits/notifications/SnoozeDelayPickerActivity.kt"
+    },
+    {
+      "ref": "activity:EditSettingActivity",
+      "kind": "activity",
+      "label": "EditSettingActivity, handles EDIT_SETTING",
+      "file": "uhabits-android/src/main/java/org/isoron/uhabits/automation/EditSettingActivity.kt"
+    },
+    {
+      "ref": "activity:MainActivity",
+      "kind": "activity",
+      "label": "MainActivity (the launcher)"
+    },
+    {
+      "ref": "fragment:ColorPickerDialog",
+      "kind": "fragment",
+      "label": "ColorPickerDialog",
+      "file": "uhabits-android/src/main/java/com/android/colorpicker/ColorPickerDialog.java"
+    },
+    {
+      "ref": "fragment:DatePickerDialog",
+      "kind": "fragment",
+      "label": "DatePickerDialog",
+      "file": "uhabits-android/src/main/java/com/android/datetimepicker/date/DatePickerDialog.java"
+    },
+    {
+      "ref": "fragment:TimePickerDialog",
+      "kind": "fragment",
+      "label": "TimePickerDialog",
+      "file": "uhabits-android/src/main/java/com/android/datetimepicker/time/TimePickerDialog.java"
+    },
+    {
+      "ref": "fragment:CheckmarkDialog",
+      "kind": "fragment",
+      "label": "CheckmarkDialog",
+      "file": "uhabits-android/src/main/java/org/isoron/uhabits/activities/common/dialogs/CheckmarkDialog.kt"
+    },
+    {
+      "ref": "fragment:FrequencyPickerDialog",
+      "kind": "fragment",
+      "label": "FrequencyPickerDialog",
+      "file": "uhabits-android/src/main/java/org/isoron/uhabits/activities/common/dialogs/FrequencyPickerDialog.kt"
+    },
+    {
+      "ref": "fragment:HistoryEditorDialog",
+      "kind": "fragment",
+      "label": "HistoryEditorDialog",
+      "file": "uhabits-android/src/main/java/org/isoron/uhabits/activities/common/dialogs/HistoryEditorDialog.kt"
+    },
+    {
+      "ref": "fragment:NumberDialog",
+      "kind": "fragment",
+      "label": "NumberDialog",
+      "file": "uhabits-android/src/main/java/org/isoron/uhabits/activities/common/dialogs/NumberDialog.kt"
+    },
+    {
+      "ref": "fragment:WeekdayPickerDialog",
+      "kind": "fragment",
+      "label": "WeekdayPickerDialog",
+      "file": "uhabits-android/src/main/java/org/isoron/uhabits/activities/common/dialogs/WeekdayPickerDialog.kt"
+    },
+    {
+      "ref": "fragment:HabitTypeDialog",
+      "kind": "fragment",
+      "label": "HabitTypeDialog",
+      "file": "uhabits-android/src/main/java/org/isoron/uhabits/activities/habits/edit/HabitTypeDialog.kt"
+    },
+    {
+      "ref": "menu:list_habits/actionCreateHabit",
+      "kind": "menu",
+      "label": "Add habit (menu list_habits)",
+      "file": "res/menu/list_habits.xml"
+    },
+    {
+      "ref": "menu:list_habits/action_filter",
+      "kind": "menu",
+      "label": "Filter (menu list_habits)",
+      "file": "res/menu/list_habits.xml"
+    },
+    {
+      "ref": "menu:list_habits/actionHideArchived",
+      "kind": "menu",
+      "label": "Hide archived (menu list_habits)",
+      "file": "res/menu/list_habits.xml"
+    },
+    {
+      "ref": "menu:list_habits/actionHideCompleted",
+      "kind": "menu",
+      "label": "Hide completed (menu list_habits)",
+      "file": "res/menu/list_habits.xml"
+    },
+    {
+      "ref": "menu:list_habits/Sort",
+      "kind": "menu",
+      "label": "Sort (menu list_habits)",
+      "file": "res/menu/list_habits.xml"
+    },
+    {
+      "ref": "menu:list_habits/actionSortManual",
+      "kind": "menu",
+      "label": "Manually (menu list_habits)",
+      "file": "res/menu/list_habits.xml"
+    },
+    {
+      "ref": "menu:list_habits/actionSortName",
+      "kind": "menu",
+      "label": "By name (menu list_habits)",
+      "file": "res/menu/list_habits.xml"
+    },
+    {
+      "ref": "menu:list_habits/actionSortColor",
+      "kind": "menu",
+      "label": "By color (menu list_habits)",
+      "file": "res/menu/list_habits.xml"
+    },
+    {
+      "ref": "menu:list_habits/actionSortScore",
+      "kind": "menu",
+      "label": "By score (menu list_habits)",
+      "file": "res/menu/list_habits.xml"
+    },
+    {
+      "ref": "menu:list_habits/actionSortStatus",
+      "kind": "menu",
+      "label": "By status (menu list_habits)",
+      "file": "res/menu/list_habits.xml"
+    },
+    {
+      "ref": "menu:list_habits/actionToggleNightMode",
+      "kind": "menu",
+      "label": "Dark theme (menu list_habits)",
+      "file": "res/menu/list_habits.xml"
+    },
+    {
+      "ref": "menu:list_habits/actionSettings",
+      "kind": "menu",
+      "label": "Settings (menu list_habits)",
+      "file": "res/menu/list_habits.xml"
+    },
+    {
+      "ref": "menu:list_habits/actionFAQ",
+      "kind": "menu",
+      "label": "Help & FAQ (menu list_habits)",
+      "file": "res/menu/list_habits.xml"
+    },
+    {
+      "ref": "menu:list_habits/actionAbout",
+      "kind": "menu",
+      "label": "About (menu list_habits)",
+      "file": "res/menu/list_habits.xml"
+    },
+    {
+      "ref": "menu:list_habits_selection/action_edit_habit",
+      "kind": "menu",
+      "label": "Edit (menu list_habits_selection)",
+      "file": "res/menu/list_habits_selection.xml"
+    },
+    {
+      "ref": "menu:list_habits_selection/action_color",
+      "kind": "menu",
+      "label": "Change color (menu list_habits_selection)",
+      "file": "res/menu/list_habits_selection.xml"
+    },
+    {
+      "ref": "menu:list_habits_selection/action_archive_habit",
+      "kind": "menu",
+      "label": "Archive (menu list_habits_selection)",
+      "file": "res/menu/list_habits_selection.xml"
+    },
+    {
+      "ref": "menu:list_habits_selection/action_unarchive_habit",
+      "kind": "menu",
+      "label": "Unarchive (menu list_habits_selection)",
+      "file": "res/menu/list_habits_selection.xml"
+    },
+    {
+      "ref": "menu:list_habits_selection/action_delete",
+      "kind": "menu",
+      "label": "Delete (menu list_habits_selection)",
+      "file": "res/menu/list_habits_selection.xml"
+    },
+    {
+      "ref": "menu:list_habits_selection/action_notify",
+      "kind": "menu",
+      "label": "Reminder (menu list_habits_selection)",
+      "file": "res/menu/list_habits_selection.xml"
+    },
+    {
+      "ref": "menu:show_habit/export",
+      "kind": "menu",
+      "label": "Export (menu show_habit)",
+      "file": "res/menu/show_habit.xml"
+    },
+    {
+      "ref": "menu:show_habit/action_delete",
+      "kind": "menu",
+      "label": "Delete (menu show_habit)",
+      "file": "res/menu/show_habit.xml"
+    },
+    {
+      "ref": "menu:show_habit/action_edit_habit",
+      "kind": "menu",
+      "label": "Edit (menu show_habit)",
+      "file": "res/menu/show_habit.xml"
+    },
+    {
+      "ref": "menu:show_habit/action_randomize",
+      "kind": "menu",
+      "label": "Randomize (menu show_habit)",
+      "file": "res/menu/show_habit.xml"
+    },
+    {
+      "ref": "setting:pref_short_toggle",
+      "kind": "setting",
+      "label": "Toggle with short press (switch)",
+      "file": "res/xml/preferences.xml"
+    },
+    {
+      "ref": "setting:pref_midnight_delay",
+      "kind": "setting",
+      "label": "Extend day a few hours past midnight (switch)",
+      "file": "res/xml/preferences.xml"
+    },
+    {
+      "ref": "setting:pref_skip_enabled",
+      "kind": "setting",
+      "label": "Enable skip days (switch)",
+      "file": "res/xml/preferences.xml"
+    },
+    {
+      "ref": "setting:pref_unknown_enabled",
+      "kind": "setting",
+      "label": "Show question marks for missing data (switch)",
+      "file": "res/xml/preferences.xml"
+    },
+    {
+      "ref": "setting:pref_checkmark_reverse_order",
+      "kind": "setting",
+      "label": "Reverse order of days (switch)",
+      "file": "res/xml/preferences.xml"
+    },
+    {
+      "ref": "setting:pref_pure_black",
+      "kind": "setting",
+      "label": "Use pure black in dark theme (switch)",
+      "file": "res/xml/preferences.xml"
+    },
+    {
+      "ref": "setting:pref_disable_animation",
+      "kind": "setting",
+      "label": "Disable animations (switch)",
+      "file": "res/xml/preferences.xml"
+    },
+    {
+      "ref": "setting:pref_widget_opacity",
+      "kind": "setting",
+      "label": "Widget opacity (list)",
+      "file": "res/xml/preferences.xml"
+    },
+    {
+      "ref": "setting:pref_first_weekday",
+      "kind": "setting",
+      "label": "First day of the week (list)",
+      "file": "res/xml/preferences.xml"
+    },
+    {
+      "ref": "setting:reminderSound",
+      "kind": "setting",
+      "label": "Reminder sound (setting)",
+      "file": "res/xml/preferences.xml"
+    },
+    {
+      "ref": "setting:pref_sticky_notifications",
+      "kind": "setting",
+      "label": "Make notifications sticky (switch)",
+      "file": "res/xml/preferences.xml"
+    },
+    {
+      "ref": "setting:reminderCustomize",
+      "kind": "setting",
+      "label": "Customize notifications (setting)",
+      "file": "res/xml/preferences.xml"
+    },
+    {
+      "ref": "setting:exportDB",
+      "kind": "setting",
+      "label": "Export full backup (setting)",
+      "file": "res/xml/preferences.xml"
+    },
+    {
+      "ref": "setting:exportCSV",
+      "kind": "setting",
+      "label": "Export as CSV (setting)",
+      "file": "res/xml/preferences.xml"
+    },
+    {
+      "ref": "setting:importData",
+      "kind": "setting",
+      "label": "Import data (setting)",
+      "file": "res/xml/preferences.xml"
+    },
+    {
+      "ref": "setting:bugReport",
+      "kind": "setting",
+      "label": "Generate bug report (setting)",
+      "file": "res/xml/preferences.xml"
+    },
+    {
+      "ref": "setting:repairDB",
+      "kind": "setting",
+      "label": "Repair database (setting)",
+      "file": "res/xml/preferences.xml"
+    },
+    {
+      "ref": "setting:Help & FAQ",
+      "kind": "setting",
+      "label": "Help & FAQ (setting)",
+      "file": "res/xml/preferences.xml"
+    },
+    {
+      "ref": "setting:rateApp",
+      "kind": "setting",
+      "label": "Rate this app on Google Play (setting)",
+      "file": "res/xml/preferences.xml"
+    },
+    {
+      "ref": "setting:About",
+      "kind": "setting",
+      "label": "About (setting)",
+      "file": "res/xml/preferences.xml"
+    },
+    {
+      "ref": "setting:pref_developer",
+      "kind": "setting",
+      "label": "Enable developer mode (switch)",
+      "file": "res/xml/preferences.xml"
+    },
+    {
+      "ref": "setting:pref_sync_base_url",
+      "kind": "setting",
+      "label": "Sync server (edit text)",
+      "file": "res/xml/preferences.xml"
+    },
+    {
+      "ref": "setting:pref_sync_key",
+      "kind": "setting",
+      "label": "Sync key (edit text)",
+      "file": "res/xml/preferences.xml"
+    },
+    {
+      "ref": "setting:pref_encryption_key",
+      "kind": "setting",
+      "label": "Encryption key (edit text)",
+      "file": "res/xml/preferences.xml"
+    },
+    {
+      "ref": "service:StackWidgetService",
+      "kind": "service",
+      "label": "StackWidgetService (a service: work without a screen)"
+    },
+    {
+      "ref": "permission:notifications",
+      "kind": "permission",
+      "label": "posts notifications (POST_NOTIFICATIONS)"
+    },
+    {
+      "ref": "permission:boot",
+      "kind": "permission",
+      "label": "starts when the device starts (RECEIVE_BOOT_COMPLETED)"
+    },
+    {
+      "ref": "permission:alarms",
+      "kind": "permission",
+      "label": "sets alarms (SCHEDULE_EXACT_ALARM)"
+    },
+    {
+      "ref": "capability:PreferenceFragment",
+      "kind": "capability",
+      "label": "PreferenceFragment: the platform has only a partial equivalent (a Settings page built from List rows with Toggle / Select / Slider). No preference XML renderer; hand-build the rows."
+    },
+    {
+      "ref": "capability:AlarmManager",
+      "kind": "capability",
+      "label": "AlarmManager: the platform has only a partial equivalent (@ohos.reminderAgentManager (reminders) / @ohos.resourceschedule.backgroundTaskManager). Exact alarms become reminder agent requests; needs ohos.permission.PUBLISH_AGENT_REMINDER."
+    },
+    {
+      "ref": "capability:App widget",
+      "kind": "capability",
+      "label": "App widget: the platform has only a partial equivalent (Form Kit (ArkTS widgets, FormExtensionAbility)). Widgets are a separate ability; usually out of a v1 port."
+    },
+    {
+      "ref": "capability:Share intent",
+      "kind": "capability",
+      "label": "Share intent: the platform has only a partial equivalent (@ohos.app.ability.Want / systemShare). Receiving ACTION_SEND maps to a Want skill; sharing out via systemShare on newer APIs."
+    },
+    {
+      "ref": "state:s01",
+      "kind": "state",
+      "label": "IntroActivity, reached by the launch",
+      "file": "states/s01.png"
+    },
+    {
+      "ref": "state:s02",
+      "kind": "state",
+      "label": "MainActivity, reached by tap id=skip",
+      "file": "states/s02.png"
+    },
+    {
+      "ref": "state:s03",
+      "kind": "state",
+      "label": "MainActivity, reached by a step by the developer",
+      "file": "states/s03.png"
+    },
+    {
+      "ref": "state:s04",
+      "kind": "state",
+      "label": "MainActivity, reached by a step by the developer → tap id=actionCreateHabit",
+      "file": "states/s04.png"
+    },
+    {
+      "ref": "state:s05",
+      "kind": "state",
+      "label": "MainActivity, reached by a step by the developer → tap id=action_filter",
+      "file": "states/s05.png"
+    },
+    {
+      "ref": "state:s06",
+      "kind": "state",
+      "label": "MainActivity, reached by a step by the developer → tap desc=More options",
+      "file": "states/s06.png"
+    },
+    {
+      "ref": "state:s07",
+      "kind": "state",
+      "label": "ShowHabitActivity, reached by a step by the developer → tap text=Exercise",
+      "file": "states/s07.png"
+    },
+    {
+      "ref": "state:s08",
+      "kind": "state",
+      "label": "ShowHabitActivity, reached by a step by the developer → tap text=Run",
+      "file": "states/s08.png"
+    },
+    {
+      "ref": "state:s09",
+      "kind": "state",
+      "label": "MainActivity, reached by a step by the developer → tap xy=0.469,0.193",
+      "file": "states/s09.png"
+    },
+    {
+      "ref": "state:s10",
+      "kind": "state",
+      "label": "MainActivity, reached by a step by the developer → tap xy=0.469,0.249",
+      "file": "states/s10.png"
+    },
+    {
+      "ref": "state:s11",
+      "kind": "state",
+      "label": "EditHabitActivity, reached by a step by the developer → tap id=actionCreateHabit → tap id=buttonYesNo",
+      "file": "states/s11.png"
+    },
+    {
+      "ref": "state:s12",
+      "kind": "state",
+      "label": "EditHabitActivity, reached by a step by the developer → tap id=actionCreateHabit → tap id=buttonMeasurable",
+      "file": "states/s12.png"
+    },
+    {
+      "ref": "state:s13",
+      "kind": "state",
+      "label": "MainActivity, reached by a step by the developer → tap id=action_filter → tap text=Sort",
+      "file": "states/s13.png"
+    },
+    {
+      "ref": "state:s14",
+      "kind": "state",
+      "label": "ListHabitsActivity, reached by a step by the developer → tap desc=More options → tap text=Dark theme",
+      "file": "states/s14.png"
+    },
+    {
+      "ref": "state:s15",
+      "kind": "state",
+      "label": "SettingsActivity, reached by a step by the developer → tap desc=More options → tap text=Settings",
+      "file": "states/s15.png"
+    },
+    {
+      "ref": "state:s17",
+      "kind": "state",
+      "label": "AboutActivity, reached by a step by the developer → tap desc=More options → tap text=About",
+      "file": "states/s17.png"
+    },
+    {
+      "ref": "state:s18",
+      "kind": "state",
+      "label": "EditHabitActivity, reached by a step by the developer → tap text=Exercise → tap id=action_edit_habit",
+      "file": "states/s18.png"
+    },
+    {
+      "ref": "state:s19",
+      "kind": "state",
+      "label": "ShowHabitActivity, reached by a step by the developer → tap text=Exercise → tap id=spinner",
+      "file": "states/s19.png"
+    },
+    {
+      "ref": "state:s20",
+      "kind": "state",
+      "label": "ShowHabitActivity, reached by a step by the developer → tap text=Exercise → tap id=boolSpinner",
+      "file": "states/s20.png"
+    },
+    {
+      "ref": "state:s21",
+      "kind": "state",
+      "label": "ShowHabitActivity, reached by a step by the developer → tap text=Exercise → tap desc=More options",
+      "file": "states/s21.png"
+    },
+    {
+      "ref": "state:s22",
+      "kind": "state",
+      "label": "EditHabitActivity, reached by a step by the developer → tap text=Run → tap id=action_edit_habit",
+      "file": "states/s22.png"
+    },
+    {
+      "ref": "state:s23",
+      "kind": "state",
+      "label": "MainActivity, reached by a step by the developer → tap xy=0.469,0.193 → tap id=yesBtn",
+      "file": "states/s23.png"
+    },
+    {
+      "ref": "state:s24",
+      "kind": "state",
+      "label": "EditHabitActivity, reached by a step by the developer → tap id=actionCreateHabit → tap id=buttonYesNo → tap id=colorButton",
+      "file": "states/s24.png"
+    },
+    {
+      "ref": "state:s25",
+      "kind": "state",
+      "label": "EditHabitActivity, reached by a step by the developer → tap id=actionCreateHabit → tap id=buttonYesNo → tap id=boolean_frequency_picker",
+      "file": "states/s25.png"
+    },
+    {
+      "ref": "state:s26",
+      "kind": "state",
+      "label": "EditHabitActivity, reached by a step by the developer → tap id=actionCreateHabit → tap id=buttonYesNo → tap id=reminderTimePicker",
+      "file": "states/s26.png"
+    },
+    {
+      "ref": "doc:README.md#features/beautiful-minimalistic-and-lightweight-interface",
+      "kind": "doc",
+      "label": "Beautiful, minimalistic and lightweight interface. Loop has an elegant and minimalistic interface that is very easy to use, even for first-t (README.md, Features)",
+      "file": "README.md"
+    },
+    {
+      "ref": "doc:README.md#features/habit-score-loop-has-an-advanced-formula-for-cal",
+      "kind": "doc",
+      "label": "Habit score. Loop has an advanced formula for calculating the strength of your habits. Every repetition makes your habit stronger and every  (README.md, Features)",
+      "file": "README.md"
+    },
+    {
+      "ref": "doc:README.md#features/flexible-schedules-in-addition-to-daily-habits-l",
+      "kind": "doc",
+      "label": "Flexible schedules. In addition to daily habits, Loop supports habits with more complex schedules, such as 3 times per week or every other d (README.md, Features)",
+      "file": "README.md"
+    },
+    {
+      "ref": "doc:README.md#features/reminders-schedule-notifications-to-remind-you-o",
+      "kind": "doc",
+      "label": "Reminders. Schedule notifications to remind you of your habits. Each habit can have its own reminder, at a chosen time of the day. Easily ch (README.md, Features)",
+      "file": "README.md"
+    },
+    {
+      "ref": "doc:README.md#features/widgets-be-reminded-of-your-habits-whenever-you",
+      "kind": "doc",
+      "label": "Widgets. Be reminded of your habits whenever you unlock your phone. Colorful widgets allow you to track your habits directly from your home  (README.md, Features)",
+      "file": "README.md"
+    },
+    {
+      "ref": "doc:README.md#features/take-control-of-your-data-if-you-want-to-further",
+      "kind": "doc",
+      "label": "Take control of your data. If you want to further analyze your data, or move it to another service, Loop allows you to export it to spreadsh (README.md, Features)",
+      "file": "README.md"
+    },
+    {
+      "ref": "doc:README.md#features/no-limitations-track-as-many-habits-as-you-wish",
+      "kind": "doc",
+      "label": "No limitations. Track as many habits as you wish. Loop imposes no artificial limits on how many habits you can have. All features are availa (README.md, Features)",
+      "file": "README.md"
+    },
+    {
+      "ref": "doc:README.md#features/completely-ad-free-and-open-source-there-are-no",
+      "kind": "doc",
+      "label": "Completely ad-free and open source. There are no advertisements, annoying notifications or intrusive permissions in this app, and there will (README.md, Features)",
+      "file": "README.md"
+    },
+    {
+      "ref": "doc:README.md#features/works-offline-and-respects-your-privacy-loop-doe",
+      "kind": "doc",
+      "label": "Works offline and respects your privacy. Loop doesn't require an Internet connection or online account registration. Your confidential data  (README.md, Features)",
+      "file": "README.md"
+    }
+  ],
+  "dismissed": [
+    {
+      "ref": "doc:README.md#features/no-limitations-track-as-many-habits-as-you-wish",
+      "why": "Documentation-only capability, licensing and privacy claims; they name no additional screen or user behaviour beyond the features already covered."
+    },
+    {
+      "ref": "doc:README.md#features/completely-ad-free-and-open-source-there-are-no",
+      "why": "Documentation-only capability, licensing and privacy claims; they name no additional screen or user behaviour beyond the features already covered."
+    },
+    {
+      "ref": "doc:README.md#features/works-offline-and-respects-your-privacy-loop-doe",
+      "why": "Documentation-only capability, licensing and privacy claims; they name no additional screen or user behaviour beyond the features already covered."
+    }
+  ],
+  "rows": [
+    {
+      "id": "habit-list",
+      "title": "Habit list: today's habits with score rings and recent-day checkmarks",
+      "group": "Core tracking",
+      "refs": [
+        "activity:ListHabitsActivity",
+        "activity:MainActivity",
+        "state:s02",
+        "state:s03"
+      ],
+      "files": [
+        "uhabits-android/src/main/java/org/isoron/uhabits/activities/habits/list/ListHabitsActivity.kt",
+        "uhabits-android/src/main/java/org/isoron/uhabits/activities/habits/list/views/HabitCardView.kt",
+        "uhabits-android/src/main/java/org/isoron/uhabits/activities/habits/list/views/CheckmarkPanelView.kt"
+      ],
+      "without": [],
+      "proposed": {
+        "status": "in",
+        "reason": "The screen the launcher opens: one card per active habit with its color, name, score ring and a row of recent-day checkmarks sized to the screen (more days in landscape), a long-press selection mode, and empty states for no habits and nothing left today. Every other feature hangs off this screen, so it is built first.",
+        "by": "agent",
+        "at": "2026-12-15T17:32:03.296Z"
+      },
+      "slice": 1,
+      "look": true
+    },
+    {
+      "id": "create-edit-habit",
+      "title": "Create and edit a habit: yes/no or measurable, name, question, notes, color",
+      "group": "Core tracking",
+      "refs": [
+        "activity:EditHabitActivity",
+        "fragment:ColorPickerDialog",
+        "fragment:HabitTypeDialog",
+        "menu:list_habits/actionCreateHabit",
+        "menu:list_habits_selection/action_edit_habit",
+        "menu:show_habit/action_edit_habit",
+        "state:s04",
+        "state:s11",
+        "state:s12",
+        "state:s18",
+        "state:s22",
+        "state:s24"
+      ],
+      "files": [
+        "uhabits-android/src/main/java/org/isoron/uhabits/activities/habits/edit/EditHabitActivity.kt",
+        "uhabits-android/src/main/java/org/isoron/uhabits/activities/habits/edit/HabitTypeDialog.kt",
+        "uhabits-android/src/main/java/org/isoron/uhabits/activities/common/dialogs/ColorPickerDialog.kt"
+      ],
+      "without": [],
+      "proposed": {
+        "status": "in",
+        "reason": "One form serves create and edit: pick yes/no or measurable, then name, question, optional notes, palette color, frequency and (for measurable) unit and target. It is reached from Add habit, the selection bar and the detail menu; the data model is unusable without it.",
+        "by": "agent",
+        "at": "2026-12-15T17:32:03.297Z"
+      },
+      "slice": 1,
+      "look": true
+    },
+    {
+      "id": "check-a-day",
+      "title": "Check, uncheck, skip or mark a day unknown, with a note",
+      "group": "Core tracking",
+      "refs": [
+        "fragment:CheckmarkDialog",
+        "state:s09",
+        "state:s23"
+      ],
+      "files": [
+        "uhabits-android/src/main/java/org/isoron/uhabits/activities/common/dialogs/CheckmarkDialog.kt",
+        "uhabits-core/src/jvmMain/java/org/isoron/uhabits/core/models/Entry.kt"
+      ],
+      "without": [],
+      "proposed": {
+        "status": "in",
+        "reason": "Tapping a day opens the checkmark sheet: Yes and No always, Skip and Unknown when those preferences are on, plus a free-text note for the day. The same toggle is used by the list panel and the history chart; it is the daily act the app exists for.",
+        "by": "agent",
+        "at": "2026-12-15T17:32:03.297Z"
+      },
+      "slice": 1
+    },
+    {
+      "id": "measurable-habits",
+      "title": "Measurable habits: numeric value entry, target at least/at most and unit",
+      "group": "Core tracking",
+      "refs": [
+        "fragment:NumberDialog",
+        "state:s10"
+      ],
+      "files": [
+        "uhabits-android/src/main/java/org/isoron/uhabits/activities/common/dialogs/NumberDialog.kt",
+        "uhabits-android/src/main/java/org/isoron/uhabits/activities/habits/list/views/NumberPanelView.kt",
+        "uhabits-core/src/jvmMain/java/org/isoron/uhabits/core/models/NumericalHabitType.kt"
+      ],
+      "without": [],
+      "proposed": {
+        "status": "in",
+        "reason": "Measurable habits record a decimal value per day instead of yes/no, against a target that can be 'at least' or 'at most', with a unit. The list shows increment/decrement buttons and the entry sheet accepts a value plus note; this is one of the two habit types, not an add-on.",
+        "by": "agent",
+        "at": "2026-12-15T17:32:03.297Z"
+      },
+      "slice": 1
+    },
+    {
+      "id": "habit-detail",
+      "title": "Habit detail: score, streak, frequency, history and overview charts",
+      "group": "Core tracking",
+      "refs": [
+        "activity:ShowHabitActivity",
+        "fragment:HistoryEditorDialog",
+        "state:s07",
+        "state:s08",
+        "state:s19",
+        "state:s20",
+        "state:s21"
+      ],
+      "files": [
+        "uhabits-android/src/main/java/org/isoron/uhabits/activities/habits/show/ShowHabitActivity.kt",
+        "uhabits-android/src/main/java/org/isoron/uhabits/activities/habits/show/ShowHabitView.kt",
+        "uhabits-android/src/main/java/org/isoron/uhabits/activities/common/dialogs/HistoryEditorDialog.kt"
+      ],
+      "without": [],
+      "proposed": {
+        "status": "in",
+        "reason": "The detail screen stacks the score chart (day/week/month/quarter/year), the streak card, the frequency chart, the per-day history chart with an enlarged editor, the overview (score today, month/year change, total checks), notes and the numerical target card. History and statistics are a main feature, so they are slice 1 beside the list.",
+        "by": "agent",
+        "at": "2026-12-15T17:32:03.297Z"
+      },
+      "slice": 1,
+      "look": true
+    },
+    {
+      "id": "habit-score",
+      "title": "Habit score (habit strength) formula",
+      "group": "Core tracking",
+      "refs": [
+        "doc:README.md#features/habit-score-loop-has-an-advanced-formula-for-cal"
+      ],
+      "files": [
+        "uhabits-core/src/jvmMain/java/org/isoron/uhabits/core/models/ScoreList.kt",
+        "uhabits-core/src/jvmMain/java/org/isoron/uhabits/core/models/Score.kt",
+        "uhabits-android/src/main/java/org/isoron/uhabits/activities/common/views/ScoreChart.kt"
+      ],
+      "without": [],
+      "proposed": {
+        "status": "in",
+        "reason": "The 0-100 habit-strength score is an exponential moving average over the schedule window: an occasional miss dents progress instead of erasing it. It drives the rings and every chart, so it must land with the list and the detail screen and match the original's numbers.",
+        "by": "agent",
+        "at": "2026-12-15T17:14:08.570Z"
+      },
+      "slice": 1
+    },
+    {
+      "id": "flexible-schedules",
+      "title": "Flexible schedules: daily, every N days, N times per week or month",
+      "group": "Core tracking",
+      "refs": [
+        "fragment:FrequencyPickerDialog",
+        "doc:README.md#features/flexible-schedules-in-addition-to-daily-habits-l",
+        "state:s25"
+      ],
+      "files": [
+        "uhabits-core/src/jvmMain/java/org/isoron/uhabits/core/models/Frequency.kt",
+        "uhabits-android/src/main/java/org/isoron/uhabits/activities/common/dialogs/FrequencyPickerDialog.kt"
+      ],
+      "without": [],
+      "proposed": {
+        "status": "in",
+        "reason": "Frequency is a numerator/denominator pair (daily, every N days, N times per week, N times per month) and drives expected days, the score and streaks. The picker is part of the habit form, so it is built with it.",
+        "by": "agent",
+        "at": "2026-12-15T17:32:03.297Z"
+      },
+      "slice": 1
+    },
+    {
+      "id": "sort-filter-list",
+      "title": "Sort and filter habits, and drag to reorder",
+      "group": "Habit management",
+      "refs": [
+        "menu:list_habits/action_filter",
+        "menu:list_habits/actionHideArchived",
+        "menu:list_habits/actionHideCompleted",
+        "menu:list_habits/Sort",
+        "menu:list_habits/actionSortManual",
+        "menu:list_habits/actionSortName",
+        "menu:list_habits/actionSortColor",
+        "menu:list_habits/actionSortScore",
+        "menu:list_habits/actionSortStatus",
+        "state:s05",
+        "state:s13"
+      ],
+      "files": [
+        "uhabits-core/src/jvmMain/java/org/isoron/uhabits/core/ui/screens/habits/list/ListHabitsMenuBehavior.kt",
+        "uhabits-core/src/jvmMain/java/org/isoron/uhabits/core/models/HabitMatcher.kt",
+        "uhabits-core/src/jvmMain/java/org/isoron/uhabits/core/models/HabitList.kt"
+      ],
+      "without": [],
+      "proposed": {
+        "status": "in",
+        "reason": "Filter hides archived habits and completed (or entered) ones; five sort orders toggle direction: manual, name, color, score and status. Manual order is what drag-and-drop rearranging writes. The list works without it but is not comfortable once there are many habits.",
+        "by": "agent",
+        "at": "2026-12-15T17:32:03.297Z"
+      },
+      "slice": 2
+    },
+    {
+      "id": "archive-habits",
+      "title": "Archive and unarchive habits",
+      "group": "Habit management",
+      "refs": [
+        "menu:list_habits_selection/action_archive_habit",
+        "menu:list_habits_selection/action_unarchive_habit"
+      ],
+      "files": [
+        "uhabits-core/src/jvmMain/java/org/isoron/uhabits/core/commands/ArchiveHabitsCommand.kt",
+        "uhabits-core/src/jvmMain/java/org/isoron/uhabits/core/commands/UnarchiveHabitsCommand.kt"
+      ],
+      "without": [],
+      "proposed": {
+        "status": "in",
+        "reason": "Archiving hides a habit without deleting its history and unarchiving brings it back; both work on one or many selected habits. A small, clean management feature that depends only on the list.",
+        "by": "agent",
+        "at": "2026-12-15T17:14:08.570Z"
+      },
+      "slice": 2
+    },
+    {
+      "id": "delete-habits",
+      "title": "Delete habits with a confirmation",
+      "group": "Habit management",
+      "refs": [
+        "menu:list_habits_selection/action_delete",
+        "menu:show_habit/action_delete"
+      ],
+      "files": [
+        "uhabits-core/src/jvmMain/java/org/isoron/uhabits/core/commands/DeleteHabitsCommand.kt",
+        "uhabits-android/src/main/java/org/isoron/uhabits/activities/common/dialogs/ConfirmDeleteDialog.kt"
+      ],
+      "without": [],
+      "proposed": {
+        "status": "in",
+        "reason": "Delete one or several habits behind a confirmation that says the action cannot be undone; offered from the selection bar and the detail menu. Needed for a complete data model but not part of the daily loop.",
+        "by": "agent",
+        "at": "2026-12-15T17:14:08.570Z"
+      },
+      "slice": 2
+    },
+    {
+      "id": "change-habit-color",
+      "title": "Change a habit's color from the list",
+      "group": "Habit management",
+      "refs": [
+        "menu:list_habits_selection/action_color"
+      ],
+      "files": [
+        "uhabits-core/src/jvmMain/java/org/isoron/uhabits/core/commands/ChangeHabitColorCommand.kt",
+        "uhabits-android/src/main/java/org/isoron/uhabits/activities/common/dialogs/ColorPickerDialogFactory.kt"
+      ],
+      "without": [],
+      "proposed": {
+        "status": "in",
+        "reason": "Recolor a selection of habits from the palette dialog without opening the edit form. Color is also set in the form; this is the quick path for several habits at once.",
+        "by": "agent",
+        "at": "2026-12-15T17:14:08.570Z"
+      },
+      "slice": 2
+    },
+    {
+      "id": "checkmark-preferences",
+      "title": "Checkmark preferences: short-press toggle, skip days, question marks",
+      "group": "Appearance and settings",
+      "refs": [
+        "setting:pref_short_toggle",
+        "setting:pref_skip_enabled",
+        "setting:pref_unknown_enabled"
+      ],
+      "files": [
+        "uhabits-core/src/jvmMain/java/org/isoron/uhabits/core/preferences/Preferences.kt",
+        "uhabits-core/src/jvmMain/java/org/isoron/uhabits/core/models/Entry.kt"
+      ],
+      "without": [],
+      "proposed": {
+        "status": "in",
+        "reason": "Three switches change what a tap means: a short press toggles directly instead of press-and-hold; a second toggle adds a skip that keeps the score and the streak; missing days show a question mark instead of a lapse. They need the checkmark sheet from slice 1, so they come after it.",
+        "by": "agent",
+        "at": "2026-12-15T17:14:08.570Z"
+      },
+      "slice": 2
+    },
+    {
+      "id": "calendar-preferences",
+      "title": "First day of the week, reverse day order and a day that ends after midnight",
+      "group": "Appearance and settings",
+      "refs": [
+        "setting:pref_checkmark_reverse_order",
+        "setting:pref_first_weekday",
+        "setting:pref_midnight_delay"
+      ],
+      "files": [
+        "uhabits-core/src/jvmMain/java/org/isoron/uhabits/core/preferences/Preferences.kt",
+        "uhabits-core/src/jvmMain/java/org/isoron/uhabits/core/utils/DateUtils.kt"
+      ],
+      "without": [],
+      "proposed": {
+        "status": "in",
+        "reason": "Calendar settings shared by the list and every chart: which weekday starts the week, whether day columns run newest-to-oldest, and an optional 3 AM day boundary for people who go to bed after midnight. Purely display and date handling, independent of the data model.",
+        "by": "agent",
+        "at": "2026-12-15T17:14:08.570Z"
+      },
+      "slice": 2
+    },
+    {
+      "id": "theme-and-animation",
+      "title": "Light/dark theme, pure black and confetti animation",
+      "group": "Appearance and settings",
+      "refs": [
+        "menu:list_habits/actionToggleNightMode",
+        "setting:pref_pure_black",
+        "setting:pref_disable_animation",
+        "doc:README.md#features/beautiful-minimalistic-and-lightweight-interface",
+        "state:s14"
+      ],
+      "files": [
+        "uhabits-android/src/main/java/org/isoron/uhabits/activities/AndroidThemeSwitcher.kt",
+        "uhabits-core/src/jvmMain/java/org/isoron/uhabits/core/ui/ThemeSwitcher.kt",
+        "uhabits-android/src/main/java/org/isoron/uhabits/activities/habits/list/ListHabitsScreen.kt"
+      ],
+      "without": [],
+      "proposed": {
+        "status": "in",
+        "reason": "The visual identity: a light/dark theme toggle in the overflow menu, a pure-black AMOLED variant, confetti on a new checkmark with a switch to disable animations, and the restrained palette and spacing the README calls the interface. The theme is judged beside the original early, before breadth.",
+        "by": "agent",
+        "at": "2026-12-15T17:32:03.297Z"
+      },
+      "slice": 2
+    },
+    {
+      "id": "settings-screen",
+      "title": "Settings screen built from native list rows",
+      "group": "Appearance and settings",
+      "refs": [
+        "activity:SettingsActivity",
+        "menu:list_habits/actionSettings",
+        "capability:PreferenceFragment",
+        "state:s06",
+        "state:s15"
+      ],
+      "files": [
+        "uhabits-android/src/main/java/org/isoron/uhabits/activities/settings/SettingsActivity.kt",
+        "uhabits-android/src/main/java/org/isoron/uhabits/activities/settings/SettingsFragment.kt",
+        "uhabits-android/src/main/res/xml/preferences.xml"
+      ],
+      "without": [],
+      "proposed": {
+        "status": "in",
+        "reason": "The screen that hosts every preference, reached from the overflow menu, hand-built from list rows because the platform has no preference-XML renderer. Its sections (interface, reminder, database, troubleshooting, links, development) are filled by the rows around it.",
+        "lacks": "No PreferenceFragment or preference-XML renderer: the settings page must be built by hand from List rows with Toggle, Select and Slider controls.",
+        "alternatives": [
+          "A List-based settings page with a controller per row",
+          "A declarative options model rendered by a small local component"
+        ],
+        "by": "agent",
+        "at": "2026-12-15T17:32:03.298Z"
+      },
+      "slice": 2
+    },
+    {
+      "id": "reminders-schedule",
+      "title": "Habit reminders: choose time and weekdays, schedule and restore after reboot",
+      "group": "Reminders",
+      "refs": [
+        "fragment:DatePickerDialog",
+        "fragment:TimePickerDialog",
+        "fragment:WeekdayPickerDialog",
+        "permission:boot",
+        "permission:alarms",
+        "capability:AlarmManager",
+        "doc:README.md#features/reminders-schedule-notifications-to-remind-you-o",
+        "state:s26"
+      ],
+      "files": [
+        "uhabits-core/src/jvmMain/java/org/isoron/uhabits/core/reminders/ReminderScheduler.kt",
+        "uhabits-android/src/main/java/org/isoron/uhabits/receivers/ReminderReceiver.kt",
+        "uhabits-android/src/main/java/org/isoron/uhabits/activities/common/dialogs/WeekdayPickerDialog.kt"
+      ],
+      "without": [],
+      "proposed": {
+        "status": "in",
+        "reason": "Each habit can carry a time of day and a set of weekdays; the app schedules an exact alarm per habit and re-registers them after a reboot. It depends on the habit form and is the headline feature after tracking itself, so it opens slice 2.",
+        "lacks": "AlarmManager, SCHEDULE_EXACT_ALARM and BOOT_COMPLETED have no direct equivalents; exact alarms become reminderAgentManager requests (ohos.permission.PUBLISH_AGENT_REMINDER) and reboot restore uses the ability lifecycle or a startup subscription.",
+        "alternatives": [
+          "reminderAgentManager recurring reminders",
+          "backgroundTaskManager delayed tasks with a notification at fire time"
+        ],
+        "by": "agent",
+        "at": "2026-12-15T17:32:03.298Z"
+      },
+      "slice": 2
+    },
+    {
+      "id": "reminder-notifications",
+      "title": "Reminder notifications: check/no actions, snooze, sound, sticky and channel",
+      "group": "Reminders",
+      "refs": [
+        "activity:SnoozeDelayPickerActivity",
+        "setting:reminderSound",
+        "setting:pref_sticky_notifications",
+        "setting:reminderCustomize",
+        "permission:notifications"
+      ],
+      "files": [
+        "uhabits-android/src/main/java/org/isoron/uhabits/notifications/AndroidNotificationTray.kt",
+        "uhabits-android/src/main/java/org/isoron/uhabits/notifications/SnoozeDelayPickerActivity.kt",
+        "uhabits-android/src/main/java/org/isoron/uhabits/receivers/ReminderController.kt"
+      ],
+      "without": [
+        {
+          "ref": "setting:reminderSound",
+          "why": "This setting is hidden in the original v2.3.2 settings UI; there is no user-visible reminder-sound row to port. Native reminder ringing still uses the platform channel.",
+          "by": "agent",
+          "at": "2026-12-15T17:59:44.072Z"
+        },
+        {
+          "ref": "setting:pref_sticky_notifications",
+          "why": "Q2's normal-app default: isUnremovable and dismissal callbacks require system_basic signing, which the connected app is not using. Notifications are dismissible; system_basic can be attempted later if the developer chooses it.",
+          "by": "agent",
+          "at": "2026-12-15T17:59:50.497Z"
+        }
+      ],
+      "proposed": {
+        "status": "in",
+        "reason": "The notification itself: habit name and question, Yes/No actions (Enter for measurable), swipe-to-dismiss, snooze through a delay picker on older versions and the system snooze on newer ones, the app's ringtone preference (its Settings row is hidden in 2.3.2), a sticky flag, and a shortcut to the system channel settings. Depends on the scheduling row above.",
+        "lacks": "Android notification channels and action buttons have only partial equivalents: NotificationRequest with action buttons and a slot, and POST_NOTIFICATIONS maps to notificationManager.requestEnableNotification().",
+        "alternatives": [
+          "NotificationRequest with wantAgent actions",
+          "an in-app reminder inbox for devices that suppress notifications"
+        ],
+        "by": "agent",
+        "at": "2026-12-15T17:14:08.570Z"
+      },
+      "slice": 2
+    },
+    {
+      "id": "export-csv",
+      "title": "Export habits as CSV and share the file",
+      "group": "Data and help",
+      "refs": [
+        "menu:show_habit/export",
+        "setting:exportCSV",
+        "capability:Share intent",
+        "doc:README.md#features/take-control-of-your-data-if-you-want-to-further"
+      ],
+      "files": [
+        "uhabits-core/src/jvmMain/java/org/isoron/uhabits/core/tasks/ExportCSVTask.kt",
+        "uhabits-android/src/main/java/org/isoron/uhabits/utils/ViewExtensions.kt"
+      ],
+      "without": [],
+      "proposed": {
+        "status": "in",
+        "reason": "Export all habits, or one habit from its detail menu, to a ZIP of CSV files (one per habit plus Habits.csv) and hand the archive to the system share sheet. It serves spreadsheets and moving data out, and is independent of daily tracking.",
+        "lacks": "No ACTION_SEND or FileProvider on the platform; sharing goes through systemShare with a Want, or by writing the file to Documents and opening it.",
+        "alternatives": [
+          "systemShare with a file URI",
+          "save to Documents and show a file picker"
+        ],
+        "by": "agent",
+        "at": "2026-12-15T17:14:08.570Z"
+      },
+      "slice": 3
+    },
+    {
+      "id": "backup-and-import",
+      "title": "Full backup export and import (Loop, Tickmate, HabitBull, Rewire)",
+      "group": "Data and help",
+      "refs": [
+        "setting:exportDB",
+        "setting:importData"
+      ],
+      "files": [
+        "uhabits-android/src/main/java/org/isoron/uhabits/tasks/ExportDBTask.kt",
+        "uhabits-android/src/main/java/org/isoron/uhabits/tasks/ImportDataTask.kt",
+        "uhabits-android/src/main/java/org/isoron/uhabits/database/AutoBackup.kt"
+      ],
+      "without": [],
+      "proposed": {
+        "status": "in",
+        "reason": "Write and read back a full SQLite backup, import data from Tickmate, HabitBull and Rewire as well as Loop's own backups, and keep a daily automatic local backup (the newest five). Restoring data is the safety net for the whole app; it needs the final data model, so it follows it.",
+        "by": "agent",
+        "at": "2026-12-15T17:14:08.570Z"
+      },
+      "slice": 3
+    },
+    {
+      "id": "troubleshooting",
+      "title": "Troubleshooting: generate a bug report and repair the database",
+      "group": "Data and help",
+      "refs": [
+        "setting:bugReport",
+        "setting:repairDB"
+      ],
+      "files": [
+        "uhabits-android/src/main/java/org/isoron/uhabits/AndroidBugReporter.kt",
+        "uhabits-core/src/jvmMain/java/org/isoron/uhabits/core/models/sqlite/SQLiteHabitList.kt"
+      ],
+      "without": [],
+      "proposed": {
+        "status": "in",
+        "reason": "Two maintenance actions: dump a bug report to a file and open a mail to the developer, and run the database repair pass. Only needed when something goes wrong, so it trails the user-facing features.",
+        "by": "agent",
+        "at": "2026-12-15T17:14:08.570Z"
+      },
+      "slice": 3
+    },
+    {
+      "id": "onboarding-intro",
+      "title": "First-run intro: three slides with skip and done",
+      "group": "Data and help",
+      "refs": [
+        "activity:IntroActivity",
+        "state:s01"
+      ],
+      "files": [
+        "uhabits-android/src/main/java/org/isoron/uhabits/activities/intro/IntroActivity.kt"
+      ],
+      "without": [],
+      "proposed": {
+        "status": "in",
+        "reason": "A three-slide introduction (welcome, check your habits, track progress) with skip and done, shown once on first start. It orients a new user but the app is fully usable without it, so it comes after the core and reminders.",
+        "by": "agent",
+        "at": "2026-12-15T17:32:03.298Z"
+      },
+      "slice": 3
+    },
+    {
+      "id": "help-faq",
+      "title": "Help & FAQ link",
+      "group": "Data and help",
+      "refs": [
+        "menu:list_habits/actionFAQ",
+        "setting:Help & FAQ"
+      ],
+      "files": [
+        "uhabits-android/src/main/java/org/isoron/uhabits/intents/IntentFactory.kt",
+        "uhabits-android/src/main/res/xml/preferences.xml"
+      ],
+      "without": [],
+      "proposed": {
+        "status": "in",
+        "reason": "Opens the online Help & FAQ from the overflow menu and from the Settings links section. One external link with no app logic; useful but last in value.",
+        "by": "agent",
+        "at": "2026-12-15T17:14:08.570Z"
+      },
+      "slice": 3
+    },
+    {
+      "id": "about-and-rate",
+      "title": "About screen and rate/review links",
+      "group": "Data and help",
+      "refs": [
+        "activity:AboutActivity",
+        "menu:list_habits/actionAbout",
+        "setting:rateApp",
+        "setting:About",
+        "state:s17"
+      ],
+      "files": [
+        "uhabits-android/src/main/java/org/isoron/uhabits/activities/about/AboutActivity.kt",
+        "uhabits-android/src/main/java/org/isoron/uhabits/activities/about/AboutScreen.kt",
+        "uhabits-android/src/main/java/org/isoron/uhabits/activities/about/AboutView.kt"
+      ],
+      "without": [],
+      "proposed": {
+        "status": "in",
+        "reason": "The About screen with version, developers, translators, and links to rate, send feedback, view source, help translate and read the privacy policy; tapping the version five times unlocks developer mode. Low risk and last in the user-facing order.",
+        "lacks": "The Google Play rating link is Android-specific; the port would open the project website or the platform's app store instead.",
+        "alternatives": [
+          "open the project website",
+          "open the AppGallery listing"
+        ],
+        "by": "agent",
+        "at": "2026-12-15T17:32:03.298Z"
+      },
+      "slice": 3
+    },
+    {
+      "id": "home-screen-widgets",
+      "title": "Home-screen widgets: checkmark, score, streaks, history, frequency, target",
+      "group": "Secondary",
+      "refs": [
+        "activity:HabitPickerDialog",
+        "activity:BooleanHabitPickerDialog",
+        "activity:NumericalHabitPickerDialog",
+        "setting:pref_widget_opacity",
+        "service:StackWidgetService",
+        "capability:App widget",
+        "doc:README.md#features/widgets-be-reminded-of-your-habits-whenever-you"
+      ],
+      "files": [
+        "uhabits-android/src/main/java/org/isoron/uhabits/widgets/BaseWidget.kt",
+        "uhabits-android/src/main/java/org/isoron/uhabits/widgets/StackWidgetService.kt",
+        "uhabits-android/src/main/res/xml/widget_checkmark_info.xml"
+      ],
+      "without": [],
+      "proposed": {
+        "status": "in",
+        "reason": "Form Kit supports native cards through a separate extension; implement the six habit cards, habit picker, updates and opacity after the app, reminders and data layers are stable.",
+        "lacks": "AppWidgetProvider and RemoteViews have no equivalent; Form Kit (ArkTS widgets through FormExtensionAbility) is a separate ability and its widget model differs.",
+        "alternatives": [
+          "Form Kit static and dynamic cards",
+          "a quick-action tile for the checkmark widget only"
+        ],
+        "by": "agent",
+        "at": "2026-12-15T18:00:11.402Z"
+      },
+      "slice": 4
+    },
+    {
+      "id": "automation-plugin",
+      "title": "Tasker/Locale automation plugin",
+      "group": "Secondary",
+      "refs": [
+        "activity:EditSettingActivity"
+      ],
+      "files": [
+        "uhabits-android/src/main/java/org/isoron/uhabits/automation/EditSettingActivity.kt",
+        "uhabits-android/src/main/java/org/isoron/uhabits/automation/FireSettingReceiver.kt"
+      ],
+      "without": [],
+      "proposed": {
+        "status": "in",
+        "reason": "OpenHarmony Wants provide the native automation boundary: expose habit check/uncheck/toggle and measurable increment/decrement actions to other apps rather than leaving the feature unplanned.",
+        "lacks": "Locale/Tasker EDIT_SETTING and FIRE_SETTING intents have no counterpart.",
+        "alternatives": [
+          "expose a Want action other apps can call",
+          "omit until an automation app exists"
+        ],
+        "by": "agent",
+        "at": "2026-12-15T18:00:11.403Z"
+      },
+      "slice": 4
+    },
+    {
+      "id": "developer-mode",
+      "title": "Developer mode extras: hidden settings, sync placeholders, randomize and test notification",
+      "group": "Secondary",
+      "refs": [
+        "menu:list_habits_selection/action_notify",
+        "menu:show_habit/action_randomize",
+        "setting:pref_developer",
+        "setting:pref_sync_base_url",
+        "setting:pref_sync_key",
+        "setting:pref_encryption_key"
+      ],
+      "files": [
+        "uhabits-android/src/main/java/org/isoron/uhabits/activities/settings/SettingsFragment.kt",
+        "uhabits-android/src/main/java/org/isoron/uhabits/activities/habits/show/ShowHabitMenu.kt",
+        "uhabits-android/src/main/java/org/isoron/uhabits/activities/habits/list/ListHabitsSelectionMenu.kt"
+      ],
+      "without": [],
+      "proposed": {
+        "status": "in",
+        "reason": "Complete the original developer extras in a final slice: version unlock, randomize history, test notification and persisted sync/encryption placeholder fields without inventing a sync engine.",
+        "lacks": "The sync fields are placeholders in 2.3.2; there is no sync engine to port and the port should not invent one.",
+        "by": "agent",
+        "at": "2026-12-15T18:00:11.403Z"
+      },
+      "slice": 4
+    }
+  ]
+}

@@ -1,0 +1,27 @@
+{
+  "version": 1,
+  "at": "2026-12-15T17:15:41.690Z",
+  "api": 23,
+  "template": "EmptyAbility",
+  "icon": "given",
+  "files": {
+    "AppScope/resources/base/media/background.png": "6e7cb4f21f580b5c18c20a2c51281f1f9e01b51b",
+    "AppScope/resources/base/media/foreground.png": "49dffcc3e2b395e96c2badefd7f05474d1b4df1f",
+    "entry/src/main/ets/common/BackBridge.ets": "b1fa810213918e2bf1d73dc12d0ed608c6ad0873",
+    "entry/src/main/ets/entryability/EntryAbility.ets": "9dcb4d23cfeea2413fe7888c8aec8741c267ff6b",
+    "entry/src/main/ets/kit/Kit.ets": "7ce984542263c3ff6b41769367e6e6e22ebbd29d",
+    "entry/src/main/ets/model/Entry.ets": "193f22be9a22bc73adfa8dfbd5e8843845200a16",
+    "entry/src/main/ets/model/Habit.ets": "d9ff1f1e1c37ab63a38ce868a6f1acfc4b1c265a",
+    "entry/src/main/ets/model/HabitStore.ets": "1cfbd793d283a0e2431ab1c03f8b79625e24737c",
+    "entry/src/main/ets/pages/Index.ets": "da7700f5b10bbb832d7364bd2586b761d91f26d3",
+    "entry/src/main/ets/screens/EditHabitPage.ets": "0c856a8449c4d2272d759d88e90770739abc9528",
+    "entry/src/main/ets/screens/HabitListPage.ets": "64d4b81820b9a551eb05274497a719564cb67a5a",
+    "entry/src/main/ets/screens/ShowHabitPage.ets": "4f0372dfcf05209ea0195c37b43ed033dbf96e03",
+    "entry/src/main/ets/theme/Theme.ets": "f2faceb2a216a372f914d8ee671577ef641bd7b5",
+    "entry/src/main/resources/base/media/background.png": "6e7cb4f21f580b5c18c20a2c51281f1f9e01b51b",
+    "entry/src/main/resources/base/media/foreground.png": "49dffcc3e2b395e96c2badefd7f05474d1b4df1f",
+    "entry/src/main/resources/base/media/startIcon.png": "b2bf96093401070fe2b58941bb14fe740c57c3a9",
+    "entry/src/ohosTest/ets/test/Index.test.ets": "6464fac6ec78cfacfc96e5f27079a1224e7b05a8"
+  },
+  "own": []
+}

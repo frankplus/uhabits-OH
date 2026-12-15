@@ -1,0 +1,303 @@
+{
+ "display": {
+  "width": 1080,
+  "height": 2400
+ },
+ "tree": {
+  "type": "root",
+  "b": [
+   0,
+   0,
+   1,
+   1
+  ],
+  "children": [
+   {
+    "type": "FrameLayout",
+    "id": "action_bar_root",
+    "b": [
+     0,
+     0.0533,
+     1,
+     0.9738
+    ]
+   },
+   {
+    "type": "FrameLayout",
+    "id": "content",
+    "b": [
+     0,
+     0.0533,
+     1,
+     0.9738
+    ]
+   },
+   {
+    "type": "ViewGroup",
+    "id": "toolbar",
+    "b": [
+     0,
+     0.0533,
+     1,
+     0.1146
+    ]
+   },
+   {
+    "type": "ImageButton",
+    "desc": "Navigate up",
+    "click": true,
+    "b": [
+     0,
+     0.0533,
+     0.1361,
+     0.1146
+    ]
+   },
+   {
+    "type": "TextView",
+    "text": "About",
+    "b": [
+     0.175,
+     0.0692,
+     0.3102,
+     0.0988
+    ],
+    "leaf": true
+   },
+   {
+    "type": "ScrollView",
+    "id": "scrollView",
+    "scroll": true,
+    "b": [
+     0,
+     0.1146,
+     1,
+     0.9738
+    ]
+   },
+   {
+    "type": "LinearLayout",
+    "id": "outerLinearLayout",
+    "b": [
+     0,
+     0.1146,
+     1,
+     0.9738
+    ]
+   },
+   {
+    "type": "TextView",
+    "text": "Loop Habit Tracker",
+    "b": [
+     0.3481,
+     0.2617,
+     0.6806,
+     0.2854
+    ],
+    "leaf": true
+   },
+   {
+    "type": "TextView",
+    "id": "tvVersion",
+    "text": "Version 2.3.2",
+    "click": true,
+    "b": [
+     0.413,
+     0.2921,
+     0.6148,
+     0.3133
+    ]
+   },
+   {
+    "type": "TextView",
+    "text": "Links",
+    "b": [
+     0.0463,
+     0.3496,
+     0.9824,
+     0.3733
+    ],
+    "leaf": true
+   },
+   {
+    "type": "TextView",
+    "id": "tvRate",
+    "text": "Rate this app on Google Play",
+    "click": true,
+    "b": [
+     0.0463,
+     0.3867,
+     0.9824,
+     0.4371
+    ]
+   },
+   {
+    "type": "TextView",
+    "id": "tvFeedback",
+    "text": "Send feedback to developer",
+    "click": true,
+    "b": [
+     0.0463,
+     0.4371,
+     0.9824,
+     0.4875
+    ]
+   },
+   {
+    "type": "TextView",
+    "id": "tvTranslate",
+    "text": "Help translate this app",
+    "click": true,
+    "b": [
+     0.0463,
+     0.4875,
+     0.9824,
+     0.5379
+    ]
+   },
+   {
+    "type": "TextView",
+    "id": "tvSource",
+    "text": "View source code at GitHub",
+    "click": true,
+    "b": [
+     0.0463,
+     0.5379,
+     0.9824,
+     0.5883
+    ]
+   },
+   {
+    "type": "TextView",
+    "id": "tvPrivacy",
+    "text": "View privacy policy",
+    "click": true,
+    "b": [
+     0.0463,
+     0.5883,
+     0.9824,
+     0.6388
+    ]
+   },
+   {
+    "type": "TextView",
+    "text": "Developers",
+    "b": [
+     0.0463,
+     0.675,
+     0.9824,
+     0.6988
+    ],
+    "leaf": true
+   },
+   {
+    "type": "TextView",
+    "text": "Álinson S. Xavier (@iSoron)",
+    "b": [
+     0.0463,
+     0.7121,
+     0.9824,
+     0.7492
+    ],
+    "leaf": true
+   },
+   {
+    "type": "TextView",
+    "text": "Quentin Hibon (@hiqua)",
+    "b": [
+     0.0463,
+     0.7492,
+     0.9824,
+     0.7863
+    ],
+    "leaf": true
+   },
+   {
+    "type": "TextView",
+    "text": "Oleg Ivashchenko (@olegivo)",
+    "b": [
+     0.0463,
+     0.7863,
+     0.9824,
+     0.8233
+    ],
+    "leaf": true
+   },
+   {
+    "type": "TextView",
+    "text": "Kristian Tashkov (@KristianTashkov)",
+    "b": [
+     0.0463,
+     0.8233,
+     0.9824,
+     0.8604
+    ],
+    "leaf": true
+   },
+   {
+    "type": "TextView",
+    "text": "Jakub Kalinowski (@kalina559)",
+    "b": [
+     0.0463,
+     0.8604,
+     0.9824,
+     0.8975
+    ],
+    "leaf": true
+   },
+   {
+    "type": "TextView",
+    "text": "Rechee Jozil (@recheej)",
+    "b": [
+     0.0463,
+     0.8975,
+     0.9824,
+     0.9346
+    ],
+    "leaf": true
+   },
+   {
+    "type": "TextView",
+    "text": "Sebastian Gallese (@sgallese)",
+    "b": [
+     0.0463,
+     0.9346,
+     0.9824,
+     0.9717
+    ],
+    "leaf": true
+   },
+   {
+    "type": "TextView",
+    "text": "Luboš Luňák (@llunak)",
+    "b": [
+     0.0463,
+     0.9717,
+     0.9824,
+     0.9738
+    ],
+    "leaf": true
+   },
+   {
+    "type": "View",
+    "id": "statusBarBackground",
+    "b": [
+     0,
+     0,
+     1,
+     0.0533
+    ]
+   },
+   {
+    "type": "View",
+    "id": "navigationBarBackground",
+    "b": [
+     0,
+     0.9738,
+     1,
+     1
+    ]
+   }
+  ]
+ }
+}

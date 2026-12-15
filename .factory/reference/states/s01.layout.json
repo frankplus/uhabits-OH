@@ -1,0 +1,148 @@
+{
+ "display": {
+  "width": 1080,
+  "height": 2400
+ },
+ "tree": {
+  "type": "root",
+  "b": [
+   0,
+   0,
+   1,
+   1
+  ],
+  "children": [
+   {
+    "type": "LinearLayout",
+    "id": "action_bar_root",
+    "b": [
+     0,
+     0.0533,
+     1,
+     1
+    ]
+   },
+   {
+    "type": "FrameLayout",
+    "id": "content",
+    "b": [
+     0,
+     0.0533,
+     1,
+     1
+    ]
+   },
+   {
+    "type": "ViewGroup",
+    "id": "background",
+    "b": [
+     0,
+     0.0533,
+     1,
+     1
+    ]
+   },
+   {
+    "type": "ViewPager",
+    "id": "view_pager",
+    "scroll": true,
+    "b": [
+     0,
+     0.0533,
+     1,
+     1
+    ]
+   },
+   {
+    "type": "ViewGroup",
+    "id": "main",
+    "b": [
+     0,
+     0.0533,
+     1,
+     1
+    ]
+   },
+   {
+    "type": "TextView",
+    "id": "title",
+    "text": "Welcome",
+    "click": true,
+    "b": [
+     0,
+     0.0796,
+     1,
+     0.2442
+    ]
+   },
+   {
+    "type": "ImageView",
+    "id": "image",
+    "desc": "graphics",
+    "b": [
+     0,
+     0.2442,
+     1,
+     0.655
+    ],
+    "leaf": true
+   },
+   {
+    "type": "TextView",
+    "id": "description",
+    "text": "Loop Habit Tracker helps you create and maintain good habits.",
+    "click": true,
+    "b": [
+     0,
+     0.655,
+     1,
+     0.9017
+    ]
+   },
+   {
+    "type": "View",
+    "id": "bottom",
+    "b": [
+     0,
+     0.9017,
+     1,
+     1
+    ]
+   },
+   {
+    "type": "ImageButton",
+    "id": "skip",
+    "desc": "SKIP",
+    "click": true,
+    "b": [
+     0.0028,
+     0.9029,
+     0.2167,
+     0.9992
+    ]
+   },
+   {
+    "type": "FrameLayout",
+    "id": "indicator_container",
+    "b": [
+     0.4444,
+     0.9425,
+     0.5556,
+     0.9592
+    ]
+   },
+   {
+    "type": "ImageButton",
+    "id": "next",
+    "desc": "NEXT",
+    "click": true,
+    "b": [
+     0.7833,
+     0.9029,
+     0.9972,
+     0.9992
+    ]
+   }
+  ]
+ }
+}

@@ -1,0 +1,149 @@
+{
+ "display": {
+  "width": 1080,
+  "height": 2400
+ },
+ "tree": {
+  "type": "root",
+  "b": [
+   0,
+   0,
+   1,
+   1
+  ],
+  "children": [
+   {
+    "type": "TextView",
+    "id": "title",
+    "text": "Sort",
+    "b": [
+     0.562,
+     0.0821,
+     0.9611,
+     0.1033
+    ],
+    "leaf": true
+   },
+   {
+    "type": "LinearLayout",
+    "id": "content",
+    "b": [
+     0.5231,
+     0.1192,
+     1,
+     0.1717
+    ]
+   },
+   {
+    "type": "ImageView",
+    "id": "icon",
+    "b": [
+     0.5426,
+     0.1321,
+     0.6009,
+     0.1583
+    ]
+   },
+   {
+    "type": "TextView",
+    "id": "title",
+    "text": "Manually",
+    "b": [
+     0.6204,
+     0.1333,
+     0.9611,
+     0.1571
+    ],
+    "leaf": true
+   },
+   {
+    "type": "LinearLayout",
+    "id": "content",
+    "b": [
+     0.5231,
+     0.1717,
+     1,
+     0.2242
+    ]
+   },
+   {
+    "type": "TextView",
+    "id": "title",
+    "text": "By name",
+    "b": [
+     0.562,
+     0.1858,
+     0.9611,
+     0.2096
+    ],
+    "leaf": true
+   },
+   {
+    "type": "LinearLayout",
+    "id": "content",
+    "b": [
+     0.5231,
+     0.2242,
+     1,
+     0.2767
+    ]
+   },
+   {
+    "type": "TextView",
+    "id": "title",
+    "text": "By color",
+    "b": [
+     0.562,
+     0.2383,
+     0.9611,
+     0.2621
+    ],
+    "leaf": true
+   },
+   {
+    "type": "LinearLayout",
+    "id": "content",
+    "b": [
+     0.5231,
+     0.2767,
+     1,
+     0.3292
+    ]
+   },
+   {
+    "type": "TextView",
+    "id": "title",
+    "text": "By score",
+    "b": [
+     0.562,
+     0.2908,
+     0.9611,
+     0.3146
+    ],
+    "leaf": true
+   },
+   {
+    "type": "LinearLayout",
+    "id": "content",
+    "b": [
+     0.5231,
+     0.3292,
+     1,
+     0.3817
+    ]
+   },
+   {
+    "type": "TextView",
+    "id": "title",
+    "text": "By status",
+    "b": [
+     0.562,
+     0.3433,
+     0.9611,
+     0.3671
+    ],
+    "leaf": true
+   }
+  ]
+ }
+}

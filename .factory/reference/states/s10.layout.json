@@ -1,0 +1,83 @@
+{
+ "display": {
+  "width": 1080,
+  "height": 2400
+ },
+ "tree": {
+  "type": "root",
+  "b": [
+   0,
+   0,
+   1,
+   1
+  ],
+  "children": [
+   {
+    "type": "FrameLayout",
+    "id": "content",
+    "b": [
+     0.2472,
+     0.4433,
+     0.7528,
+     0.5833
+    ]
+   },
+   {
+    "type": "LinearLayoutCompat",
+    "id": "container",
+    "b": [
+     0.2472,
+     0.4433,
+     0.7528,
+     0.5833
+    ]
+   },
+   {
+    "type": "EditText",
+    "id": "notes",
+    "text": "Notes",
+    "click": true,
+    "b": [
+     0.2472,
+     0.4433,
+     0.7528,
+     0.5296
+    ]
+   },
+   {
+    "type": "LinearLayoutCompat",
+    "id": "numberButtons",
+    "b": [
+     0.2472,
+     0.5308,
+     0.7528,
+     0.5833
+    ]
+   },
+   {
+    "type": "EditText",
+    "id": "value",
+    "text": "0",
+    "click": true,
+    "b": [
+     0.2472,
+     0.5308,
+     0.6167,
+     0.5833
+    ]
+   },
+   {
+    "type": "TextView",
+    "id": "saveBtn",
+    "text": "SAVE",
+    "click": true,
+    "b": [
+     0.6194,
+     0.5308,
+     0.7528,
+     0.5833
+    ]
+   }
+  ]
+ }
+}

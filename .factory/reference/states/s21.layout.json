@@ -1,0 +1,61 @@
+{
+ "display": {
+  "width": 1080,
+  "height": 2400
+ },
+ "tree": {
+  "type": "root",
+  "b": [
+   0,
+   0,
+   1,
+   1
+  ],
+  "children": [
+   {
+    "type": "LinearLayout",
+    "id": "content",
+    "b": [
+     0.5139,
+     0.0579,
+     0.9907,
+     0.1104
+    ]
+   },
+   {
+    "type": "TextView",
+    "id": "title",
+    "text": "Export",
+    "b": [
+     0.5528,
+     0.0721,
+     0.9519,
+     0.0958
+    ],
+    "leaf": true
+   },
+   {
+    "type": "LinearLayout",
+    "id": "content",
+    "b": [
+     0.5139,
+     0.1104,
+     0.9907,
+     0.1629
+    ]
+   },
+   {
+    "type": "TextView",
+    "id": "title",
+    "text": "Delete",
+    "b": [
+     0.5528,
+     0.1246,
+     0.9519,
+     0.1483
+    ],
+    "leaf": true
+   }
+  ]
+ }
+}
