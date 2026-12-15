@@ -27,6 +27,8 @@
     {"name": "HabitList_muted_mark", "value": "#424242"},
     {"name": "HabitList_header", "value": "#212121"},
     {"name": "HabitList_toolbar", "value": "#363636"},
-    {"name": "ShowHabit_ring_track", "value": "#4D4D4D"}
+    {"name": "ShowHabit_ring_track", "value": "#4D4D4D"},
+    {"name": "ShowHabit_chart_grid", "value": "#454545"},
+    {"name": "ShowHabit_chart_axis", "value": "#8C8C8C"}
   ]
 }

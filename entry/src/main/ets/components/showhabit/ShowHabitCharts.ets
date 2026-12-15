@@ -132,8 +132,8 @@ export struct ShowHabitScoreChartCard {
     let axisColor = 0;
     let lineColor = 0;
     try {
-      gridColor = host.resourceManager.getColorSync(AppColors.divider.id);
-      axisColor = host.resourceManager.getColorSync(AppColors.textTertiary.id);
+      gridColor = host.resourceManager.getColorSync($r('app.color.ShowHabit_chart_grid').id);
+      axisColor = host.resourceManager.getColorSync($r('app.color.ShowHabit_chart_axis').id);
       lineColor = host.resourceManager.getColorSync(paletteColor(this.habit.color).id);
     } catch (err) {
       return;
@@ -268,7 +268,7 @@ export struct ShowHabitHistoryChartCard {
         Column() {
           ForEach(this.steps(), (index: number) => {
             Divider()
-              .color(index === 4 ? AppColors.textTertiary : AppColors.divider)
+              .color(index === 4 ? $r('app.color.ShowHabit_chart_axis') : $r('app.color.ShowHabit_chart_grid'))
               .width('100%')
           }, (index: number) => `${index}`)
         }

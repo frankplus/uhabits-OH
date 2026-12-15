@@ -6,12 +6,13 @@ import { Entry } from '../../../../../main/ets/model/Entry';
 import { Habit } from '../../../../../main/ets/model/Habit';
 import {
   buildCalendar,
+  buildFrequency,
   buildNotes,
   CalendarCell,
   CalendarData
 } from '../../../../../main/ets/components/showhabit/ShowHabitCalendar';
 import { NO, SKIP, YES_MANUAL } from '../../../../../main/ets/common/HabitMath';
-import { today, weekdayOf } from '../../../../../main/ets/common/DateUtils';
+import { dayFromParts, today, weekdayOf } from '../../../../../main/ets/common/DateUtils';
 import { shortDate } from '../../../../../main/ets/components/showhabit/ShowHabitData';
 
 function entry(day: number, value: number, notes: string = ''): Entry {
@@ -133,6 +134,32 @@ export default function showHabitCalendarTest() {
       expect(stateFor(calendar, current - 2)).assertEqual('skip');
       expect(stateFor(calendar, current - 3)).assertEqual('unknown');
       expect(stateFor(calendar, current - 4)).assertEqual('marked');
+    })
+
+    it('frequencyWithoutEntriesIsSevenEmptyColumns', 0, () => {
+      const rows = buildFrequency(habit(), []);
+      expect(rows.length).assertEqual(7);
+      for (let index = 0; index < rows.length; index++) {
+        expect(rows[index].count).assertEqual('0');
+        expect(rows[index].ratio).assertEqual(0);
+      }
+    })
+
+    it('frequencyCountsFixedDaysOnTheirWeekday', 0, () => {
+      const first = dayFromParts(2026, 11, 15);
+      const second = dayFromParts(2026, 11, 22);
+      const rows = buildFrequency(habit(), [entry(first, YES_MANUAL), entry(second, YES_MANUAL)]);
+      expect(rows.length).assertEqual(7);
+      const expected = weekdayOf(first);
+      for (let index = 0; index < rows.length; index++) {
+        if (index === expected) {
+          expect(rows[index].count).assertEqual('2');
+          expect(rows[index].ratio).assertEqual(1);
+        } else {
+          expect(rows[index].count).assertEqual('0');
+          expect(rows[index].ratio).assertEqual(0);
+        }
+      }
     })
 
     it('notesListIsNewestFirstAndOnlyNewestHasTheScreenId', 0, () => {

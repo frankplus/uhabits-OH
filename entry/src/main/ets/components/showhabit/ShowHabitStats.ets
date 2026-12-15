@@ -14,6 +14,9 @@ import {
 } from './ShowHabitCalendar';
 import { ShowHabitCardHeader } from './ShowHabitCards';
 
+/** The plot height of the frequency histogram, above its weekday axis. */
+const FREQUENCY_PLOT_HEIGHT: number = Size.row + Space.xl;
+
 /**
  * The Calendar card: five weeks of day squares in the original's states (marked, automatic, skipped, unmarked and
  * unknown), a dot on the days that carry a note, the notes themselves, and the editor behind every square.
@@ -196,43 +199,78 @@ export struct ShowHabitStreaksCard {
   }
 }
 
-/** The weekday frequency as seven bars, as the original's frequency chart shows it. */
+/** The weekday frequency as seven bars on a baselined axis, with a count above each non-zero day. */
 @ComponentV2
 export struct ShowHabitFrequencyCard {
   @Param habit: Habit = new Habit();
   @Param rows: FrequencyRow[] = [];
 
+  private gridSteps(): number[] {
+    return [0, 1, 2];
+  }
+
   build() {
     Column() {
       ShowHabitCardHeader({ title: $r('app.string.frequency'), color: paletteColor(this.habit.color) })
+      Stack({ alignContent: Alignment.BottomStart }) {
+        Column() {
+          ForEach(this.gridSteps(), (index: number) => {
+            Divider()
+              .color($r('app.color.ShowHabit_chart_grid'))
+              .width('100%')
+          }, (index: number) => `${index}`)
+        }
+        .width('100%')
+        .height(FREQUENCY_PLOT_HEIGHT)
+        .justifyContent(FlexAlign.SpaceBetween)
+        Row() {
+          ForEach(this.rows, (row: FrequencyRow) => {
+            Column({ space: Space.xs }) {
+              if (row.count !== '0') {
+                Text(row.count)
+                  .fontSize(Type.caption)
+                  .fontColor(AppColors.textSecondary)
+                  .maxLines(1)
+                  .constraintSize({ minHeight: 16 })
+              }
+              Stack({ alignContent: Alignment.Bottom }) {
+                Column()
+                  .width('60%')
+                  .height(`${Math.round(row.ratio * 100)}%`)
+                  .backgroundColor(paletteColor(this.habit.color))
+                  .borderRadius({ topLeft: Radius.m, topRight: Radius.m })
+              }
+              .width('100%')
+              .layoutWeight(1)
+            }
+            .layoutWeight(1)
+            .height('100%')
+            .justifyContent(FlexAlign.End)
+          }, (row: FrequencyRow) => `${row.label}_${row.count}`)
+        }
+        .width('100%')
+        .height(FREQUENCY_PLOT_HEIGHT)
+        .alignItems(VerticalAlign.Bottom)
+      }
+      .width('100%')
+      .height(FREQUENCY_PLOT_HEIGHT)
+      .padding({ left: Space.l, right: Space.l })
+      Divider()
+        .color($r('app.color.ShowHabit_chart_axis'))
+        .margin({ left: Space.l, right: Space.l })
       Row() {
         ForEach(this.rows, (row: FrequencyRow) => {
-          Column({ space: Space.xs }) {
-            Text(row.count)
-              .fontSize(Type.caption)
-              .fontColor(AppColors.textSecondary)
-              .maxLines(1)
-              .constraintSize({ minHeight: 16 })
-            Stack({ alignContent: Alignment.Bottom }) {
-              Column()
-                .width('60%')
-                .height(`${Math.max(row.ratio > 0 ? 3 : 0, Math.round(row.ratio * 100))}%`)
-                .backgroundColor(paletteColor(this.habit.color))
-                .borderRadius({ topLeft: Radius.m, topRight: Radius.m })
-            }
-            .width('100%')
-            .height(60)
-            Text(row.label)
-              .fontSize(Type.caption)
-              .fontColor(AppColors.textSecondary)
-              .maxLines(1)
-          }
-          .layoutWeight(1)
+          Text(row.label)
+            .fontSize(Type.caption)
+            .fontColor(AppColors.textSecondary)
+            .layoutWeight(1)
+            .textAlign(TextAlign.Center)
+            .maxLines(1)
+            .constraintSize({ minHeight: 16 })
         }, (row: FrequencyRow) => `${row.label}_${row.count}`)
       }
       .width('100%')
-      .alignItems(VerticalAlign.Bottom)
-      .padding({ left: Space.l, right: Space.l, bottom: Space.m })
+      .padding({ left: Space.l, right: Space.l, top: Space.xs, bottom: Space.m })
     }
     .width('100%')
     .backgroundColor(AppColors.surface)
