@@ -697,6 +697,10 @@
       "value": "Allow notifications"
     },
     {
+      "name": "notification_allow_hint",
+      "value": "Ask the system to let this app post notifications"
+    },
+    {
       "name": "notification_slot_title",
       "value": "Reminder notifications"
     },
@@ -867,6 +871,194 @@
     {
       "name": "export",
       "value": "Export"
+    },
+    {
+      "name": "title_WidgetPicker",
+      "value": "Widget cards"
+    },
+    {
+      "name": "randomize",
+      "value": "Randomize"
+    },
+    {
+      "name": "form_checkmark_name",
+      "value": "Checkmark"
+    },
+    {
+      "name": "form_checkmark_desc",
+      "value": "Today's checkmark, the habit strength and the name."
+    },
+    {
+      "name": "form_score_name",
+      "value": "Score"
+    },
+    {
+      "name": "form_score_desc",
+      "value": "How the habit strength changed over time."
+    },
+    {
+      "name": "form_streaks_name",
+      "value": "Streaks"
+    },
+    {
+      "name": "form_streaks_desc",
+      "value": "The best streak and the one running now."
+    },
+    {
+      "name": "form_history_name",
+      "value": "History"
+    },
+    {
+      "name": "form_history_desc",
+      "value": "The recent days and the days that carry a note."
+    },
+    {
+      "name": "form_frequency_name",
+      "value": "Frequency"
+    },
+    {
+      "name": "form_frequency_desc",
+      "value": "How often the habit is done on each weekday."
+    },
+    {
+      "name": "form_target_name",
+      "value": "Target"
+    },
+    {
+      "name": "form_target_desc",
+      "value": "Progress towards a measurable habit's target."
+    },
+    {
+      "name": "widget_picker_title",
+      "value": "Widget cards"
+    },
+    {
+      "name": "widget_choose_habit",
+      "value": "Choose a habit"
+    },
+    {
+      "name": "no_habits",
+      "value": "No habits found"
+    },
+    {
+      "name": "no_numerical_habits",
+      "value": "No measurable habits found"
+    },
+    {
+      "name": "no_boolean_habits",
+      "value": "No yes-or-no habits found"
+    },
+    {
+      "name": "widget_cards",
+      "value": "Widget cards"
+    },
+    {
+      "name": "widget_opacity_title",
+      "value": "Widget opacity"
+    },
+    {
+      "name": "widget_opacity_description",
+      "value": "Makes widgets more transparent or more opaque in your home screen."
+    },
+    {
+      "name": "widget_opacity_100",
+      "value": "100%"
+    },
+    {
+      "name": "widget_opacity_80",
+      "value": "80%"
+    },
+    {
+      "name": "widget_opacity_60",
+      "value": "60%"
+    },
+    {
+      "name": "widget_opacity_40",
+      "value": "40%"
+    },
+    {
+      "name": "widget_opacity_20",
+      "value": "20%"
+    },
+    {
+      "name": "widget_opacity_0",
+      "value": "0%"
+    },
+    {
+      "name": "development",
+      "value": "Development"
+    },
+    {
+      "name": "enable_developer_mode",
+      "value": "Enable developer mode"
+    },
+    {
+      "name": "automation",
+      "value": "Automation"
+    },
+    {
+      "name": "habit",
+      "value": "Habit"
+    },
+    {
+      "name": "action",
+      "value": "Action"
+    },
+    {
+      "name": "sync_server",
+      "value": "Sync server"
+    },
+    {
+      "name": "sync_key",
+      "value": "Sync key"
+    },
+    {
+      "name": "encryption_key",
+      "value": "Encryption key"
+    },
+    {
+      "name": "check",
+      "value": "Check"
+    },
+    {
+      "name": "uncheck",
+      "value": "Uncheck"
+    },
+    {
+      "name": "toggle",
+      "value": "Toggle"
+    },
+    {
+      "name": "increment",
+      "value": "Increment"
+    },
+    {
+      "name": "decrement",
+      "value": "Decrement"
+    },
+    {
+      "name": "run",
+      "value": "Run"
+    },
+    {
+      "name": "widget_picker_card",
+      "value": "Card"
+    },
+    {
+      "name": "widget_picker_habit",
+      "value": "Habit"
+    },
+    {
+      "name": "widget_need_boolean",
+      "value": "Create a yes-or-no habit first"
+    },
+    {
+      "name": "widget_need_numerical",
+      "value": "Create a measurable habit first"
+    },
+    {
+      "name": "widget_need_any",
+      "value": "Create a habit first"
     }
   ]
 }

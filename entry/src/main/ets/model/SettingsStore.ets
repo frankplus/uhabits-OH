@@ -4,6 +4,7 @@ import { common } from '@kit.AbilityKit';
 import { preferences } from '@kit.ArkData';
 import { hilog } from '@kit.PerformanceAnalysisKit';
 import { Settings } from './Settings';
+import { StoreEvents } from './StoreEvents';
 
 const TAG = 'SettingsStore';
 const PREFS_NAME = 'loop_settings';
@@ -62,6 +63,11 @@ export class SettingsStore {
       settings.historyBoolInterval = p.getSync('historyBoolInterval', 1) as number;
       settings.historyNumInterval = p.getSync('historyNumInterval', 0) as number;
       settings.introSeen = p.getSync('introSeen', false) as boolean;
+      settings.developer = p.getSync('developer', false) as boolean;
+      settings.widgetOpacity = p.getSync('widgetOpacity', 255) as number;
+      settings.syncBaseUrl = p.getSync('syncBaseUrl', 'https://sync.loophabits.org') as string;
+      settings.syncKey = p.getSync('syncKey', '') as string;
+      settings.encryptionKey = p.getSync('encryptionKey', '') as string;
       return settings;
     } catch (err) {
       hilog.error(0x0001, TAG, 'get failed: %{public}s', JSON.stringify(err));
@@ -90,6 +96,11 @@ export class SettingsStore {
       p.putSync('historyBoolInterval', settings.historyBoolInterval);
       p.putSync('historyNumInterval', settings.historyNumInterval);
       p.putSync('introSeen', settings.introSeen);
+      p.putSync('developer', settings.developer);
+      p.putSync('widgetOpacity', settings.widgetOpacity);
+      p.putSync('syncBaseUrl', settings.syncBaseUrl);
+      p.putSync('syncKey', settings.syncKey);
+      p.putSync('encryptionKey', settings.encryptionKey);
       await p.flush();
     } catch (err) {
       hilog.error(0x0001, TAG, 'save failed: %{public}s', JSON.stringify(err));
@@ -159,6 +170,47 @@ export class SettingsStore {
       await p.flush();
     } catch (err) {
       hilog.error(0x0001, TAG, 'setIntroSeen failed: %{public}s', JSON.stringify(err));
+      throw err as Error;
+    }
+  }
+
+  /** The home-screen cards' alpha, 0-255 (255 = the original's 100%). */
+  async setWidgetOpacity(value: number): Promise<void> {
+    try {
+      const p = this.requirePrefs();
+      p.putSync('widgetOpacity', value);
+      await p.flush();
+      StoreEvents.notify();
+    } catch (err) {
+      hilog.error(0x0001, TAG, 'setWidgetOpacity failed: %{public}s', JSON.stringify(err));
+      throw err as Error;
+    }
+  }
+
+  /** Whether developer mode is on (unlocked by five taps on the About version row). */
+  async setDeveloper(value: boolean): Promise<void> {
+    try {
+      const p = this.requirePrefs();
+      p.putSync('developer', value);
+      await p.flush();
+    } catch (err) {
+      hilog.error(0x0001, TAG, 'setDeveloper failed: %{public}s', JSON.stringify(err));
+      throw err as Error;
+    }
+  }
+
+  /** The three development placeholders (the original stores them and syncs nothing); only lengths are ever logged. */
+  async setSync(server: string, syncKey: string, encryptionKey: string): Promise<void> {
+    try {
+      const p = this.requirePrefs();
+      p.putSync('syncBaseUrl', server);
+      p.putSync('syncKey', syncKey);
+      p.putSync('encryptionKey', encryptionKey);
+      await p.flush();
+      hilog.info(0x0001, TAG, 'Settings sync saved server=%{public}s keyChars=%{public}d encryptionChars=%{public}d',
+        server, syncKey.length, encryptionKey.length);
+    } catch (err) {
+      hilog.error(0x0001, TAG, 'setSync failed: %{public}s', JSON.stringify(err));
       throw err as Error;
     }
   }

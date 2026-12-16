@@ -9,6 +9,15 @@ import { ShowHabitInterval } from './ShowHabitCards';
 const CHART_HEIGHT: number = Size.row * 3;
 const Y_AXIS_WIDTH: number = 40;
 
+/** The room a bar's value label takes on top of the plot: the bar never grows into it. */
+const LABEL_HEIGHT: number = 16;
+const LABEL_GAP: number = Space.xs;
+/** The height a bar grows from the baseline; the value label sits right above its own bar. */
+const BAR_PLOT_HEIGHT: number = CHART_HEIGHT - LABEL_HEIGHT - LABEL_GAP;
+
+/** The height of an empty chart's muted placeholder bar: a low baseline, never zero. */
+const PLACEHOLDER_BAR_HEIGHT: number = 10;
+
 /** A chart card's title row: the original's coloured title and its interval picker. */
 @ComponentV2
 struct ShowHabitChartHeader {
@@ -91,8 +100,9 @@ struct ShowHabitXAxis {
 }
 
 /**
- * The Score card: the habit's strength over the last twelve buckets of the chosen interval, drawn on a canvas
- * over the original's 100%..20% grid with a bottom and a left axis, so an empty habit still shows a chart frame.
+ * The Score card: the habit's strength over the last twelve buckets of the chosen interval. The canvas draws the
+ * line and its points over the original's 100%..20% grid, which is drawn natively so it keeps its own light/dark
+ * colour, and a bottom and a left axis, so an empty habit still shows a chart frame.
  */
 @ComponentV2
 export struct ShowHabitScoreChartCard {
@@ -128,35 +138,13 @@ export struct ShowHabitScoreChartCard {
     if (width <= 0 || height <= 0) {
       return;
     }
-    let gridColor = 0;
-    let axisColor = 0;
     let lineColor = 0;
     try {
-      gridColor = host.resourceManager.getColorSync($r('app.color.ShowHabit_chart_grid').id);
-      axisColor = host.resourceManager.getColorSync($r('app.color.ShowHabit_chart_axis').id);
       lineColor = host.resourceManager.getColorSync(paletteColor(this.habit.color).id);
     } catch (err) {
       return;
     }
     this.context.clearRect(0, 0, width, height);
-    this.context.lineWidth = 1;
-    this.context.strokeStyle = gridColor;
-    for (let index = 0; index < 5; index++) {
-      const y = (height * index) / 5;
-      this.context.beginPath();
-      this.context.moveTo(0, y);
-      this.context.lineTo(width, y);
-      this.context.stroke();
-    }
-    this.context.strokeStyle = axisColor;
-    this.context.beginPath();
-    this.context.moveTo(0, height - 0.5);
-    this.context.lineTo(width, height - 0.5);
-    this.context.stroke();
-    this.context.beginPath();
-    this.context.moveTo(0.5, 0);
-    this.context.lineTo(0.5, height);
-    this.context.stroke();
     const points = this.data.points;
     if (points.length === 0) {
       return;
@@ -215,14 +203,33 @@ export struct ShowHabitScoreChartCard {
         }
         .width(Y_AXIS_WIDTH)
         .height(CHART_HEIGHT)
-        Canvas(this.context)
-          .layoutWeight(1)
-          .height(CHART_HEIGHT)
-          .onReady(() => {
-            this.ready = true;
-            this.draw();
-          })
-          .id('score_chart')
+        Stack({ alignContent: Alignment.TopStart }) {
+          ForEach(this.steps(), (index: number) => {
+            Divider()
+              .color($r('app.color.ShowHabit_chart_grid'))
+              .width('100%')
+              .position({ x: 0, y: (CHART_HEIGHT * index) / 5 })
+          }, (index: number) => `grid_${index}`)
+          Divider()
+            .color($r('app.color.ShowHabit_chart_axis'))
+            .width('100%')
+            .position({ x: 0, y: CHART_HEIGHT - 1 })
+          Column()
+            .width(1)
+            .height(CHART_HEIGHT)
+            .backgroundColor($r('app.color.ShowHabit_chart_axis'))
+            .position({ x: 0, y: 0 })
+          Canvas(this.context)
+            .width('100%')
+            .height(CHART_HEIGHT)
+            .onReady(() => {
+              this.ready = true;
+              this.draw();
+            })
+            .id('score_chart')
+        }
+        .layoutWeight(1)
+        .height(CHART_HEIGHT)
       }
       .width('100%')
       .padding({ left: Space.l, right: Space.l })
@@ -248,10 +255,22 @@ export struct ShowHabitHistoryChartCard {
     return [0, 1, 2, 3, 4];
   }
 
-  private barPercent(point: ChartPoint): string {
+  /** A habit with no entries still reads as a chart: a row of low, muted placeholder bars. */
+  private isEmpty(): boolean {
+    return !this.data.points.some((point: ChartPoint) => point.value > 0);
+  }
+
+  private barHeight(point: ChartPoint): number {
+    if (this.isEmpty()) {
+      return PLACEHOLDER_BAR_HEIGHT;
+    }
     const ratio = this.data.maxValue > 0 ? point.value / this.data.maxValue : 0;
-    const percent = Math.max(point.value > 0 ? 3 : 0, Math.round(ratio * 100));
-    return `${Math.min(100, percent)}%`;
+    const height = Math.max(point.value > 0 ? 3 : 0, Math.round(ratio * BAR_PLOT_HEIGHT));
+    return Math.min(BAR_PLOT_HEIGHT, height);
+  }
+
+  private barColor(point: ChartPoint): ResourceColor {
+    return this.isEmpty() ? $r('app.color.ShowHabit_empty_bar') : paletteColor(this.habit.color);
   }
 
   build() {
@@ -283,15 +302,11 @@ export struct ShowHabitHistoryChartCard {
                 .fontColor(AppColors.textSecondary)
                 .maxLines(1)
                 .constraintSize({ minHeight: 16 })
-              Stack({ alignContent: Alignment.Bottom }) {
-                Column()
-                  .width('60%')
-                  .height(this.barPercent(point))
-                  .backgroundColor(paletteColor(this.habit.color))
-                  .borderRadius({ topLeft: Radius.m, topRight: Radius.m })
-              }
-              .width('100%')
-              .layoutWeight(1)
+              Column()
+                .width('60%')
+                .height(this.barHeight(point))
+                .backgroundColor(this.barColor(point))
+                .borderRadius({ topLeft: Radius.m, topRight: Radius.m })
             }
             .layoutWeight(1)
             .height('100%')

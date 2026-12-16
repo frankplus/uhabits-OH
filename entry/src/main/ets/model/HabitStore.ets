@@ -11,6 +11,7 @@ import { BugReport } from './BugReport';
 import { CsvExporter } from './CsvExporter';
 import { Importers } from './Importers';
 import { Share } from './Share';
+import { StoreEvents } from './StoreEvents';
 
 const TAG = 'HabitStore';
 const HABITS = 'habits';
@@ -193,7 +194,6 @@ export class HabitStore {
       throw err as Error;
     }
   }
-
   async saveHabit(habit: Habit): Promise<number> {
     try {
       const db = this.requireDb();
@@ -211,18 +211,19 @@ export class HabitStore {
         if (changed !== 1) {
           throw new Error(`Habit ${habit.id} could not be updated`);
         }
+        StoreEvents.notify();
         return habit.id;
       }
       const existing = await this.listHabits();
       habit.position = existing.length;
       habit.id = await db.insert(HABITS, this.bucket(habit));
+      StoreEvents.notify();
       return habit.id;
     } catch (err) {
       hilog.error(0x0001, TAG, 'saveHabit failed: %{public}s', JSON.stringify(err));
       throw err as Error;
     }
   }
-
   async deleteHabits(ids: number[]): Promise<void> {
     try {
       const db = this.requireDb();
@@ -234,12 +235,12 @@ export class HabitStore {
         habitPredicates.equalTo('id', id);
         await db.delete(habitPredicates);
       }
+      StoreEvents.notify();
     } catch (err) {
       hilog.error(0x0001, TAG, 'deleteHabits failed: %{public}s', JSON.stringify(err));
       throw err as Error;
     }
   }
-
   async setArchived(ids: number[], archived: boolean): Promise<void> {
     try {
       const db = this.requireDb();
@@ -248,12 +249,12 @@ export class HabitStore {
         predicates.equalTo('id', id);
         await db.update({ archived: archived ? 1 : 0 }, predicates);
       }
+      StoreEvents.notify();
     } catch (err) {
       hilog.error(0x0001, TAG, 'setArchived failed: %{public}s', JSON.stringify(err));
       throw err as Error;
     }
   }
-
   async setColor(ids: number[], color: number): Promise<void> {
     try {
       const db = this.requireDb();
@@ -262,12 +263,12 @@ export class HabitStore {
         predicates.equalTo('id', id);
         await db.update({ color: color }, predicates);
       }
+      StoreEvents.notify();
     } catch (err) {
       hilog.error(0x0001, TAG, 'setColor failed: %{public}s', JSON.stringify(err));
       throw err as Error;
     }
   }
-
   async moveHabit(id: number, targetId: number): Promise<void> {
     try {
       const habits = await this.listHabits();
@@ -284,12 +285,12 @@ export class HabitStore {
         predicates.equalTo('id', habits[index].id);
         await db.update({ position: index }, predicates);
       }
+      StoreEvents.notify();
     } catch (err) {
       hilog.error(0x0001, TAG, 'moveHabit failed: %{public}s', JSON.stringify(err));
       throw err as Error;
     }
   }
-
   async listEntries(habitId: number): Promise<Entry[]> {
     try {
       const predicates = new relationalStore.RdbPredicates(ENTRIES);
@@ -306,35 +307,56 @@ export class HabitStore {
       throw err as Error;
     }
   }
-
   async setEntry(habitId: number, day: number, value: number, notes: string): Promise<void> {
     try {
       const db = this.requireDb();
       const predicates = new relationalStore.RdbPredicates(ENTRIES);
       predicates.equalTo('habit_id', habitId).equalTo('day', day);
-      const bucket: relationalStore.ValuesBucket = {
-        habit_id: habitId,
-        day: day,
-        value: Math.round(value),
-        notes: notes
-      };
       const updated = await db.update({ value: Math.round(value), notes: notes }, predicates);
       if (updated === 0) {
+        const bucket: relationalStore.ValuesBucket = { habit_id: habitId, day: day, value: Math.round(value), notes: notes };
         await db.insert(ENTRIES, bucket);
       }
+      StoreEvents.notify();
     } catch (err) {
       hilog.error(0x0001, TAG, 'setEntry failed: %{public}s', JSON.stringify(err));
       throw err as Error;
     }
   }
 
+  /** Replace every entry of a habit with the given set in one transaction and return how many were written. */
+  async replaceEntries(habitId: number, entries: Entry[]): Promise<number> {
+    const db = this.requireDb();
+    try {
+      db.beginTransaction();
+      const predicates = new relationalStore.RdbPredicates(ENTRIES);
+      predicates.equalTo('habit_id', habitId);
+      await db.delete(predicates);
+      for (const entry of entries) {
+        const bucket: relationalStore.ValuesBucket = {
+          habit_id: habitId, day: entry.day, value: Math.round(entry.value), notes: entry.notes
+        };
+        await db.insert(ENTRIES, bucket);
+      }
+      db.commit();
+      StoreEvents.notify();
+      return entries.length;
+    } catch (err) {
+      try {
+        db.rollBack();
+      } catch (rollbackErr) {
+        hilog.error(0x0001, TAG, 'replaceEntries rollback failed: %{public}s', JSON.stringify(rollbackErr));
+      }
+      hilog.error(0x0001, TAG, 'replaceEntries failed: %{public}s', JSON.stringify(err));
+      throw err as Error;
+    }
+  }
   private requireContext(): common.Context {
     if (this.context === null) {
       throw new Error('HabitStore.init must complete before use');
     }
     return this.context;
   }
-
   /** Write a native RDB backup, keep a stable and a dated copy under files/Backups/ and share the dated one. */
   async backupDatabase(): Promise<string> {
     try {

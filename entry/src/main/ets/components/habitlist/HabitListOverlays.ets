@@ -22,6 +22,7 @@ export struct HabitListOverlays {
   @Param themeDark: boolean = false;
   @Param hasActive: boolean = false;
   @Param hasArchived: boolean = false;
+  @Param developer: boolean = false;
   @Param checkShown: boolean = false;
   @Param numberShown: boolean = false;
   @Param activeName: string = '';
@@ -39,6 +40,7 @@ export struct HabitListOverlays {
   @Event onCloseSelectionMenu: () => void = () => {};
   @Event onArchive: () => void = () => {};
   @Event onUnarchive: () => void = () => {};
+  @Event onNotify: () => void = () => {};
   @Event onOpenDelete: () => void = () => {};
   @Event onCloseFilter: () => void = () => {};
   @Event onToggleFilter: (hideArchived: boolean, hideCompleted: boolean) => void =
@@ -138,6 +140,12 @@ export struct HabitListOverlays {
         } })
       }
       Divider().color(AppColors.divider).margin({ left: Space.l })
+      if (this.developer) {
+        ListRow({ title: $r('app.string.reminder'), eid: 'menu_notify', onTap: () => {
+          this.onNotify();
+        } })
+        Divider().color(AppColors.divider).margin({ left: Space.l })
+      }
       ListRow({ title: $r('app.string.delete'), eid: 'selection_delete', onTap: () => {
         this.onOpenDelete();
       } })

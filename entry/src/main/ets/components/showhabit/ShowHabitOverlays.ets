@@ -8,8 +8,10 @@ import { BottomSheet, ConfirmDialog, ListRow } from '../../kit/Kit';
 export struct ShowHabitOverlays {
   @Param menuShown: boolean = false;
   @Param deleteShown: boolean = false;
+  @Param developer: boolean = false;
   @Event onCloseMenu: () => void = () => {};
   @Event onExport: () => void = () => {};
+  @Event onRandomize: () => void = () => {};
   @Event onOpenDelete: () => void = () => {};
   @Event onConfirmDelete: () => void = () => {};
   @Event onCancelDelete: () => void = () => {};
@@ -24,6 +26,15 @@ export struct ShowHabitOverlays {
           this.onExport();
         }
       })
+      if (this.developer) {
+        ListRow({
+          title: $r('app.string.randomize'),
+          eid: 'menu_randomize',
+          onTap: () => {
+            this.onRandomize();
+          }
+        })
+      }
       ListRow({
         title: $r('app.string.delete'),
         eid: 'menu_delete_habit',

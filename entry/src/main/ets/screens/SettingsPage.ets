@@ -1,7 +1,8 @@
 // Screen "Settings": Every preference as native list rows: what a tap on a checkmark means, how the calendar reads,
-// the theme, the reminder notification controls, the database actions (export backup/CSV, import), the
-// troubleshooting actions (bug report, repair) and the Links section (Help & FAQ, Rate, About). The Development
-// section belongs to slice 4 and is left out.
+// the theme, the widget cards and their opacity, the reminder notification controls, the database actions (export
+// backup/CSV, import), the troubleshooting actions (bug report, repair), the Links section (Help & FAQ, Rate, About)
+// and, once developer mode is on, the Development section (the developer switch, the automation editor and the sync
+// and encryption placeholders).
 // Keep the root id 'page_Settings', the pathStack consumer and this frame (Stack > Column > AppBar, then
 // the content): the factory's walker and the navigation host rely on them. A floating button and the kit's
 // overlay parts (ConfirmDialog, ContentDialog, BottomSheet, NavDrawer) go last in the Stack.
@@ -10,13 +11,16 @@ import { common, Want } from '@kit.AbilityKit';
 import { notificationManager } from '@kit.NotificationKit';
 import { hilog } from '@kit.PerformanceAnalysisKit';
 import { AppColors, Radius, Space } from '../theme/Theme';
-import { AppBar, ContentDialog, ListRow, Snackbar, ToggleRow } from '../kit/Kit';
+import { AppBar, ContentDialog, ListRow, Snackbar } from '../kit/Kit';
 import { Settings } from '../model/Settings';
 import { SettingsStore } from '../model/SettingsStore';
 import { HabitStore } from '../model/HabitStore';
 import { Links } from '../common/Links';
 import { FirstWeekdayPicker, NotificationPanel, SettingsSectionHeader } from '../components/settings/SettingsParts';
 import { SettingsActionSections } from '../components/settings/SettingsActionSections';
+import { SettingsInterfaceSection } from '../components/settings/SettingsInterface';
+import { SettingsDevelopmentSection } from '../components/settings/SettingsDevelopment';
+import { SettingsOverlays } from '../components/settings/SettingsOverlays';
 
 const TAG = 'SettingsPage';
 /** The reminder notification channel's own type: service information, the one reminders are published on. */
@@ -34,6 +38,11 @@ export struct SettingsPage {
   @Local errorShown: boolean = false;
   @Local noticeShown: boolean = false;
   @Local notice: ResourceStr = $r('app.string.settings_database_repaired');
+  @Local widgetOpacityShown: boolean = false;
+  @Local textSettingShown: boolean = false;
+  @Local textSettingField: string = 'server';
+  @Local textSettingValue: string = '';
+  @Local automationShown: boolean = false;
   private store: SettingsStore = SettingsStore.getInstance();
 
   private context(): common.UIAbilityContext {
@@ -169,16 +178,84 @@ export struct SettingsPage {
     await this.persist(next);
   }
 
-  /** The long name of the day the calendar week starts on; Monday (0) to Sunday (6). */
-  private weekdayName(index: number): Resource {
-    switch (index) {
-      case 0: return $r('app.string.weekday_monday');
-      case 1: return $r('app.string.weekday_tuesday');
-      case 2: return $r('app.string.weekday_wednesday');
-      case 3: return $r('app.string.weekday_thursday');
-      case 4: return $r('app.string.weekday_friday');
-      case 5: return $r('app.string.weekday_saturday');
-      default: return $r('app.string.weekday_sunday');
+  /** The stored alpha (0-255) as the original's six steps: 255 100%, 204 80%, 153 60%, 102 40%, 51 20%, 0 0%. */
+  private opacityLabel(value: number): ResourceStr {
+    switch (value) {
+      case 204: return $r('app.string.widget_opacity_80');
+      case 153: return $r('app.string.widget_opacity_60');
+      case 102: return $r('app.string.widget_opacity_40');
+      case 51: return $r('app.string.widget_opacity_20');
+      case 0: return $r('app.string.widget_opacity_0');
+      default: return $r('app.string.widget_opacity_100');
+    }
+  }
+
+  /** Write the chosen widget alpha, tell the card layer to repaint and show it on the row. */
+  private async pickOpacity(value: number): Promise<void> {
+    this.errorShown = false;
+    this.widgetOpacityShown = false;
+    try {
+      await SettingsStore.getInstance().setWidgetOpacity(value);
+      const next = Settings.fromJSON(this.settings.toJSON());
+      next.widgetOpacity = value;
+      this.settings = next;
+    } catch (err) {
+      hilog.error(0x0001, TAG, 'setWidgetOpacity failed: %{public}s', JSON.stringify(err));
+      this.errorShown = true;
+    }
+  }
+
+  /** Turn developer mode off; the stored values stay and the Development section goes with the flag. */
+  private async toggleDeveloper(isOn: boolean): Promise<void> {
+    this.errorShown = false;
+    try {
+      await SettingsStore.getInstance().setDeveloper(isOn);
+      const next = Settings.fromJSON(this.settings.toJSON());
+      next.developer = isOn;
+      this.settings = next;
+    } catch (err) {
+      hilog.error(0x0001, TAG, 'setDeveloper failed: %{public}s', JSON.stringify(err));
+      this.errorShown = true;
+    }
+  }
+
+  /** Open the shared text dialog on one Development field, with its stored value in the field. */
+  private openTextSetting(field: string): void {
+    this.textSettingField = field;
+    this.textSettingValue = field === 'key' ? this.settings.syncKey
+      : (field === 'encryption' ? this.settings.encryptionKey : this.settings.syncBaseUrl);
+    this.textSettingShown = true;
+  }
+
+  /** The title of the text dialog: the row it was opened from. */
+  private textSettingTitle(): ResourceStr {
+    if (this.textSettingField === 'key') {
+      return $r('app.string.sync_key');
+    }
+    if (this.textSettingField === 'encryption') {
+      return $r('app.string.encryption_key');
+    }
+    return $r('app.string.sync_server');
+  }
+
+  /** Write the edited value with the other two, as the store's setSync takes all three at once. */
+  private async saveTextSetting(): Promise<void> {
+    this.errorShown = false;
+    const server = this.textSettingField === 'server' ? this.textSettingValue : this.settings.syncBaseUrl;
+    const key = this.textSettingField === 'key' ? this.textSettingValue : this.settings.syncKey;
+    const encryption = this.textSettingField === 'encryption' ? this.textSettingValue : this.settings.encryptionKey;
+    this.textSettingShown = false;
+    try {
+      await SettingsStore.getInstance().setSync(server, key, encryption);
+      const next = Settings.fromJSON(this.settings.toJSON());
+      next.syncBaseUrl = server;
+      next.syncKey = key;
+      next.encryptionKey = encryption;
+      this.settings = next;
+      this.getUIContext().getFocusController().clearFocus();
+    } catch (err) {
+      hilog.error(0x0001, TAG, 'setSync failed: %{public}s', JSON.stringify(err));
+      this.errorShown = true;
     }
   }
 
@@ -280,84 +357,6 @@ export struct SettingsPage {
   }
 
   @Builder
-  interfaceSection() {
-    Column({ space: Space.s }) {
-      SettingsSectionHeader({ title: $r('app.string.interface_preferences'), eid: 'settings_section_interface' })
-      Column() {
-        ToggleRow({
-          title: $r('app.string.pref_toggle_title'),
-          subtitle: $r('app.string.pref_toggle_description'),
-          isOn: this.settings.shortToggle,
-          eid: 'pref_short_toggle',
-          onChange: (isOn: boolean) => { this.toggleShort(isOn); }
-        })
-        Divider().color(AppColors.divider).margin({ left: Space.l })
-        ToggleRow({
-          title: $r('app.string.pref_midnight_delay_title'),
-          subtitle: $r('app.string.pref_midnight_delay_description'),
-          isOn: this.settings.midnightDelayHours > 0,
-          eid: 'pref_midnight_delay',
-          onChange: (isOn: boolean) => { this.toggleMidnightDelay(isOn); }
-        })
-        Divider().color(AppColors.divider).margin({ left: Space.l })
-        ToggleRow({
-          title: $r('app.string.pref_skip_title'),
-          subtitle: $r('app.string.pref_skip_description'),
-          isOn: this.settings.skipEnabled,
-          eid: 'pref_skip_enabled',
-          onChange: (isOn: boolean) => { this.toggleSkip(isOn); }
-        })
-        Divider().color(AppColors.divider).margin({ left: Space.l })
-        ToggleRow({
-          title: $r('app.string.pref_unknown_title'),
-          subtitle: $r('app.string.pref_unknown_description'),
-          isOn: this.settings.unknownEnabled,
-          eid: 'pref_unknown_enabled',
-          onChange: (isOn: boolean) => { this.toggleUnknown(isOn); }
-        })
-        Divider().color(AppColors.divider).margin({ left: Space.l })
-        ToggleRow({
-          title: $r('app.string.reverse_days'),
-          subtitle: $r('app.string.reverse_days_description'),
-          isOn: this.settings.reverseOrder,
-          eid: 'pref_checkmark_reverse_order',
-          onChange: (isOn: boolean) => { this.toggleReverseOrder(isOn); }
-        })
-        Divider().color(AppColors.divider).margin({ left: Space.l })
-        ToggleRow({
-          title: $r('app.string.use_pure_black'),
-          subtitle: $r('app.string.pure_black_description'),
-          isOn: this.settings.pureBlack,
-          eid: 'pref_pure_black',
-          onChange: (isOn: boolean) => { this.togglePureBlack(isOn); }
-        })
-        Divider().color(AppColors.divider).margin({ left: Space.l })
-        ToggleRow({
-          title: $r('app.string.pref_animations_title'),
-          subtitle: $r('app.string.pref_animations_description'),
-          isOn: this.settings.disableAnimation,
-          eid: 'pref_disable_animation',
-          onChange: (isOn: boolean) => { this.toggleDisableAnimation(isOn); }
-        })
-        Divider().color(AppColors.divider).margin({ left: Space.l })
-        ListRow({
-          title: $r('app.string.first_day_of_the_week'),
-          value: this.weekdayName(this.settings.firstWeekday),
-          valueId: 'pref_first_weekday',
-          chevron: true,
-          eid: 'pref_first_weekday_row',
-          onTap: () => { this.firstWeekdayShown = true; }
-        })
-      }
-      .width('100%')
-      .backgroundColor(AppColors.surface)
-      .borderRadius(Radius.l)
-      .clip(true)
-    }
-    .width('100%')
-  }
-
-  @Builder
   reminderSection() {
     Column({ space: Space.s }) {
       SettingsSectionHeader({ title: $r('app.string.reminder'), eid: 'settings_section_reminders' })
@@ -391,7 +390,19 @@ export struct SettingsPage {
           })
           Scroll() {
             Column({ space: Space.l }) {
-              this.interfaceSection()
+              SettingsInterfaceSection({
+                settings: this.settings,
+                onShort: (isOn: boolean) => { this.toggleShort(isOn); },
+                onMidnight: (isOn: boolean) => { this.toggleMidnightDelay(isOn); },
+                onSkip: (isOn: boolean) => { this.toggleSkip(isOn); },
+                onUnknown: (isOn: boolean) => { this.toggleUnknown(isOn); },
+                onReverse: (isOn: boolean) => { this.toggleReverseOrder(isOn); },
+                onPureBlack: (isOn: boolean) => { this.togglePureBlack(isOn); },
+                onDisableAnimation: (isOn: boolean) => { this.toggleDisableAnimation(isOn); },
+                onFirstWeekday: () => { this.firstWeekdayShown = true; },
+                onWidgets: () => { this.pathStack.pushPathByName('WidgetPicker', ''); },
+                onWidgetOpacity: () => { this.widgetOpacityShown = true; }
+              })
               this.reminderSection()
               SettingsActionSections({
                 onExportBackup: () => { this.exportBackup(); },
@@ -403,6 +414,19 @@ export struct SettingsPage {
                 onRate: () => { Links.open(this.context(), Links.RATE); },
                 onAbout: () => { this.pathStack.pushPathByName('About', ''); }
               })
+              if (this.settings.developer) {
+                SettingsDevelopmentSection({
+                  developer: this.settings.developer,
+                  syncBaseUrl: this.settings.syncBaseUrl,
+                  syncKey: this.settings.syncKey,
+                  encryptionKey: this.settings.encryptionKey,
+                  onToggleDeveloper: (isOn: boolean) => { this.toggleDeveloper(isOn); },
+                  onAutomation: () => { this.automationShown = true; },
+                  onEditSync: () => { this.openTextSetting('server'); },
+                  onEditKey: () => { this.openTextSetting('key'); },
+                  onEditEncryption: () => { this.openTextSetting('encryption'); }
+                })
+              }
             }
             .width('100%')
             .alignItems(HorizontalAlign.Start)
@@ -416,6 +440,20 @@ export struct SettingsPage {
         }
         .width('100%')
         .height('100%')
+        SettingsOverlays({
+          widgetOpacityShown: this.widgetOpacityShown,
+          widgetOpacity: this.settings.widgetOpacity,
+          textSettingShown: this.textSettingShown,
+          textSettingTitle: this.textSettingTitle(),
+          textSettingValue: this.textSettingValue,
+          automationShown: this.automationShown,
+          onPickOpacity: (value: number) => { this.pickOpacity(value); },
+          onCloseOpacity: () => { this.widgetOpacityShown = false; },
+          onTextValue: (value: string) => { this.textSettingValue = value; },
+          onSaveText: () => { this.saveTextSetting(); },
+          onCloseText: () => { this.textSettingShown = false; },
+          onCloseAutomation: () => { this.automationShown = false; }
+        })
         ContentDialog({
           shown: this.firstWeekdayShown,
           title: $r('app.string.first_day_of_the_week'),

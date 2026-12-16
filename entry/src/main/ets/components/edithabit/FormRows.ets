@@ -17,37 +17,42 @@ export struct PickerRow {
   };
 
   build() {
-    Row({ space: Space.s }) {
+    Column({ space: Space.xs }) {
       Text(this.label)
-        .fontSize(Type.body)
-        .fontColor(AppColors.textPrimary)
+        .fontSize(Type.caption)
+        .fontWeight(FontWeight.Medium)
+        .fontColor(AppColors.textSecondary)
         .maxLines(1)
         .textOverflow({ overflow: TextOverflow.Ellipsis })
-      Text(this.value)
-        .id(this.valueId)
-        .fontSize(Type.body)
-        .fontColor(AppColors.textSecondary)
-        .maxLines(2)
-        .textOverflow({ overflow: TextOverflow.Ellipsis })
-        .layoutWeight(1)
-        .textAlign(TextAlign.End)
-        .constraintSize({ minHeight: Space.xxl })
-        .onClick(() => {
-          this.onTap();
-        })
-      SymbolGlyph(Icons.chevronDown)
-        .fontSize(Size.icon - 4)
-        .fontColor([AppColors.iconSecondary])
+      Row({ space: Space.s }) {
+        Text(this.value)
+          .id(this.valueId)
+          .fontSize(Type.body)
+          .fontColor(AppColors.textPrimary)
+          .maxLines(1)
+          .textOverflow({ overflow: TextOverflow.Ellipsis })
+          .layoutWeight(1)
+          .textAlign(TextAlign.Start)
+          .constraintSize({ minHeight: Space.xxl })
+          .onClick(() => {
+            this.onTap();
+          })
+        SymbolGlyph(Icons.chevronDown)
+          .fontSize(Size.icon - 4)
+          .fontColor([AppColors.iconSecondary])
+      }
+      .id(this.rowId)
+      .width('100%')
+      .constraintSize({ minHeight: Size.tap })
+      .padding({ left: Space.l, right: Space.l, top: Space.s, bottom: Space.s })
+      .backgroundColor(AppColors.field)
+      .borderRadius(Radius.m)
+      .onClick(() => {
+        this.onTap();
+      })
     }
-    .id(this.rowId)
     .width('100%')
-    .constraintSize({ minHeight: Size.row })
-    .padding({ left: Space.l, right: Space.l, top: Space.s, bottom: Space.s })
-    .backgroundColor(AppColors.field)
-    .borderRadius(Radius.m)
-    .onClick(() => {
-      this.onTap();
-    })
+    .alignItems(HorizontalAlign.Start)
   }
 }
 

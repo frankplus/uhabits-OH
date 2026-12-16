@@ -27,6 +27,23 @@ export function listBackground(settings: Settings): Resource {
   return AppColors.background;
 }
 
+/** One habit's entries out of the page's loaded set. */
+export function entriesFor(entries: Entry[], habitId: number): Entry[] {
+  return entries.filter((entry: Entry) => entry.habitId === habitId);
+}
+
+/** The habit the page is acting on, or null. */
+export function habitById(habits: Habit[], id: number): Habit | null {
+  return habits.find((habit: Habit) => habit.id === id) ?? null;
+}
+
+/** The list row's key: every value the row shows, so a changed row is rebuilt. */
+export function habitRowKey(habit: Habit, entries: Entry[], selected: number[]): string {
+  const values = entriesFor(entries, habit.id)
+    .map((entry: Entry) => `${entry.day}:${entry.value}:${entry.notes}`).join('|');
+  return `${habit.id}_${habit.name}_${habit.color}_${habit.type}_${habit.unit}_${habit.archived}_${selected.includes(habit.id)}_${values}`;
+}
+
 /** The habits the list shows: the filter drops what the user hid, then the sort orders the rest. */
 export function applyHabitView(all: Habit[], entries: Entry[], settings: Settings, today: number): Habit[] {
   const own = (habit: Habit): Entry[] => entries.filter((entry: Entry) => entry.habitId === habit.id);

@@ -82,18 +82,21 @@ export struct SettingsActionSections {
         ListRow({
           title: $r('app.string.settings_help_faq_title'),
           eid: 'settings_help_faq',
+          chevron: true,
           onTap: () => { this.onHelpFaq(); }
         })
         Divider().color(AppColors.divider).margin({ left: Space.l })
         ListRow({
           title: $r('app.string.settings_rate_app_title'),
           eid: 'settings_rate_app',
+          chevron: true,
           onTap: () => { this.onRate(); }
         })
         Divider().color(AppColors.divider).margin({ left: Space.l })
         ListRow({
           title: $r('app.string.settings_about_row'),
           eid: 'settings_about',
+          chevron: true,
           onTap: () => { this.onAbout(); }
         })
       }

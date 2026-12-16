@@ -255,6 +255,8 @@ export const ABOUT_TRANSLATORS: AboutListEntry[] = [
 @ComponentV2
 export struct AboutHeaderCard {
   @Param version: string = '';
+  @Event onVersionTap: () => void = () => {
+  };
 
   build() {
     Column({ space: Space.s }) {
@@ -276,7 +278,10 @@ export struct AboutHeaderCard {
         .fontColor(AppColors.textSecondary)
         .width('100%')
         .textAlign(TextAlign.Center)
-        .constraintSize({ minHeight: 24 })
+        .constraintSize({ minHeight: 32 })
+        .onClick(() => {
+          this.onVersionTap();
+        })
     }
     .width('100%')
     .alignItems(HorizontalAlign.Center)
@@ -308,26 +313,31 @@ export struct AboutLinksCard {
       ListRow({
         title: $r('app.string.about_rate'),
         eid: 'about_rate',
+        chevron: true,
         onTap: () => { this.onOpen(Links.RATE); }
       })
       ListRow({
         title: $r('app.string.about_feedback'),
         eid: 'about_feedback',
+        chevron: true,
         onTap: () => { this.onOpen(Links.FEEDBACK); }
       })
       ListRow({
         title: $r('app.string.about_translate'),
         eid: 'about_translate',
+        chevron: true,
         onTap: () => { this.onOpen(Links.TRANSLATE); }
       })
       ListRow({
         title: $r('app.string.about_source'),
         eid: 'about_source',
+        chevron: true,
         onTap: () => { this.onOpen(Links.SOURCE); }
       })
       ListRow({
         title: $r('app.string.about_privacy'),
         eid: 'about_privacy',
+        chevron: true,
         onTap: () => { this.onOpen(Links.PRIVACY); }
       })
     }

@@ -17,6 +17,15 @@ import { ShowHabitCardHeader } from './ShowHabitCards';
 /** The plot height of the frequency histogram, above its weekday axis. */
 const FREQUENCY_PLOT_HEIGHT: number = Size.row + Space.xl;
 
+/** The room a bar's count label takes on top of the plot: the bar never grows into it. */
+const FREQUENCY_LABEL_HEIGHT: number = 16;
+const FREQUENCY_LABEL_GAP: number = Space.xs;
+/** The height a bar grows from the baseline; the count label sits right above its own bar. */
+const FREQUENCY_BAR_PLOT_HEIGHT: number = FREQUENCY_PLOT_HEIGHT - FREQUENCY_LABEL_HEIGHT - FREQUENCY_LABEL_GAP;
+
+/** The height of an empty weekday's muted placeholder bar: a low baseline, never zero. */
+const FREQUENCY_PLACEHOLDER_BAR_HEIGHT: number = 6;
+
 /**
  * The Calendar card: five weeks of day squares in the original's states (marked, automatic, skipped, unmarked and
  * unknown), a dot on the days that carry a note, the notes themselves, and the editor behind every square.
@@ -199,7 +208,7 @@ export struct ShowHabitStreaksCard {
   }
 }
 
-/** The weekday frequency as seven bars on a baselined axis, with a count above each non-zero day. */
+/** The weekday frequency as seven bars on a baselined axis, with a count above every day. */
 @ComponentV2
 export struct ShowHabitFrequencyCard {
   @Param habit: Habit = new Habit();
@@ -207,6 +216,22 @@ export struct ShowHabitFrequencyCard {
 
   private gridSteps(): number[] {
     return [0, 1, 2];
+  }
+
+  /** A habit with no completed days still reads as a chart: muted placeholder bars and every 0 shown. */
+  private isEmpty(): boolean {
+    return !this.rows.some((row: FrequencyRow) => row.ratio > 0);
+  }
+
+  private barHeight(row: FrequencyRow): number {
+    if (this.isEmpty()) {
+      return FREQUENCY_PLACEHOLDER_BAR_HEIGHT;
+    }
+    return Math.min(FREQUENCY_BAR_PLOT_HEIGHT, Math.round(row.ratio * FREQUENCY_BAR_PLOT_HEIGHT));
+  }
+
+  private barColor(row: FrequencyRow): ResourceColor {
+    return this.isEmpty() ? $r('app.color.ShowHabit_empty_bar') : paletteColor(this.habit.color);
   }
 
   build() {
@@ -226,22 +251,16 @@ export struct ShowHabitFrequencyCard {
         Row() {
           ForEach(this.rows, (row: FrequencyRow) => {
             Column({ space: Space.xs }) {
-              if (row.count !== '0') {
-                Text(row.count)
-                  .fontSize(Type.caption)
-                  .fontColor(AppColors.textSecondary)
-                  .maxLines(1)
-                  .constraintSize({ minHeight: 16 })
-              }
-              Stack({ alignContent: Alignment.Bottom }) {
-                Column()
-                  .width('60%')
-                  .height(`${Math.round(row.ratio * 100)}%`)
-                  .backgroundColor(paletteColor(this.habit.color))
-                  .borderRadius({ topLeft: Radius.m, topRight: Radius.m })
-              }
-              .width('100%')
-              .layoutWeight(1)
+              Text(row.count)
+                .fontSize(Type.caption)
+                .fontColor(AppColors.textSecondary)
+                .maxLines(1)
+                .constraintSize({ minHeight: 16 })
+              Column()
+                .width('60%')
+                .height(this.barHeight(row))
+                .backgroundColor(this.barColor(row))
+                .borderRadius({ topLeft: Radius.m, topRight: Radius.m })
             }
             .layoutWeight(1)
             .height('100%')

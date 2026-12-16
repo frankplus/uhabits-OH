@@ -20,6 +20,11 @@ export interface SettingsData {
   historyBoolInterval: number;
   historyNumInterval: number;
   introSeen: boolean;
+  developer: boolean;
+  widgetOpacity: number;
+  syncBaseUrl: string;
+  syncKey: string;
+  encryptionKey: string;
 }
 
 @ObservedV2
@@ -41,6 +46,11 @@ export class Settings {
   @Trace historyBoolInterval: number = 1;
   @Trace historyNumInterval: number = 0;
   @Trace introSeen: boolean = false;
+  @Trace developer: boolean = false;
+  @Trace widgetOpacity: number = 255;
+  @Trace syncBaseUrl: string = 'https://sync.loophabits.org';
+  @Trace syncKey: string = '';
+  @Trace encryptionKey: string = '';
 
   /**
    * JSON.stringify calls this, for one entity or a list of them. Without it the fields are written under internal
@@ -65,6 +75,11 @@ export class Settings {
       historyBoolInterval: this.historyBoolInterval,
       historyNumInterval: this.historyNumInterval,
       introSeen: this.introSeen,
+      developer: this.developer,
+      widgetOpacity: this.widgetOpacity,
+      syncBaseUrl: this.syncBaseUrl,
+      syncKey: this.syncKey,
+      encryptionKey: this.encryptionKey,
     };
   }
 
@@ -121,6 +136,21 @@ export class Settings {
     }
     if (d.introSeen !== undefined) {
       item.introSeen = d.introSeen;
+    }
+    if (d.developer !== undefined) {
+      item.developer = d.developer;
+    }
+    if (d.widgetOpacity !== undefined) {
+      item.widgetOpacity = d.widgetOpacity;
+    }
+    if (d.syncBaseUrl !== undefined) {
+      item.syncBaseUrl = d.syncBaseUrl;
+    }
+    if (d.syncKey !== undefined) {
+      item.syncKey = d.syncKey;
+    }
+    if (d.encryptionKey !== undefined) {
+      item.encryptionKey = d.encryptionKey;
     }
     return item;
   }

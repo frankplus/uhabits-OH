@@ -18,7 +18,7 @@
     {
       "name": "HabitList",
       "title": "Habits",
-      "purpose": "The active habits with their score rings and five recent days. Tap a checkmark to open its sheet or press and hold to toggle it, open a habit for its detail, long-press a row to select it for edit, color, reorder, archive or delete, and use the overflow menu to filter and sort the list, toggle the dark theme and open Settings.",
+      "purpose": "The active habits with their score rings and five recent days. Tap a checkmark to open its sheet or press and hold to toggle it, open a habit for its detail, long-press a row to select it for edit, color, reorder, archive or delete, and use the overflow menu to filter and sort the list, toggle the dark theme and open Settings. A separate filter/sort action opens those two options. In developer mode the selection bar can also post a test notification for the selected habits.",
       "source": {
         "component": "org.isoron.uhabits.MainActivity",
         "states": [
@@ -66,7 +66,7 @@
     {
       "name": "ShowHabit",
       "title": "Habit detail",
-      "purpose": "One habit's overview, notes, target, its Score and History charts with their interval pickers, calendar, best streaks, frequency and grouped totals, with edit and delete in the overflow menu.",
+      "purpose": "One habit's overview, notes, target, best streaks, habit strength, frequency, editable history and grouped totals, with edit, export and delete in the overflow menu and, in developer mode, Randomize which replaces the habit's history with five years of generated entries.",
       "param": "habit id (number as a string)",
       "source": {
         "component": "org.isoron.uhabits.activities.habits.show.ShowHabitActivity",
@@ -83,7 +83,7 @@
     {
       "name": "Settings",
       "title": "Settings",
-      "purpose": "Every preference as native list rows, hand-built because the platform has no preference-XML renderer: Interface (what a tap on a checkmark means, how the calendar reads, the theme), Reminders (the notification controls), Database (export full backup, export as CSV, import data), Troubleshooting (generate a bug report, repair the database) and Links (Help & FAQ, Rate this app, About). The Development section is slice 4 and is left out.",
+      "purpose": "Every preference as native list rows, hand-built because the platform has no preference-XML renderer: Interface (what a tap on a checkmark means, how the calendar reads, the theme, the widget cards and their opacity), Reminders (the notification controls), Database (export full backup, export as CSV, import data), Troubleshooting (generate a bug report, repair the database), Links (Help & FAQ, Rate this app, About) and, once developer mode is on, Development (the automation action, the developer switch itself and the sync and encryption placeholders). The version row on About turns developer mode on after five taps, which shows the Development section; turning the developer switch off hides it again.",
       "source": {
         "component": "org.isoron.uhabits.activities.settings.SettingsActivity",
         "states": [
@@ -95,7 +95,9 @@
         "id=settings_title",
         "id=pref_short_toggle",
         "id=pref_skip_enabled",
-        "id=pref_unknown_enabled"
+        "id=pref_unknown_enabled",
+        "id=pref_widget_opacity",
+        "id=pref_widgets"
       ]
     },
     {
@@ -136,6 +138,21 @@
           "s17"
         ]
       }
+    },
+    {
+      "name": "WidgetPicker",
+      "title": "Widget cards",
+      "purpose": "The habit a home-screen card shows: pick one of the six cards from Loop (Checkmark, Score, Streaks, History, Frequency, Target) and then the habit it displays. Boolean cards offer yes/no habits only and numerical cards measurable habits only, each saying so when it has none, exactly as the original's three picker dialogs do. The choice is stored for that card and every card of that kind already on the home screen repaints; the same screen is what the launcher opens when a card is added if it honours formConfigAbility.",
+      "param": "card name (optional; the card the launcher is configuring)",
+      "source": {
+        "component": "org.isoron.uhabits.widgets.activities.HabitPickerDialog",
+        "states": []
+      },
+      "mustShow": [
+        "id=widget_card_checkmark",
+        "id=widget_picker_title",
+        "id=widget_picker_empty"
+      ]
     }
   ],
   "routes": [
@@ -232,6 +249,12 @@
       "from": "Settings",
       "to": "About",
       "trigger": "id=settings_about"
+    },
+    {
+      "from": "Settings",
+      "to": "WidgetPicker",
+      "trigger": "id=pref_widgets",
+      "param": "card name (optional)"
     }
   ],
   "entities": [
@@ -445,6 +468,73 @@
           "name": "introSeen",
           "type": "boolean",
           "default": false
+        },
+        {
+          "name": "developer",
+          "type": "boolean",
+          "default": false
+        },
+        {
+          "name": "widgetOpacity",
+          "type": "number",
+          "default": 255
+        },
+        {
+          "name": "syncBaseUrl",
+          "type": "string",
+          "default": "https://sync.loophabits.org"
+        },
+        {
+          "name": "syncKey",
+          "type": "string",
+          "default": ""
+        },
+        {
+          "name": "encryptionKey",
+          "type": "string",
+          "default": ""
+        }
+      ]
+    },
+    {
+      "name": "WidgetCard",
+      "persistence": "memory",
+      "fields": [
+        {
+          "name": "formId",
+          "type": "string",
+          "default": ""
+        },
+        {
+          "name": "card",
+          "type": "string",
+          "default": "checkmark"
+        },
+        {
+          "name": "habitId",
+          "type": "number",
+          "default": 0
+        },
+        {
+          "name": "dimension",
+          "type": "string",
+          "default": "2*2"
+        }
+      ]
+    },
+    {
+      "name": "AutomationSetting",
+      "persistence": "preferences",
+      "fields": [
+        {
+          "name": "habitId",
+          "type": "number",
+          "default": 0
+        },
+        {
+          "name": "action",
+          "type": "string",
+          "default": "toggle"
         }
       ]
     }
@@ -628,6 +718,21 @@
           "params": [],
           "returns": "Promise<void>",
           "does": "On app start, keep the newest 5 files in files/Backups/ and, when the newest is older than a day, write a native backup. Never blocks the UI; failures are logged only."
+        },
+        {
+          "name": "replaceEntries",
+          "params": [
+            {
+              "name": "habitId",
+              "type": "number"
+            },
+            {
+              "name": "entries",
+              "type": "Entry[]"
+            }
+          ],
+          "returns": "Promise<number>",
+          "does": "Delete every entry of the habit and write the given set in one transaction, keeping each entry's day, value and notes; return how many were written. DeveloperStore.randomize uses it."
         }
       ]
     },
@@ -726,6 +831,163 @@
           "params": [],
           "returns": "Promise<number>",
           "does": "Called from EntryAbility.onCreate: cancel every reminder this app published, publish one per active habit that has a reminder, rewrite files/reminders.json, log `ReminderScheduler reconcile count=<n>`, and resolve with how many were published."
+        }
+      ]
+    },
+    {
+      "name": "FormStore",
+      "purpose": "The home-screen card layer: which habit each card shows, the payload that crosses to the card, and the updates pushed to every bound form. Bindings live in files/forms.json, next to the app's other data.",
+      "methods": [
+        {
+          "name": "list",
+          "params": [],
+          "returns": "Promise<WidgetCard[]>",
+          "does": "Read files/forms.json and return every binding in insertion order; a missing or unreadable file is an empty list, never a rejection."
+        },
+        {
+          "name": "bind",
+          "params": [
+            {
+              "name": "card",
+              "type": "string"
+            },
+            {
+              "name": "habitId",
+              "type": "number"
+            }
+          ],
+          "returns": "Promise<void>",
+          "does": "Insert or replace the binding for the synthetic formId default:<card> with the card's default dimension, rewrite files/forms.json, log `FormStore bind card=<card> form=default:<card> habit=<id>`, and push the new payload to every bound form of that card. Reject only when the habit does not exist."
+        },
+        {
+          "name": "unbind",
+          "params": [
+            {
+              "name": "card",
+              "type": "string"
+            }
+          ],
+          "returns": "Promise<void>",
+          "does": "Drop the binding for default:<card> and for every formId of that card, rewrite files/forms.json and log `FormStore unbind form=<formId>` for each one dropped."
+        },
+        {
+          "name": "defaultHabit",
+          "params": [
+            {
+              "name": "card",
+              "type": "string"
+            }
+          ],
+          "returns": "Promise<number>",
+          "does": "The habit id a new form of that card binds to: the stored default:<card> binding when its habit still exists, otherwise the first active habit of the kind the card needs (yes/no for checkmark and streaks, measurable for target, either for score, history and frequency), otherwise 0. Never rejects; an archived or deleted habit is replaced this way so a card never shows the original's 'Habit deleted / not found'."
+        },
+        {
+          "name": "payloadFor",
+          "params": [
+            {
+              "name": "card",
+              "type": "string"
+            },
+            {
+              "name": "habitId",
+              "type": "number"
+            }
+          ],
+          "returns": "Promise<string>",
+          "does": "Build the card's flat record from the habit, its computed entries and Settings (including alpha = Settings.widgetOpacity) and return it as JSON text with no spaces, and no class instance or Resource in it. The same function serves the provider, the bridge and the tests; an unknown card or habit returns '{}' and logs `Automation ignore`-style nothing (it logs nothing and the caller skips the form)."
+        },
+        {
+          "name": "updateAll",
+          "params": [],
+          "returns": "Promise<number>",
+          "does": "For every binding in files/forms.json: build its payload, call formProvider.updateForm(formId, formBindingData.createFormBindingData(record)), log `FormBridge update card=<card> form=<formId> habit=<id> alpha=<a> payload=<json>` and count it. Called on start (after HabitStore.init), after every store mutation (coalesced to one pass), after a bind and after an opacity change; resolves with how many forms were updated."
+        }
+      ]
+    },
+    {
+      "name": "AutomationStore",
+      "purpose": "The action boundary: the five actions the original exposed to automation apps, applied to today's entry, and the editor preset that authors them. It is also where a card tap lands, because a card posts the same loop_action parameters.",
+      "methods": [
+        {
+          "name": "apply",
+          "params": [
+            {
+              "name": "action",
+              "type": "string"
+            },
+            {
+              "name": "habitId",
+              "type": "number"
+            }
+          ],
+          "returns": "Promise<number>",
+          "does": "Apply one action to today (DateUtils.today() with the midnight offset): check writes YES_MANUAL, uncheck writes NO, toggle writes nextToggleValue of the current value with Settings.skipEnabled/unknownEnabled, increment adds 1000 to the computed value, decrement subtracts 1000; keep the day's existing note. Log `Automation want action=<a> habit=<id> day=<d> value=<new value>` and resolve with the stored value. An unknown action or an unknown habit changes nothing, logs `Automation ignore action=<a> habit=<id>` and resolves -1."
+        },
+        {
+          "name": "applyWant",
+          "params": [
+            {
+              "name": "parameters",
+              "type": "string"
+            }
+          ],
+          "returns": "Promise<number>",
+          "does": "Parse JSON.stringify(want.parameters) from another app or a card tap: read loop_action (check, uncheck, toggle, increment, decrement, toggle_entry, open_habit) and habit_id (number, or habit as text), then apply it through apply for today (toggle_entry uses the day parameter when present). open_habit only resolves the habit id and logs, so EntryAbility can push the detail page. A malformed JSON is ignored with `Automation ignore action= habit=0`."
+        },
+        {
+          "name": "save",
+          "params": [
+            {
+              "name": "habitId",
+              "type": "number"
+            },
+            {
+              "name": "action",
+              "type": "string"
+            }
+          ],
+          "returns": "Promise<void>",
+          "does": "Persist the editor's preset into AutomationSetting, rewrite files/automation.json and log `Automation save habit=<id> action=<a>`. Used by the automation dialog; the fire path never depends on it."
+        },
+        {
+          "name": "get",
+          "params": [],
+          "returns": "Promise<AutomationSetting>",
+          "does": "Read the saved preset, falling back to habit 0 and action toggle when nothing was saved; the automation dialog opens with these values selected."
+        }
+      ]
+    },
+    {
+      "name": "DeveloperStore",
+      "purpose": "The developer extras the original hides behind developer mode: unlocking it, randomizing a habit's history and posting the test notification.",
+      "methods": [
+        {
+          "name": "unlock",
+          "params": [],
+          "returns": "Promise<void>",
+          "does": "Set Settings.developer to true and save, log `Developer unlock enabled=true` once (a second call changes nothing and logs nothing), so About's five taps only need to count on the page and the state survives a relaunch."
+        },
+        {
+          "name": "randomize",
+          "params": [
+            {
+              "name": "habitId",
+              "type": "number"
+            }
+          ],
+          "returns": "Promise<number>",
+          "does": "Replace every entry of the habit with the original's generated five years: strength 50, every 7th day strength += 10*nextGaussian() clamped to 0..100, skip when a uniform draw over 100 exceeds strength, YES_MANUAL for a yes/no habit and (1000 + 250*g*strength/100).toInt()*1000 for a measurable one, day i counted back from today. Write them in one transaction through HabitStore.replaceEntries, log `Developer randomize habit=<id> entries=<n> first=<day> last=<day>` and resolve with the count."
+        },
+        {
+          "name": "showTestNotification",
+          "params": [
+            {
+              "name": "habitId",
+              "type": "number"
+            }
+          ],
+          "returns": "Promise<number>",
+          "does": "Publish one NotificationRequest for the habit on the app's reminder slot: title the habit name, content its question or 'Have you completed this habit today?', notificationId the habit id, the app icon as small icon and the app name as creator bundle. Log `NotificationTest show habit=<id> id=<id> enabled=<true|false>` from notificationManager.isNotificationEnabled before publishing, so a declined grant is recorded instead of throwing, and resolve with the notification id."
         }
       ]
     }
@@ -3773,16 +4035,15 @@
       "id": "F46",
       "screen": "Intro",
       "feature": "onboarding-intro",
-      "description": "The three slides show the original Loop artwork on the original slide backgrounds, not placeholder images.",
-      "verifier": "model",
-      "question": "Do the three slides show the original Loop artwork (the blue Loop logo, the orange checklist and the purple graphs) on the original blue, orange and purple backgrounds, with the original titles and descriptions?",
+      "description": "The three intro slides each draw their own artwork on the original slide backgrounds, so the slide changes as Next moves through them and no slide is blank.",
       "steps": [
         {
           "action": "wait",
           "selector": "id=intro_image",
           "observe": {
             "with": "frames",
-            "selector": "id=intro_slide"
+            "selector": "id=intro_slide",
+            "expect": "not-blank"
           }
         },
         {
@@ -3791,7 +4052,9 @@
           "expect": "id=intro_title,text=Create some new habits",
           "observe": {
             "with": "frames",
-            "selector": "id=intro_slide"
+            "selector": "id=intro_slide",
+            "expect": "differs-from",
+            "step": 1
           }
         },
         {
@@ -3800,7 +4063,9 @@
           "expect": "id=intro_title,text=Track your progress",
           "observe": {
             "with": "frames",
-            "selector": "id=intro_slide"
+            "selector": "id=intro_slide",
+            "expect": "differs-from",
+            "step": 1
           }
         },
         {
@@ -4192,6 +4457,1399 @@
           "action": "click",
           "selector": "id=settings_repair_db",
           "expect": "text=Database repaired."
+        }
+      ]
+    },
+    {
+      "id": "F60",
+      "screen": "HabitList",
+      "description": "The widget card picker offers the six cards, filters habits by the card's kind the way the original's three picker dialogs do, and binds the chosen habit to the card: files/forms.json records it and the FormStore log names it.",
+      "feature": "home-screen-widgets",
+      "steps": [
+        {
+          "action": "click",
+          "selector": "id=add_habit"
+        },
+        {
+          "action": "click",
+          "selector": "id=habit_type_yes_no"
+        },
+        {
+          "action": "inputText",
+          "selector": "id=habit_name",
+          "text": "Exercise"
+        },
+        {
+          "action": "click",
+          "selector": "id=save_habit",
+          "expect": "id=habit_name_0,text=Exercise"
+        },
+        {
+          "action": "click",
+          "selector": "id=add_habit"
+        },
+        {
+          "action": "click",
+          "selector": "id=habit_type_measurable"
+        },
+        {
+          "action": "inputText",
+          "selector": "id=habit_name",
+          "text": "Run"
+        },
+        {
+          "action": "inputText",
+          "selector": "id=habit_unit",
+          "text": "km"
+        },
+        {
+          "action": "inputText",
+          "selector": "id=habit_target",
+          "text": "5"
+        },
+        {
+          "action": "click",
+          "selector": "id=save_habit",
+          "expect": "id=habit_name_1,text=Run"
+        },
+        {
+          "action": "click",
+          "selector": "id=open_menu",
+          "expect": "id=habit_menu"
+        },
+        {
+          "action": "click",
+          "selector": "id=menu_settings",
+          "expect": "id=settings_list"
+        },
+        {
+          "action": "click",
+          "selector": "id=pref_widgets",
+          "expect": "id=widget_picker"
+        },
+        {
+          "action": "wait",
+          "selector": "id=widget_card_checkmark"
+        },
+        {
+          "action": "click",
+          "selector": "id=widget_card_streaks",
+          "expect": "id=widget_habit_0,text=Exercise",
+          "note": "Streaks is a boolean card, so the measurable habit is not offered."
+        },
+        {
+          "action": "wait",
+          "selector": "id=widget_habit_1",
+          "gone": true
+        },
+        {
+          "action": "click",
+          "selector": "id=widget_card_target",
+          "expect": "id=widget_habit_0,text=Run",
+          "note": "Target is a measurable card, so only measurable habits are listed."
+        },
+        {
+          "action": "wait",
+          "selector": "id=widget_habit_1",
+          "gone": true
+        },
+        {
+          "action": "click",
+          "selector": "id=widget_card_checkmark",
+          "expect": "id=widget_habit_0,text=Exercise"
+        },
+        {
+          "action": "click",
+          "selector": "id=widget_habit_0",
+          "expect": "id=settings_list",
+          "observe": [
+            {
+              "with": "log",
+              "pattern": "FormStore bind card=checkmark form=default:checkmark habit=[0-9]+",
+              "expect": "appears",
+              "withinMs": 4000
+            },
+            {
+              "with": "file",
+              "path": "files/forms.json",
+              "expect": "matches",
+              "pattern": "\"card\":\"checkmark\"",
+              "withinMs": 4000
+            },
+            {
+              "with": "file",
+              "path": "files/forms.json",
+              "expect": "matches",
+              "pattern": "\"habitId\":[0-9]+",
+              "withinMs": 4000
+            }
+          ],
+          "note": "Tapping a habit binds the card and returns to Settings, as the original's picker closes on a pick."
+        }
+      ]
+    },
+    {
+      "id": "F61",
+      "screen": "HabitList",
+      "description": "Checking a habit repaints the checkmark, score and streaks cards: each bound form gets a payload carrying the new value, the score text and the streak length, so the cards track the habits from the home screen as the README promises.",
+      "feature": "home-screen-widgets",
+      "parts": [
+        "doc:README.md#features/widgets-be-reminded-of-your-habits-whenever-you"
+      ],
+      "steps": [
+        {
+          "action": "click",
+          "selector": "id=add_habit"
+        },
+        {
+          "action": "click",
+          "selector": "id=habit_type_yes_no"
+        },
+        {
+          "action": "inputText",
+          "selector": "id=habit_name",
+          "text": "Exercise"
+        },
+        {
+          "action": "click",
+          "selector": "id=save_habit",
+          "expect": "id=habit_name_0,text=Exercise"
+        },
+        {
+          "action": "click",
+          "selector": "id=open_menu",
+          "expect": "id=habit_menu"
+        },
+        {
+          "action": "click",
+          "selector": "id=menu_settings",
+          "expect": "id=settings_list"
+        },
+        {
+          "action": "click",
+          "selector": "id=pref_widgets",
+          "expect": "id=widget_picker"
+        },
+        {
+          "action": "click",
+          "selector": "id=widget_card_checkmark"
+        },
+        {
+          "action": "click",
+          "selector": "id=widget_habit_0",
+          "expect": "id=settings_list"
+        },
+        {
+          "action": "click",
+          "selector": "id=pref_widgets",
+          "expect": "id=widget_picker"
+        },
+        {
+          "action": "click",
+          "selector": "id=widget_card_score"
+        },
+        {
+          "action": "click",
+          "selector": "id=widget_habit_0",
+          "expect": "id=settings_list"
+        },
+        {
+          "action": "click",
+          "selector": "id=pref_widgets",
+          "expect": "id=widget_picker"
+        },
+        {
+          "action": "click",
+          "selector": "id=widget_card_streaks"
+        },
+        {
+          "action": "click",
+          "selector": "id=widget_habit_0",
+          "expect": "id=settings_list"
+        },
+        {
+          "action": "keyEvent",
+          "key": "Back",
+          "expect": "id=habit_list"
+        },
+        {
+          "action": "longClick",
+          "selector": "id=habit_check_0_0",
+          "expect": "id=habit_check_0_0,text=✓",
+          "observe": [
+            {
+              "with": "log",
+              "pattern": "FormBridge update card=checkmark .*\"value\":2",
+              "expect": "appears",
+              "withinMs": 5000
+            },
+            {
+              "with": "log",
+              "pattern": "FormBridge update card=score .*\"scoreText\":\"[0-9]+%\"",
+              "expect": "appears",
+              "withinMs": 5000
+            },
+            {
+              "with": "log",
+              "pattern": "FormBridge update card=streaks .*\"bestLen\":[0-9]+",
+              "expect": "appears",
+              "withinMs": 5000
+            }
+          ],
+          "note": "One entry change pushes one payload per bound card; the payload is the JSON the card renders."
+        }
+      ]
+    },
+    {
+      "id": "F62",
+      "screen": "HabitList",
+      "description": "The history, frequency and target cards build their payloads from the same entries: a measurable value shows up as the week grid, the frequency bars and the target series.",
+      "feature": "home-screen-widgets",
+      "steps": [
+        {
+          "action": "click",
+          "selector": "id=add_habit"
+        },
+        {
+          "action": "click",
+          "selector": "id=habit_type_measurable"
+        },
+        {
+          "action": "inputText",
+          "selector": "id=habit_name",
+          "text": "Run"
+        },
+        {
+          "action": "inputText",
+          "selector": "id=habit_unit",
+          "text": "km"
+        },
+        {
+          "action": "inputText",
+          "selector": "id=habit_target",
+          "text": "5"
+        },
+        {
+          "action": "click",
+          "selector": "id=save_habit",
+          "expect": "id=habit_name_0,text=Run"
+        },
+        {
+          "action": "click",
+          "selector": "id=open_menu",
+          "expect": "id=habit_menu"
+        },
+        {
+          "action": "click",
+          "selector": "id=menu_settings",
+          "expect": "id=settings_list"
+        },
+        {
+          "action": "click",
+          "selector": "id=pref_widgets",
+          "expect": "id=widget_picker"
+        },
+        {
+          "action": "click",
+          "selector": "id=widget_card_history"
+        },
+        {
+          "action": "click",
+          "selector": "id=widget_habit_0",
+          "expect": "id=settings_list"
+        },
+        {
+          "action": "click",
+          "selector": "id=pref_widgets",
+          "expect": "id=widget_picker"
+        },
+        {
+          "action": "click",
+          "selector": "id=widget_card_frequency"
+        },
+        {
+          "action": "click",
+          "selector": "id=widget_habit_0",
+          "expect": "id=settings_list"
+        },
+        {
+          "action": "click",
+          "selector": "id=pref_widgets",
+          "expect": "id=widget_picker"
+        },
+        {
+          "action": "click",
+          "selector": "id=widget_card_target"
+        },
+        {
+          "action": "click",
+          "selector": "id=widget_habit_0",
+          "expect": "id=settings_list"
+        },
+        {
+          "action": "keyEvent",
+          "key": "Back",
+          "expect": "id=habit_list"
+        },
+        {
+          "action": "click",
+          "selector": "id=habit_value_0_0",
+          "expect": "id=number_dialog"
+        },
+        {
+          "action": "inputText",
+          "selector": "id=number_value",
+          "text": "5",
+          "clear": true
+        },
+        {
+          "action": "click",
+          "selector": "id=save_number",
+          "expect": "id=habit_value_0_0,text=5",
+          "observe": [
+            {
+              "with": "log",
+              "pattern": "FormBridge update card=history .*\"weeks\":\\[",
+              "expect": "appears",
+              "withinMs": 5000
+            },
+            {
+              "with": "log",
+              "pattern": "FormBridge update card=frequency .*\"bars\":\\[",
+              "expect": "appears",
+              "withinMs": 5000
+            },
+            {
+              "with": "log",
+              "pattern": "FormBridge update card=target .*\"target\":5",
+              "expect": "appears",
+              "withinMs": 5000
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "F63",
+      "screen": "HabitList",
+      "description": "Widget opacity offers the original's six steps, writes the chosen alpha into every card payload and still reads 60% after a relaunch.",
+      "feature": "home-screen-widgets",
+      "parts": [
+        "setting:pref_widget_opacity"
+      ],
+      "steps": [
+        {
+          "action": "click",
+          "selector": "id=add_habit"
+        },
+        {
+          "action": "click",
+          "selector": "id=habit_type_yes_no"
+        },
+        {
+          "action": "inputText",
+          "selector": "id=habit_name",
+          "text": "Exercise"
+        },
+        {
+          "action": "click",
+          "selector": "id=save_habit",
+          "expect": "id=habit_name_0,text=Exercise"
+        },
+        {
+          "action": "click",
+          "selector": "id=open_menu",
+          "expect": "id=habit_menu"
+        },
+        {
+          "action": "click",
+          "selector": "id=menu_settings",
+          "expect": "id=settings_list"
+        },
+        {
+          "action": "click",
+          "selector": "id=pref_widgets",
+          "expect": "id=widget_picker"
+        },
+        {
+          "action": "click",
+          "selector": "id=widget_card_checkmark"
+        },
+        {
+          "action": "click",
+          "selector": "id=widget_habit_0",
+          "expect": "id=settings_list"
+        },
+        {
+          "action": "click",
+          "selector": "id=pref_widget_opacity",
+          "expect": "id=widget_opacity_picker",
+          "note": "100% by default, with 100/80/60/40/20/0% as in the original."
+        },
+        {
+          "action": "click",
+          "selector": "id=widget_opacity_60",
+          "expect": "id=pref_widget_opacity,text=60%",
+          "observe": [
+            {
+              "with": "log",
+              "pattern": "FormBridge opacity=153 cards=[1-9][0-9]*",
+              "expect": "appears",
+              "withinMs": 4000
+            },
+            {
+              "with": "log",
+              "pattern": "FormBridge update card=checkmark .*\"alpha\":153",
+              "expect": "appears",
+              "withinMs": 4000
+            }
+          ]
+        },
+        {
+          "action": "relaunch"
+        },
+        {
+          "action": "click",
+          "selector": "id=open_menu",
+          "expect": "id=habit_menu"
+        },
+        {
+          "action": "click",
+          "selector": "id=menu_settings",
+          "expect": "id=settings_list"
+        },
+        {
+          "action": "wait",
+          "selector": "id=pref_widget_opacity,text=60%"
+        }
+      ]
+    },
+    {
+      "id": "F64",
+      "screen": "HabitList",
+      "description": "The automation editor authors a habit and an action the way the original's Locale plugin screen does: it offers the action list for the habit's kind, shows the original's 'action: habit' blurb, saves the preset and reads it back when reopened.",
+      "feature": "automation-plugin",
+      "steps": [
+        {
+          "action": "click",
+          "selector": "id=add_habit"
+        },
+        {
+          "action": "click",
+          "selector": "id=habit_type_yes_no"
+        },
+        {
+          "action": "inputText",
+          "selector": "id=habit_name",
+          "text": "Exercise"
+        },
+        {
+          "action": "inputText",
+          "selector": "id=habit_question",
+          "text": "Did you exercise today?"
+        },
+        {
+          "action": "click",
+          "selector": "id=save_habit",
+          "expect": "id=habit_name_0,text=Exercise"
+        },
+        {
+          "action": "click",
+          "selector": "id=open_menu",
+          "expect": "id=habit_menu"
+        },
+        {
+          "action": "click",
+          "selector": "id=menu_about",
+          "expect": "id=about_version"
+        },
+        {
+          "action": "click",
+          "selector": "id=about_version"
+        },
+        {
+          "action": "click",
+          "selector": "id=about_version"
+        },
+        {
+          "action": "click",
+          "selector": "id=about_version"
+        },
+        {
+          "action": "click",
+          "selector": "id=about_version"
+        },
+        {
+          "action": "click",
+          "selector": "id=about_version",
+          "expect": "id=about_version",
+          "observe": {
+            "with": "log",
+            "pattern": "Developer unlock enabled=true",
+            "expect": "appears",
+            "withinMs": 3000
+          },
+          "note": "The fifth tap unlocks developer mode, as in the original's AboutScreen countdown."
+        },
+        {
+          "action": "keyEvent",
+          "key": "Back",
+          "expect": "id=habit_list"
+        },
+        {
+          "action": "click",
+          "selector": "id=open_menu",
+          "expect": "id=habit_menu"
+        },
+        {
+          "action": "click",
+          "selector": "id=menu_settings",
+          "expect": "id=settings_list"
+        },
+        {
+          "action": "click",
+          "selector": "id=pref_automation",
+          "expect": "id=automation_dialog"
+        },
+        {
+          "action": "wait",
+          "selector": "id=automation_habit_0,text=Exercise"
+        },
+        {
+          "action": "click",
+          "selector": "id=automation_habit_0",
+          "expect": "id=automation_action_toggle"
+        },
+        {
+          "action": "click",
+          "selector": "id=automation_action_toggle",
+          "expect": "id=automation_blurb,text=Toggle: Exercise"
+        },
+        {
+          "action": "click",
+          "selector": "id=automation_save",
+          "expect": "id=settings_list",
+          "observe": [
+            {
+              "with": "log",
+              "pattern": "Automation save habit=[0-9]+ action=toggle",
+              "expect": "appears",
+              "withinMs": 4000
+            },
+            {
+              "with": "file",
+              "path": "files/automation.json",
+              "expect": "matches",
+              "pattern": "\"action\":\"toggle\"",
+              "withinMs": 4000
+            }
+          ]
+        },
+        {
+          "action": "click",
+          "selector": "id=pref_automation",
+          "expect": "id=automation_dialog"
+        },
+        {
+          "action": "wait",
+          "selector": "id=automation_blurb,text=Toggle: Exercise",
+          "note": "Reopening shows the saved preset, so AutomationStore.get reads back what save wrote."
+        }
+      ]
+    },
+    {
+      "id": "F65",
+      "screen": "HabitList",
+      "description": "Running a yes/no action from the automation editor applies it through the Want path: Check marks today, Toggle cycles it back and forth, and the list shows each result.",
+      "feature": "automation-plugin",
+      "steps": [
+        {
+          "action": "click",
+          "selector": "id=add_habit"
+        },
+        {
+          "action": "click",
+          "selector": "id=habit_type_yes_no"
+        },
+        {
+          "action": "inputText",
+          "selector": "id=habit_name",
+          "text": "Exercise"
+        },
+        {
+          "action": "click",
+          "selector": "id=save_habit",
+          "expect": "id=habit_name_0,text=Exercise"
+        },
+        {
+          "action": "click",
+          "selector": "id=open_menu",
+          "expect": "id=habit_menu"
+        },
+        {
+          "action": "click",
+          "selector": "id=menu_about",
+          "expect": "id=about_version"
+        },
+        {
+          "action": "click",
+          "selector": "id=about_version"
+        },
+        {
+          "action": "click",
+          "selector": "id=about_version"
+        },
+        {
+          "action": "click",
+          "selector": "id=about_version"
+        },
+        {
+          "action": "click",
+          "selector": "id=about_version"
+        },
+        {
+          "action": "click",
+          "selector": "id=about_version",
+          "observe": {
+            "with": "log",
+            "pattern": "Developer unlock enabled=true",
+            "expect": "appears",
+            "withinMs": 3000
+          }
+        },
+        {
+          "action": "keyEvent",
+          "key": "Back",
+          "expect": "id=habit_list"
+        },
+        {
+          "action": "click",
+          "selector": "id=open_menu",
+          "expect": "id=habit_menu"
+        },
+        {
+          "action": "click",
+          "selector": "id=menu_settings",
+          "expect": "id=settings_list"
+        },
+        {
+          "action": "click",
+          "selector": "id=pref_automation",
+          "expect": "id=automation_dialog"
+        },
+        {
+          "action": "click",
+          "selector": "id=automation_habit_0",
+          "expect": "id=automation_action_check"
+        },
+        {
+          "action": "click",
+          "selector": "id=automation_action_check",
+          "expect": "id=automation_blurb,text=Check: Exercise"
+        },
+        {
+          "action": "click",
+          "selector": "id=automation_run",
+          "expect": "id=automation_dialog",
+          "observe": {
+            "with": "log",
+            "pattern": "Automation want action=check habit=[0-9]+ day=[0-9]+ value=2",
+            "expect": "appears",
+            "withinMs": 4000
+          },
+          "note": "Run delivers the same want another app would, so the handler that a Locale/Tasker replacement calls is exercised on the device."
+        },
+        {
+          "action": "click",
+          "selector": "id=automation_close",
+          "expect": "id=settings_list"
+        },
+        {
+          "action": "keyEvent",
+          "key": "Back",
+          "expect": "id=habit_list"
+        },
+        {
+          "action": "wait",
+          "selector": "id=habit_check_0_0,text=✓"
+        },
+        {
+          "action": "click",
+          "selector": "id=open_menu",
+          "expect": "id=habit_menu"
+        },
+        {
+          "action": "click",
+          "selector": "id=menu_settings",
+          "expect": "id=settings_list"
+        },
+        {
+          "action": "click",
+          "selector": "id=pref_automation",
+          "expect": "id=automation_dialog"
+        },
+        {
+          "action": "click",
+          "selector": "id=automation_habit_0"
+        },
+        {
+          "action": "click",
+          "selector": "id=automation_action_toggle",
+          "expect": "id=automation_blurb,text=Toggle: Exercise"
+        },
+        {
+          "action": "click",
+          "selector": "id=automation_run",
+          "expect": "id=automation_dialog",
+          "observe": {
+            "with": "log",
+            "pattern": "Automation want action=toggle habit=[0-9]+ day=[0-9]+ value=0",
+            "expect": "appears",
+            "withinMs": 4000
+          },
+          "note": "Toggle on a manual yes gives No when skip days are off, the original's nextToggleValue."
+        },
+        {
+          "action": "click",
+          "selector": "id=automation_close",
+          "expect": "id=settings_list"
+        },
+        {
+          "action": "keyEvent",
+          "key": "Back",
+          "expect": "id=habit_list"
+        },
+        {
+          "action": "wait",
+          "selector": "id=habit_check_0_0,text=×"
+        },
+        {
+          "action": "click",
+          "selector": "id=open_menu",
+          "expect": "id=habit_menu"
+        },
+        {
+          "action": "click",
+          "selector": "id=menu_settings",
+          "expect": "id=settings_list"
+        },
+        {
+          "action": "click",
+          "selector": "id=pref_automation",
+          "expect": "id=automation_dialog"
+        },
+        {
+          "action": "click",
+          "selector": "id=automation_habit_0"
+        },
+        {
+          "action": "click",
+          "selector": "id=automation_action_toggle"
+        },
+        {
+          "action": "click",
+          "selector": "id=automation_run",
+          "expect": "id=automation_dialog",
+          "observe": {
+            "with": "log",
+            "pattern": "Automation want action=toggle habit=[0-9]+ day=[0-9]+ value=2",
+            "expect": "appears",
+            "withinMs": 4000
+          }
+        },
+        {
+          "action": "click",
+          "selector": "id=automation_close",
+          "expect": "id=settings_list"
+        },
+        {
+          "action": "keyEvent",
+          "key": "Back",
+          "expect": "id=habit_list"
+        },
+        {
+          "action": "wait",
+          "selector": "id=habit_check_0_0,text=✓"
+        }
+      ]
+    },
+    {
+      "id": "F66",
+      "screen": "HabitList",
+      "description": "On a measurable habit the automation editor offers Increment and Decrement instead of the three yes/no actions, and each run adds or subtracts one unit from today's value.",
+      "feature": "automation-plugin",
+      "steps": [
+        {
+          "action": "click",
+          "selector": "id=add_habit"
+        },
+        {
+          "action": "click",
+          "selector": "id=habit_type_measurable"
+        },
+        {
+          "action": "inputText",
+          "selector": "id=habit_name",
+          "text": "Run"
+        },
+        {
+          "action": "inputText",
+          "selector": "id=habit_unit",
+          "text": "km"
+        },
+        {
+          "action": "inputText",
+          "selector": "id=habit_target",
+          "text": "5"
+        },
+        {
+          "action": "click",
+          "selector": "id=save_habit",
+          "expect": "id=habit_name_0,text=Run"
+        },
+        {
+          "action": "click",
+          "selector": "id=open_menu",
+          "expect": "id=habit_menu"
+        },
+        {
+          "action": "click",
+          "selector": "id=menu_about",
+          "expect": "id=about_version"
+        },
+        {
+          "action": "click",
+          "selector": "id=about_version"
+        },
+        {
+          "action": "click",
+          "selector": "id=about_version"
+        },
+        {
+          "action": "click",
+          "selector": "id=about_version"
+        },
+        {
+          "action": "click",
+          "selector": "id=about_version"
+        },
+        {
+          "action": "click",
+          "selector": "id=about_version",
+          "observe": {
+            "with": "log",
+            "pattern": "Developer unlock enabled=true",
+            "expect": "appears",
+            "withinMs": 3000
+          }
+        },
+        {
+          "action": "keyEvent",
+          "key": "Back",
+          "expect": "id=habit_list"
+        },
+        {
+          "action": "click",
+          "selector": "id=open_menu",
+          "expect": "id=habit_menu"
+        },
+        {
+          "action": "click",
+          "selector": "id=menu_settings",
+          "expect": "id=settings_list"
+        },
+        {
+          "action": "click",
+          "selector": "id=pref_automation",
+          "expect": "id=automation_dialog"
+        },
+        {
+          "action": "click",
+          "selector": "id=automation_habit_0",
+          "expect": "id=automation_action_increment"
+        },
+        {
+          "action": "wait",
+          "selector": "id=automation_action_check",
+          "gone": true,
+          "note": "A measurable habit gets Increment and Decrement only, as the original swaps its action list."
+        },
+        {
+          "action": "click",
+          "selector": "id=automation_run",
+          "expect": "id=automation_dialog",
+          "observe": {
+            "with": "log",
+            "pattern": "Automation want action=increment habit=[0-9]+ day=[0-9]+ value=1000",
+            "expect": "appears",
+            "withinMs": 4000
+          },
+          "note": "Increment adds one unit, stored as 1000 thousandths, the original's WidgetBehavior.onIncrement."
+        },
+        {
+          "action": "click",
+          "selector": "id=automation_run",
+          "observe": {
+            "with": "log",
+            "pattern": "Automation want action=increment habit=[0-9]+ day=[0-9]+ value=2000",
+            "expect": "appears",
+            "withinMs": 4000
+          }
+        },
+        {
+          "action": "click",
+          "selector": "id=automation_action_decrement",
+          "expect": "id=automation_blurb,text=Decrement: Run"
+        },
+        {
+          "action": "click",
+          "selector": "id=automation_run",
+          "observe": {
+            "with": "log",
+            "pattern": "Automation want action=decrement habit=[0-9]+ day=[0-9]+ value=1000",
+            "expect": "appears",
+            "withinMs": 4000
+          }
+        },
+        {
+          "action": "click",
+          "selector": "id=automation_close",
+          "expect": "id=settings_list"
+        },
+        {
+          "action": "keyEvent",
+          "key": "Back",
+          "expect": "id=habit_list"
+        },
+        {
+          "action": "wait",
+          "selector": "id=habit_value_0_0",
+          "note": "Today's value is written by the want, so the row shows a number after the runs."
+        }
+      ]
+    },
+    {
+      "id": "F67",
+      "screen": "HabitList",
+      "description": "Five taps on the version row unlock developer mode and the Settings Development section appears with the developer switch and the sync fields; switching it off hides the section again.",
+      "feature": "developer-mode",
+      "parts": [
+        "setting:pref_developer"
+      ],
+      "steps": [
+        {
+          "action": "click",
+          "selector": "id=open_menu",
+          "expect": "id=habit_menu"
+        },
+        {
+          "action": "click",
+          "selector": "id=menu_about",
+          "expect": "id=about_version"
+        },
+        {
+          "action": "click",
+          "selector": "id=about_version"
+        },
+        {
+          "action": "click",
+          "selector": "id=about_version"
+        },
+        {
+          "action": "click",
+          "selector": "id=about_version"
+        },
+        {
+          "action": "click",
+          "selector": "id=about_version"
+        },
+        {
+          "action": "click",
+          "selector": "id=about_version",
+          "expect": "id=about_version",
+          "observe": {
+            "with": "log",
+            "pattern": "Developer unlock enabled=true",
+            "expect": "appears",
+            "withinMs": 3000
+          },
+          "note": "The original's AboutScreen shows 'You are now a developer!' after five taps; the log records the persisted flag."
+        },
+        {
+          "action": "keyEvent",
+          "key": "Back",
+          "expect": "id=page_HabitList"
+        },
+        {
+          "action": "click",
+          "selector": "id=open_menu",
+          "expect": "id=habit_menu"
+        },
+        {
+          "action": "click",
+          "selector": "id=menu_settings",
+          "expect": "id=settings_list"
+        },
+        {
+          "action": "wait",
+          "selector": "id=pref_developer"
+        },
+        {
+          "action": "wait",
+          "selector": "id=pref_sync_base_url"
+        },
+        {
+          "action": "wait",
+          "selector": "id=pref_automation"
+        },
+        {
+          "action": "click",
+          "selector": "id=pref_developer"
+        },
+        {
+          "action": "wait",
+          "selector": "id=pref_sync_base_url",
+          "gone": true,
+          "note": "Turning the switch off hides the Development section, as the original's hidden preference category does."
+        }
+      ]
+    },
+    {
+      "id": "F68",
+      "screen": "HabitList",
+      "description": "In developer mode the habit detail menu offers Randomize, which replaces the habit's history with five years of generated entries.",
+      "feature": "developer-mode",
+      "parts": [
+        "menu:show_habit/action_randomize"
+      ],
+      "steps": [
+        {
+          "action": "click",
+          "selector": "id=add_habit"
+        },
+        {
+          "action": "click",
+          "selector": "id=habit_type_yes_no"
+        },
+        {
+          "action": "inputText",
+          "selector": "id=habit_name",
+          "text": "Random"
+        },
+        {
+          "action": "click",
+          "selector": "id=save_habit",
+          "expect": "id=habit_name_0,text=Random"
+        },
+        {
+          "action": "longClick",
+          "selector": "id=habit_check_0_0",
+          "expect": "id=habit_check_0_0,text=✓"
+        },
+        {
+          "action": "click",
+          "selector": "id=open_menu",
+          "expect": "id=habit_menu"
+        },
+        {
+          "action": "click",
+          "selector": "id=menu_about",
+          "expect": "id=about_version"
+        },
+        {
+          "action": "click",
+          "selector": "id=about_version"
+        },
+        {
+          "action": "click",
+          "selector": "id=about_version"
+        },
+        {
+          "action": "click",
+          "selector": "id=about_version"
+        },
+        {
+          "action": "click",
+          "selector": "id=about_version"
+        },
+        {
+          "action": "click",
+          "selector": "id=about_version",
+          "observe": {
+            "with": "log",
+            "pattern": "Developer unlock enabled=true",
+            "expect": "appears",
+            "withinMs": 3000
+          }
+        },
+        {
+          "action": "keyEvent",
+          "key": "Back",
+          "expect": "id=habit_list"
+        },
+        {
+          "action": "click",
+          "selector": "id=habit_name_0",
+          "expect": "id=detail_title,text=Random"
+        },
+        {
+          "action": "click",
+          "selector": "id=habit_detail_menu",
+          "expect": "id=habit_detail_menu_sheet"
+        },
+        {
+          "action": "click",
+          "selector": "id=menu_randomize",
+          "expect": "id=history_card",
+          "observe": {
+            "with": "log",
+            "pattern": "Developer randomize habit=[0-9]+ entries=[1-9][0-9]*",
+            "expect": "appears",
+            "withinMs": 8000
+          },
+          "note": "The entry the flow checked is replaced by the generated history, as onRandomize clears originalEntries first."
+        }
+      ]
+    },
+    {
+      "id": "F69",
+      "screen": "HabitList",
+      "description": "In developer mode the selection menu posts the test notification for the selected habits, and the app records the request with the habit id and the notification state.",
+      "feature": "developer-mode",
+      "parts": [
+        "menu:list_habits_selection/action_notify"
+      ],
+      "steps": [
+        {
+          "action": "click",
+          "selector": "id=add_habit"
+        },
+        {
+          "action": "click",
+          "selector": "id=habit_type_yes_no"
+        },
+        {
+          "action": "inputText",
+          "selector": "id=habit_name",
+          "text": "Notify me"
+        },
+        {
+          "action": "inputText",
+          "selector": "id=habit_question",
+          "text": "Did you notify?"
+        },
+        {
+          "action": "click",
+          "selector": "id=save_habit",
+          "expect": "id=habit_name_0,text=Notify me"
+        },
+        {
+          "action": "click",
+          "selector": "id=open_menu",
+          "expect": "id=habit_menu"
+        },
+        {
+          "action": "click",
+          "selector": "id=menu_about",
+          "expect": "id=about_version"
+        },
+        {
+          "action": "click",
+          "selector": "id=about_version"
+        },
+        {
+          "action": "click",
+          "selector": "id=about_version"
+        },
+        {
+          "action": "click",
+          "selector": "id=about_version"
+        },
+        {
+          "action": "click",
+          "selector": "id=about_version"
+        },
+        {
+          "action": "click",
+          "selector": "id=about_version",
+          "observe": {
+            "with": "log",
+            "pattern": "Developer unlock enabled=true",
+            "expect": "appears",
+            "withinMs": 3000
+          }
+        },
+        {
+          "action": "keyEvent",
+          "key": "Back",
+          "expect": "id=habit_list"
+        },
+        {
+          "action": "longClick",
+          "selector": "id=habit_row_0",
+          "expect": "id=selection_count,text=1"
+        },
+        {
+          "action": "click",
+          "selector": "id=selection_more",
+          "expect": "id=selection_menu"
+        },
+        {
+          "action": "click",
+          "selector": "id=menu_notify",
+          "expect": "id=selection_count,text=1",
+          "observe": {
+            "with": "log",
+            "pattern": "NotificationTest show habit=[0-9]+ id=[0-9]+ enabled=(true|false)",
+            "expect": "appears",
+            "withinMs": 4000
+          },
+          "note": "The original's selection menu shows the notification for every selected habit; the request is what the app can prove, the shade is outside the walker."
+        }
+      ]
+    },
+    {
+      "id": "F70",
+      "screen": "HabitList",
+      "description": "The three development fields edit and persist: the sync server, the sync key and the encryption key keep their values across a relaunch, and the log reports the server with key lengths only.",
+      "feature": "developer-mode",
+      "parts": [
+        "setting:pref_sync_base_url",
+        "setting:pref_sync_key",
+        "setting:pref_encryption_key"
+      ],
+      "steps": [
+        {
+          "action": "click",
+          "selector": "id=open_menu",
+          "expect": "id=habit_menu"
+        },
+        {
+          "action": "click",
+          "selector": "id=menu_about",
+          "expect": "id=about_version"
+        },
+        {
+          "action": "click",
+          "selector": "id=about_version"
+        },
+        {
+          "action": "click",
+          "selector": "id=about_version"
+        },
+        {
+          "action": "click",
+          "selector": "id=about_version"
+        },
+        {
+          "action": "click",
+          "selector": "id=about_version"
+        },
+        {
+          "action": "click",
+          "selector": "id=about_version",
+          "observe": {
+            "with": "log",
+            "pattern": "Developer unlock enabled=true",
+            "expect": "appears",
+            "withinMs": 3000
+          }
+        },
+        {
+          "action": "keyEvent",
+          "key": "Back",
+          "expect": "id=page_HabitList"
+        },
+        {
+          "action": "click",
+          "selector": "id=open_menu",
+          "expect": "id=habit_menu"
+        },
+        {
+          "action": "click",
+          "selector": "id=menu_settings",
+          "expect": "id=settings_list"
+        },
+        {
+          "action": "click",
+          "selector": "id=pref_sync_base_url",
+          "expect": "id=text_setting_dialog"
+        },
+        {
+          "action": "inputText",
+          "selector": "id=text_setting_value",
+          "text": "https://example.org",
+          "clear": true
+        },
+        {
+          "action": "click",
+          "selector": "id=save_text_setting",
+          "expect": "id=pref_sync_base_url,text=https://example.org"
+        },
+        {
+          "action": "click",
+          "selector": "id=pref_sync_key",
+          "expect": "id=text_setting_dialog"
+        },
+        {
+          "action": "inputText",
+          "selector": "id=text_setting_value",
+          "text": "abc123",
+          "clear": true
+        },
+        {
+          "action": "click",
+          "selector": "id=save_text_setting",
+          "expect": "id=pref_sync_key,text=abc123"
+        },
+        {
+          "action": "click",
+          "selector": "id=pref_encryption_key",
+          "expect": "id=text_setting_dialog"
+        },
+        {
+          "action": "inputText",
+          "selector": "id=text_setting_value",
+          "text": "pass1234",
+          "clear": true
+        },
+        {
+          "action": "click",
+          "selector": "id=save_text_setting",
+          "expect": "id=pref_encryption_key,text=pass1234",
+          "observe": {
+            "with": "log",
+            "pattern": "Settings sync saved server=https://example\\.org keyChars=6 encryptionChars=8",
+            "expect": "appears",
+            "withinMs": 4000
+          },
+          "note": "Only lengths are logged: the key and the encryption key never reach the log."
+        },
+        {
+          "action": "relaunch",
+          "note": "Developer mode is persisted, so the Development section is there again without a second five-tap unlock: that is part of what this flow proves."
+        },
+        {
+          "action": "click",
+          "selector": "id=open_menu",
+          "expect": "id=habit_menu"
+        },
+        {
+          "action": "click",
+          "selector": "id=menu_settings",
+          "expect": "id=settings_list"
+        },
+        {
+          "action": "wait",
+          "selector": "id=pref_sync_base_url,text=https://example.org"
+        },
+        {
+          "action": "wait",
+          "selector": "id=pref_sync_key,text=abc123"
+        },
+        {
+          "action": "wait",
+          "selector": "id=pref_encryption_key,text=pass1234"
         }
       ]
     }

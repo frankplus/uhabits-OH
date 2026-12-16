@@ -8,6 +8,9 @@ import { KeyboardAvoidMode, window } from '@kit.ArkUI';
 import { HabitStore } from '../model/HabitStore';
 import { SettingsStore } from '../model/SettingsStore';
 import { ReminderStore } from '../model/ReminderStore';
+import { FormStore } from '../model/FormStore';
+import { AutomationStore } from '../model/AutomationStore';
+import { DeveloperStore } from '../model/DeveloperStore';
 
 const DOMAIN = 0x0000;
 const TAG = 'EntryAbility';
@@ -51,6 +54,38 @@ export default class EntryAbility extends UIAbility {
   private systemDark: boolean = false;
   private mainWindow: window.Window | undefined = undefined;
 
+  // Another app (or a home-screen card tap) starts the app with loop_action/habit_id: buffer it until the stores open.
+  private static readonly LOOP_ACTION = 'factory_loop_action';
+
+  private bufferAutomationWant(want: Want): void {
+    const action = want.parameters?.['loop_action'];
+    if (typeof action !== 'string' || action.length === 0) {
+      return;
+    }
+    try {
+      AppStorage.setOrCreate<string>(EntryAbility.LOOP_ACTION, JSON.stringify(want.parameters));
+    } catch (err) {
+      hilog.error(DOMAIN, TAG, 'buffering the automation want failed: %{public}s', JSON.stringify(err));
+    }
+  }
+
+  // Apply the buffered want through the same handler an in-app run uses; open_habit leaves the habit id for the host.
+  private async applyBufferedAutomation(): Promise<void> {
+    const buffered = AppStorage.get<string>(EntryAbility.LOOP_ACTION) ?? '';
+    if (buffered.length === 0) {
+      return;
+    }
+    AppStorage.setOrCreate<string>(EntryAbility.LOOP_ACTION, '');
+    try {
+      const id = await AutomationStore.getInstance().applyWant(buffered);
+      if (id > 0 && buffered.indexOf('open_habit') >= 0) {
+        AppStorage.setOrCreate<number>('factory_open_habit', id);
+      }
+    } catch (err) {
+      hilog.error(DOMAIN, TAG, 'applyWant failed: %{public}s', JSON.stringify(err));
+    }
+  }
+
   // The data layer opens before the first page shows. A store that fails to open is logged; the pages still load.
   private async openStores(): Promise<void> {
     try {
@@ -68,6 +103,21 @@ export default class EntryAbility extends UIAbility {
     } catch (err) {
       hilog.error(DOMAIN, TAG, 'ReminderStore.init failed: %{public}s', JSON.stringify(err));
     }
+    try {
+      await FormStore.getInstance().init(this.context);
+    } catch (err) {
+      hilog.error(DOMAIN, TAG, 'FormStore.init failed: %{public}s', JSON.stringify(err));
+    }
+    try {
+      await AutomationStore.getInstance().init(this.context);
+    } catch (err) {
+      hilog.error(DOMAIN, TAG, 'AutomationStore.init failed: %{public}s', JSON.stringify(err));
+    }
+    try {
+      await DeveloperStore.getInstance().init(this.context);
+    } catch (err) {
+      hilog.error(DOMAIN, TAG, 'DeveloperStore.init failed: %{public}s', JSON.stringify(err));
+    }
   }
 
   onCreate(want: Want, launchParam: AbilityConstant.LaunchParam): void {
@@ -76,12 +126,15 @@ export default class EntryAbility extends UIAbility {
     // A launch may name the screen to open ('factory_start_on'); the navigation host reads it once.
     const startOn = want.parameters?.['factory_start_on'];
     AppStorage.setOrCreate<string>('factory_start_on', typeof startOn === 'string' ? startOn : '');
+    this.bufferAutomationWant(want);
   }
 
   onNewWant(want: Want, launchParam: AbilityConstant.LaunchParam): void {
     if (want.parameters?.['factory_color_mode'] !== undefined) {
       this.applyColorMode(want);
     }
+    this.bufferAutomationWant(want);
+    this.applyBufferedAutomation();
   }
 
   onWindowStageCreate(windowStage: window.WindowStage): void {
@@ -91,7 +144,14 @@ export default class EntryAbility extends UIAbility {
     } catch (err) {
       hilog.error(DOMAIN, TAG, 'getMainWindowSync failed: %{public}s', JSON.stringify(err));
     }
-    this.openStores().then(() => {
+    this.openStores().then(async () => {
+      // Repaint the bound home-screen cards once on start, then apply any automation want the launch carried.
+      try {
+        await FormStore.getInstance().updateAll();
+      } catch (err) {
+        hilog.error(DOMAIN, TAG, 'FormStore.updateAll failed: %{public}s', JSON.stringify(err));
+      }
+      await this.applyBufferedAutomation();
       windowStage.loadContent('pages/Index', (err) => {
         if (err.code) {
           hilog.error(DOMAIN, TAG, 'loadContent failed: %{public}s', JSON.stringify(err));

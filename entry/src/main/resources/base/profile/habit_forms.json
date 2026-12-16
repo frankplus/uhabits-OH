@@ -1,0 +1,130 @@
+{
+  "forms": [
+    {
+      "name": "checkmark",
+      "displayName": "$string:form_checkmark_name",
+      "description": "$string:form_checkmark_desc",
+      "src": "./ets/widgets/cards/CheckmarkCard.ets",
+      "uiSyntax": "arkts",
+      "isDynamic": true,
+      "colorMode": "auto",
+      "transparencyEnabled": false,
+      "formConfigAbility": "ability://org.isoron.uhabits.EntryAbility",
+      "formVisibleNotify": true,
+      "isDefault": true,
+      "updateEnabled": true,
+      "scheduledUpdateTime": "00:05",
+      "defaultDimension": "2*2",
+      "supportDimensions": [
+        "1*1",
+        "2*2",
+        "4*4"
+      ],
+      "renderingMode": "fullColor"
+    },
+    {
+      "name": "score",
+      "displayName": "$string:form_score_name",
+      "description": "$string:form_score_desc",
+      "src": "./ets/widgets/cards/ScoreCard.ets",
+      "uiSyntax": "arkts",
+      "isDynamic": true,
+      "colorMode": "auto",
+      "transparencyEnabled": false,
+      "formConfigAbility": "ability://org.isoron.uhabits.EntryAbility",
+      "formVisibleNotify": true,
+      "isDefault": false,
+      "updateEnabled": true,
+      "scheduledUpdateTime": "00:05",
+      "defaultDimension": "2*2",
+      "supportDimensions": [
+        "2*2",
+        "4*4"
+      ],
+      "renderingMode": "fullColor"
+    },
+    {
+      "name": "streaks",
+      "displayName": "$string:form_streaks_name",
+      "description": "$string:form_streaks_desc",
+      "src": "./ets/widgets/cards/StreakCard.ets",
+      "uiSyntax": "arkts",
+      "isDynamic": true,
+      "colorMode": "auto",
+      "transparencyEnabled": false,
+      "formConfigAbility": "ability://org.isoron.uhabits.EntryAbility",
+      "formVisibleNotify": true,
+      "isDefault": false,
+      "updateEnabled": true,
+      "scheduledUpdateTime": "00:05",
+      "defaultDimension": "2*2",
+      "supportDimensions": [
+        "2*2"
+      ],
+      "renderingMode": "fullColor"
+    },
+    {
+      "name": "history",
+      "displayName": "$string:form_history_name",
+      "description": "$string:form_history_desc",
+      "src": "./ets/widgets/cards/HistoryCard.ets",
+      "uiSyntax": "arkts",
+      "isDynamic": true,
+      "colorMode": "auto",
+      "transparencyEnabled": false,
+      "formConfigAbility": "ability://org.isoron.uhabits.EntryAbility",
+      "formVisibleNotify": true,
+      "isDefault": false,
+      "updateEnabled": true,
+      "scheduledUpdateTime": "00:05",
+      "defaultDimension": "2*4",
+      "supportDimensions": [
+        "2*4",
+        "4*4"
+      ],
+      "renderingMode": "fullColor"
+    },
+    {
+      "name": "frequency",
+      "displayName": "$string:form_frequency_name",
+      "description": "$string:form_frequency_desc",
+      "src": "./ets/widgets/cards/FrequencyCard.ets",
+      "uiSyntax": "arkts",
+      "isDynamic": true,
+      "colorMode": "auto",
+      "transparencyEnabled": false,
+      "formConfigAbility": "ability://org.isoron.uhabits.EntryAbility",
+      "formVisibleNotify": true,
+      "isDefault": false,
+      "updateEnabled": true,
+      "scheduledUpdateTime": "00:05",
+      "defaultDimension": "2*2",
+      "supportDimensions": [
+        "2*2",
+        "4*4"
+      ],
+      "renderingMode": "fullColor"
+    },
+    {
+      "name": "target",
+      "displayName": "$string:form_target_name",
+      "description": "$string:form_target_desc",
+      "src": "./ets/widgets/cards/TargetCard.ets",
+      "uiSyntax": "arkts",
+      "isDynamic": true,
+      "colorMode": "auto",
+      "transparencyEnabled": false,
+      "formConfigAbility": "ability://org.isoron.uhabits.EntryAbility",
+      "formVisibleNotify": true,
+      "isDefault": false,
+      "updateEnabled": true,
+      "scheduledUpdateTime": "00:05",
+      "defaultDimension": "2*2",
+      "supportDimensions": [
+        "2*2",
+        "2*4"
+      ],
+      "renderingMode": "fullColor"
+    }
+  ]
+}

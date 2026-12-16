@@ -1,7 +1,8 @@
 // Parts of the Settings screen: the section headings (the kit's SectionHeader carries no id, and the spec names
-// these), the first-weekday picker that fills its dialog, and the reminder notification controls.
-import { AppColors, Space, Type } from '../../theme/Theme';
-import { ChoiceRow, ListRow, ToggleRow } from '../../kit/Kit';
+// these), the first-weekday picker that fills its dialog, the reminder notification controls and the value row the
+// Development fields are shown in.
+import { AppColors, Size, Space, Type } from '../../theme/Theme';
+import { ChoiceRow, Icons, ListRow, ToggleRow } from '../../kit/Kit';
 
 /**
  * The heading above a group of settings rows. The kit's SectionHeader takes only a title and no id; the spec names
@@ -104,6 +105,8 @@ export struct NotificationPanel {
         .constraintSize({ minHeight: Space.xl })
       ListRow({
         title: $r('app.string.notification_allow_title'),
+        subtitle: $r('app.string.notification_allow_hint'),
+        chevron: true,
         eid: 'notification_allow',
         onTap: () => { this.onAllow(); }
       })
@@ -123,5 +126,49 @@ export struct NotificationPanel {
     }
     .width('100%')
     .alignItems(HorizontalAlign.Start)
+  }
+}
+
+/**
+ * A settings row whose value is the stored text and whose own Text carries the spec's id, so a flow that matches that
+ * id and reads its text finds both on the same node; a tap anywhere on the row opens the editor. The value Text is
+ * drawn even when the stored value is empty (the kit's ListRow leaves an empty value out, and the row would then have
+ * no node to tap), kept at a real height so the device's layout keeps it.
+ */
+@ComponentV2
+export struct SettingsValueRow {
+  @Param title: ResourceStr = '';
+  @Param value: string = '';
+  @Param rowId: string = '';
+  @Param valueId: string = '';
+  @Event onTap: () => void = () => {
+  };
+
+  build() {
+    Row({ space: Space.s }) {
+      Text(this.title)
+        .fontSize(Type.body)
+        .fontColor(AppColors.textPrimary)
+        .maxLines(1)
+        .textOverflow({ overflow: TextOverflow.Ellipsis })
+      Text(this.value)
+        .id(this.valueId)
+        .fontSize(Type.secondary)
+        .fontColor(AppColors.textSecondary)
+        .maxLines(2)
+        .textOverflow({ overflow: TextOverflow.Ellipsis })
+        .layoutWeight(1)
+        .textAlign(TextAlign.End)
+        .constraintSize({ minHeight: Space.xxl })
+        .onClick(() => { this.onTap(); })
+      SymbolGlyph(Icons.chevronRight)
+        .fontSize(Size.icon - 4)
+        .fontColor([AppColors.iconSecondary])
+    }
+    .id(this.rowId)
+    .width('100%')
+    .constraintSize({ minHeight: Size.row })
+    .padding({ left: Space.l, right: Space.l, top: Space.s, bottom: Space.s })
+    .onClick(() => { this.onTap(); })
   }
 }

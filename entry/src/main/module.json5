@@ -28,11 +28,33 @@
             "actions": [
               "ohos.want.action.home"
             ]
+          },
+          {
+            "actions": [
+              "org.isoron.uhabits.action.HABIT"
+            ],
+            "uris": [
+              {
+                "scheme": "loop",
+                "host": "habit"
+              }
+            ]
           }
         ]
       }
     ],
     "extensionAbilities": [
+      {
+        "name": "HabitFormAbility",
+        "srcEntry": "./ets/formability/HabitFormAbility.ets",
+        "type": "form",
+        "metadata": [
+          {
+            "name": "ohos.extension.form",
+            "resource": "$profile:habit_forms"
+          }
+        ]
+      },
       {
         "name": "EntryBackupAbility",
         "srcEntry": "./ets/entrybackupability/EntryBackupAbility.ets",

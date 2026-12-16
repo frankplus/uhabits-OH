@@ -10,9 +10,10 @@ import { Settings } from '../model/Settings';
 import { SettingsStore } from '../model/SettingsStore';
 import { ReminderStore } from '../model/ReminderStore';
 import { Links } from '../common/Links';
+import { DeveloperStore } from '../model/DeveloperStore';
 import { DayHeader, HabitRow } from '../components/habitlist/HabitRow';
 import { HabitListOverlays } from '../components/habitlist/HabitListOverlays';
-import { applyHabitView, listBackground, sortLabelOf } from '../common/HabitView';
+import { applyHabitView, entriesFor, habitById, habitRowKey, listBackground, sortLabelOf } from '../common/HabitView';
 import { computedEntries, entryNotesAt, entryValueAt, nextToggleValue, NO, UNKNOWN, YES_MANUAL } from '../common/HabitMath';
 import { todayWithDelay } from '../common/DateUtils';
 import { formatNumber } from '../common/Palette';
@@ -118,17 +119,6 @@ export struct HabitListPage {
     }
   }
 
-  private entriesFor(habitId: number): Entry[] {
-    return this.entries.filter((entry: Entry) => entry.habitId === habitId);
-  }
-  private activeHabit(): Habit | null {
-    return this.habits.find((habit: Habit) => habit.id === this.activeHabitId) ?? null;
-  }
-  private rowKey(habit: Habit): string {
-    const values = this.entriesFor(habit.id).map((entry: Entry) => `${entry.day}:${entry.value}:${entry.notes}`).join('|');
-    return `${habit.id}_${habit.name}_${habit.color}_${habit.type}_${habit.unit}_${habit.archived}_${this.selected.includes(habit.id)}_${values}`;
-  }
-
   private openHabit(habit: Habit): void {
     if (this.suppressOpen) {
       return;
@@ -136,15 +126,11 @@ export struct HabitListPage {
     this.selected = [];
     this.pathStack.pushPathByName('ShowHabit', `${habit.id}`);
   }
-
   /** A long press on a row: the list selects it, and the tap that follows its release is swallowed. */
   private markLongPress(): void {
     this.suppressOpen = true;
-    setTimeout(() => {
-      this.suppressOpen = false;
-    }, 500);
+    setTimeout(() => { this.suppressOpen = false; }, 500);
   }
-
   private selectHabit(habit: Habit): void {
     if (this.selected.includes(habit.id)) {
       this.selected = this.selected.filter((id: number) => id !== habit.id);
@@ -154,7 +140,7 @@ export struct HabitListPage {
   }
 
   private openBoolean(habit: Habit, day: number): void {
-    const entries = computedEntries(habit, this.entriesFor(habit.id));
+    const entries = computedEntries(habit, entriesFor(this.entries, habit.id));
     this.activeHabitId = habit.id;
     this.activeDay = day;
     this.activeValue = entryValueAt(entries, day);
@@ -165,7 +151,7 @@ export struct HabitListPage {
 
   private async toggleBoolean(habit: Habit, day: number): Promise<void> {
     try {
-      const entries = computedEntries(habit, this.entriesFor(habit.id));
+      const entries = computedEntries(habit, entriesFor(this.entries, habit.id));
       const value = nextToggleValue(entryValueAt(entries, day), this.settings.skipEnabled, this.settings.unknownEnabled);
       await this.store.setEntry(habit.id, day, value, entryNotesAt(entries, day));
       const dayIndex = this.days.indexOf(day);
@@ -181,11 +167,11 @@ export struct HabitListPage {
   }
 
   private openNumber(habit: Habit, day: number): void {
-    const value = entryValueAt(this.entriesFor(habit.id), day);
+    const value = entryValueAt(entriesFor(this.entries, habit.id), day);
     this.activeHabitId = habit.id;
     this.activeDay = day;
     this.activeNumber = formatNumber(value === UNKNOWN ? 0 : value / 1000.0);
-    this.activeNote = entryNotesAt(this.entriesFor(habit.id), day);
+    this.activeNote = entryNotesAt(entriesFor(this.entries, habit.id), day);
     this.errorMessage = '';
     this.numberDialogShown = true;
   }
@@ -286,6 +272,18 @@ export struct HabitListPage {
     }
   }
 
+  /** Developer mode: post the test notification for each selected habit (the shade is outside the walker). */
+  private notifySelected(): void {
+    this.selectionMenuShown = false;
+    const ids = this.selected.slice();
+    for (let i = 0; i < ids.length; i++) {
+      DeveloperStore.getInstance().showTestNotification(ids[i]).catch((err: Error) => {
+        hilog.error(0x0001, TAG, 'showTestNotification failed: %{public}s', JSON.stringify(err));
+        this.errorMessage = $r('app.string.could_not_save');
+      });
+    }
+  }
+
   private async deleteSelected(): Promise<void> {
     try {
       await this.store.deleteHabits(this.selected.slice());
@@ -373,7 +371,7 @@ export struct HabitListPage {
               ListItem() {
                 HabitRow({
                   habit: ri.item,
-                  entries: this.entriesFor(ri.item.id),
+                  entries: entriesFor(this.entries, ri.item.id),
                   days: this.days,
                   index: ri.index,
                   selected: this.selected.includes(ri.item.id),
@@ -391,7 +389,7 @@ export struct HabitListPage {
                   onEditNumber: (day: number) => this.openNumber(ri.item, day)
                 })
               }
-            }).key((habit: Habit) => this.rowKey(habit)).virtualScroll()
+            }).key((habit: Habit) => habitRowKey(habit, this.entries, this.selected)).virtualScroll()
           }
           .width('100%')
           .layoutWeight(1)
@@ -415,6 +413,7 @@ export struct HabitListPage {
         themeDark: this.settings.theme === 'dark',
         hasActive: this.habits.some((habit: Habit) => this.selected.includes(habit.id) && !habit.archived),
         hasArchived: this.habits.some((habit: Habit) => this.selected.includes(habit.id) && habit.archived),
+        developer: this.settings.developer,
         onCloseMenu: () => this.menuShown = false,
         onCloseFilterMenu: () => this.filterMenuShown = false,
         onOpenFilter: () => {
@@ -443,6 +442,7 @@ export struct HabitListPage {
         onCloseSelectionMenu: () => this.selectionMenuShown = false,
         onArchive: () => this.archiveSelected(true),
         onUnarchive: () => this.archiveSelected(false),
+        onNotify: () => this.notifySelected(),
         onOpenDelete: () => {
           this.selectionMenuShown = false;
           this.deleteShown = true;
@@ -464,7 +464,7 @@ export struct HabitListPage {
         },
         checkShown: this.checkDialogShown,
         numberShown: this.numberDialogShown,
-        activeName: this.activeHabit()?.name ?? '',
+        activeName: habitById(this.habits, this.activeHabitId)?.name ?? '',
         entryValue: this.activeValue,
         entryNote: this.activeNote,
         entryNumber: this.activeNumber,

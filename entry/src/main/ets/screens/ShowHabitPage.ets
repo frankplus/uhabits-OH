@@ -9,6 +9,7 @@ import { Habit } from '../model/Habit';
 import { Entry } from '../model/Entry';
 import { HabitStore } from '../model/HabitStore';
 import { SettingsStore } from '../model/SettingsStore';
+import { DeveloperStore } from '../model/DeveloperStore';
 import { computedEntries, entryNotesAt, entryValueAt, NO, UNKNOWN, YES_MANUAL } from '../common/HabitMath';
 import { today } from '../common/DateUtils';
 import { formatNumber } from '../common/Palette';
@@ -66,6 +67,7 @@ export struct ShowHabitPage {
   @Local scoreInterval: number = 1;
   @Local historyInterval: number = 1;
   @Local firstWeekday: number = 0;
+  @Local developer: boolean = false;
   @Local scorePickerShown: boolean = false;
   @Local historyPickerShown: boolean = false;
   @Local menuShown: boolean = false;
@@ -92,6 +94,7 @@ export struct ShowHabitPage {
       const entries = await this.store.listEntries(habit.id);
       const settings = await SettingsStore.getInstance().get();
       this.firstWeekday = settings.firstWeekday;
+      this.developer = settings.developer;
       this.scoreInterval = settings.scoreInterval;
       this.historyInterval = habit.type === 1 ? settings.historyNumInterval : settings.historyBoolInterval;
       this.overview = buildOverview(habit, entries);
@@ -181,6 +184,19 @@ export struct ShowHabitPage {
       await this.store.exportCsv([this.habit.id]);
     } catch (err) {
       hilog.error(0x0001, TAG, 'export failed: %{public}s', JSON.stringify(err));
+      this.errorMessage = $r('app.string.could_not_save');
+    }
+  }
+
+  /** Developer mode: replace this habit's history with five years of generated entries, then reload. */
+  private async randomizeHabit(): Promise<void> {
+    this.menuShown = false;
+    this.errorMessage = '';
+    try {
+      await DeveloperStore.getInstance().randomize(this.habit.id);
+      await this.reload();
+    } catch (err) {
+      hilog.error(0x0001, TAG, 'randomize failed: %{public}s', JSON.stringify(err));
       this.errorMessage = $r('app.string.could_not_save');
     }
   }
@@ -425,8 +441,10 @@ export struct ShowHabitPage {
         ShowHabitOverlays({
           menuShown: this.menuShown,
           deleteShown: this.deleteShown,
+          developer: this.developer,
           onCloseMenu: () => this.menuShown = false,
           onExport: () => { this.exportHabit(); },
+          onRandomize: () => { this.randomizeHabit(); },
           onOpenDelete: () => {
             this.menuShown = false;
             this.deleteShown = true;

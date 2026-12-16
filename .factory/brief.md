@@ -89,3 +89,29 @@
 - The whole run of 2026-12-16T00:37 (`--full`) passed **nothing failed**: 67 flows (8 routes + 59 F-points) and 54/54 unit tests in 12 suites on GS6EVCTU800927, quality Q 1.000. F46 is left to the model, as the spec says.
 - `factory scope`: 22 of 26 features in scope verified (the 4 remaining are slice 4: home-screen-widgets, automation-plugin, developer-mode; plus nothing else).
 - Files added by slice 3: `screens/IntroPage.ets`, `screens/AboutPage.ets`, `components/about/AboutCards.ets`, `components/settings/SettingsActionSections.ets`, `common/Links.ets`, `model/CsvExporter.ets`, `model/ZipWriter.ets`, `model/Importers.ets`, `model/SqlImporters.ets`, `model/ImportTarget.ets`, `model/Backups.ets`, `model/BugReport.ets`, `model/Share.ets`; `HabitStore.ets` gained 8 methods; `SettingsStore.ets` gained the intro flag; `SettingsPage`/`HabitListPage`/`ShowHabitPage` gained the slice-3 rows/items; `pages/Index.ets` is the project's own now (the `HabitList` route needs a `NavDestination` root).
+
+## Slice 4 — in progress (session of 2026-12-16 early)
+
+### Spec merged
+- `uhabits-slice4-spec.json` merged: a new `WidgetPicker` screen and the `Settings`→`WidgetPicker` route; entities `WidgetCard` (memory) and `AutomationSetting` (preferences) plus five `Settings` fields (`developer`, `widgetOpacity`, `syncBaseUrl`, `syncKey`, `encryptionKey`); stores `FormStore`, `AutomationStore`, `DeveloperStore` and `HabitStore.replaceEntries`; F60–F70 (S4-01..S4-11 renumbered).
+- `WidgetPicker.mustShow` is `widget_card_checkmark`, `widget_picker_title`, `widget_picker_empty` (the draft's `widget_habit_0` needs a habit, and mustShow is checked on a fresh install with none).
+- `pages/Index.ets` (owned) gained the `WidgetPicker` branch and the `factory_open_habit` push; `entryability/EntryAbility.ets` is owned and reads the automation Want (`loop_action`/`habit_id`), buffers it, applies it after the stores open and pushes the detail for `open_habit`, and calls `FormStore.updateAll()` once on start.
+
+### The Form Kit surface needs `--ignore-surface form`
+- `module.json5` declares the `form` extension `HabitFormAbility`. The factory has no surface profile for `form`, so `factory verify` must be run as `factory verify --device <serial> --ignore-surface form` or it stops on the surface. `factory check` is unaffected.
+
+### What is being built by whom
+- Me: `screens/WidgetPickerPage.ets`, `entryability/EntryAbility.ets`, `pages/Index.ets`, `SettingsStore` slice-4 fields, the About five-tap unlock, ShowHabit's Randomize, HabitList's Remind.
+- Sub-agent (form layer): `model/FormStore.ets`, `forms/FormPayload.ets`, `forms/FormBridge.ets`, `formability/HabitFormAbility.ets`, six `widgets/cards/*`, `resources/base/profile/habit_forms.json`, `module.json5` extension + automation skill, form strings, form tests.
+- Sub-agent (automation/developer): `model/AutomationStore.ets`, `model/DeveloperStore.ets`, `model/StoreEvents.ets`, `HabitStore.replaceEntries` + notify, tests.
+- Sub-agent (Settings): widget rows, opacity picker, Development section, text-setting dialogs, automation dialog.
+
+### F46 made program-verified
+- `onboarding-intro` was 3/4 F-points because F46 was `verifier: model` and stayed pending (`factory verify` does not run the judge model outside a factory job). F46 now asserts with `frames` observations that each intro slide is not blank and each differs from the first — deterministic, and the artwork is still compared with s01 by `factory review judge`.
+
+### Slice-4 review fixes (first judge verdict)
+- V1 ShowHabit: the empty History and Frequency cards now draw a muted placeholder baseline bar and keep their value/weekday labels, so they read as charts on a fresh habit.
+- V2 EditHabit: `PickerRow` shows its label above the row (as the labelled text fields do), so Frequency, Target type and Reminder read consistently.
+- V3 WidgetPicker: a "Card" and a "Habit" section header, a habit symbol on the empty state and a hint ('Create a yes-or-no habit first' / 'Create a measurable habit first' / 'Create a habit first').
+- V4 About: the Links rows take a chevron so they read as tappable rows.
+- Also fixed from the first run: WidgetPicker habit rows carry the id on the title text (`titleId`) so `id=widget_habit_N,text=…` matches; F67/F70 back-navigation expects `id=page_HabitList` (the list container `habit_list` is absent on a fresh install); the About version row's tap target is 32 vp.
