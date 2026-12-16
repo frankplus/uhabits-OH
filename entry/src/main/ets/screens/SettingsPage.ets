@@ -284,20 +284,9 @@ export struct SettingsPage {
     await this.refreshNotificationState();
   }
 
-  /** The description of the reminder channel, as a plain string for the slot the system keeps. */
-  private slotDescription(): string {
-    try {
-      const context = this.getUIContext().getHostContext() as common.UIAbilityContext;
-      return context.resourceManager.getStringByNameSync('reminder_channel_description');
-    } catch (err) {
-      hilog.error(0x0001, TAG, 'slotDescription failed: %{public}s', JSON.stringify(err));
-      return '';
-    }
-  }
-
   /**
-   * Flip the reminder notification channel: add it (its default level) when on, and set its level to none when off,
-   * so the system stops alerting for it. The request is logged, which is what the flow observes.
+   * Flip the reminder notification channel: add it (its default level) when on. Off is only logged, as a normal app
+   * cannot lower a slot's level; the request is logged either way, which is what the flow observes.
    */
   private async toggleReminderSlot(isOn: boolean): Promise<void> {
     this.reminderSlotOn = isOn;
@@ -306,12 +295,10 @@ export struct SettingsPage {
       if (isOn) {
         await notificationManager.addSlot(REMINDER_SLOT);
       } else {
-        const slot: notificationManager.NotificationSlot = {
-          notificationType: REMINDER_SLOT,
-          desc: this.slotDescription(),
-          notificationLevel: notificationManager.SlotLevel.LEVEL_NONE
-        };
-        await notificationManager.addSlot(slot);
+        // Setting a slot's level (addSlot with a NotificationSlot) is a system API, missing from the public
+        // SDK and refused at the normal APL, so an ordinary app cannot silence the slot itself: the request
+        // is logged above, and the system's notification settings are where the user turns it off.
+        hilog.info(0x0001, TAG, 'NotificationSlot type=REMINDER off: left to the system notification settings');
       }
     } catch (err) {
       hilog.error(0x0001, TAG, 'addSlot failed: %{public}s', JSON.stringify(err));
