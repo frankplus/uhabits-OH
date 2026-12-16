@@ -19,7 +19,6 @@
       "name": "HabitList",
       "title": "Habits",
       "purpose": "The active habits with their score rings and five recent days. Tap a checkmark to open its sheet or press and hold to toggle it, open a habit for its detail, long-press a row to select it for edit, color, reorder, archive or delete, and use the overflow menu to filter and sort the list, toggle the dark theme and open Settings.",
-      "home": true,
       "source": {
         "component": "org.isoron.uhabits.MainActivity",
         "states": [
@@ -84,7 +83,7 @@
     {
       "name": "Settings",
       "title": "Settings",
-      "purpose": "Every preference as native list rows: what a tap on a checkmark means, how the calendar reads, the theme, and the reminder notification controls. Sections: Interface and Reminders only; the database, troubleshooting, links and development sections belong to later slices and their entries are left out.",
+      "purpose": "Every preference as native list rows, hand-built because the platform has no preference-XML renderer: Interface (what a tap on a checkmark means, how the calendar reads, the theme), Reminders (the notification controls), Database (export full backup, export as CSV, import data), Troubleshooting (generate a bug report, repair the database) and Links (Help & FAQ, Rate this app, About). The Development section is slice 4 and is left out.",
       "source": {
         "component": "org.isoron.uhabits.activities.settings.SettingsActivity",
         "states": [
@@ -98,6 +97,45 @@
         "id=pref_skip_enabled",
         "id=pref_unknown_enabled"
       ]
+    },
+    {
+      "name": "Intro",
+      "title": "Welcome",
+      "purpose": "The first start's three-slide introduction: 'Welcome', 'Create some new habits' and 'Track your progress', each with its own original artwork and background, a Skip control on the left and Next (a check on the last slide) on the right. Done or Skip opens the habit list. Once seen, the app opens the habit list directly.",
+      "home": true,
+      "mustShow": [
+        "id=intro_title",
+        "id=intro_description",
+        "id=intro_image",
+        "id=skip",
+        "id=next"
+      ],
+      "source": {
+        "component": "org.isoron.uhabits.activities.intro.IntroActivity",
+        "states": [
+          "s01"
+        ]
+      }
+    },
+    {
+      "name": "About",
+      "title": "About",
+      "purpose": "The app's about page: the Loop icon, the name 'Loop Habit Tracker', the version (the port's versionName, 1.0.0), a Links card (Rate this app, Send feedback to developer, Help translate this app, View source code at GitHub, View privacy policy), the Developers list with 'View all contributors…', and the Translators list. Each link opens the exact URL recorded under externalLinks; the rate row uses the platform alternative.",
+      "mustShow": [
+        "id=about_app_name",
+        "id=about_version",
+        "id=about_rate",
+        "id=about_feedback",
+        "id=about_translate",
+        "id=about_source",
+        "id=about_privacy"
+      ],
+      "source": {
+        "component": "org.isoron.uhabits.activities.about.AboutActivity",
+        "states": [
+          "s17"
+        ]
+      }
     }
   ],
   "routes": [
@@ -173,6 +211,27 @@
         }
       ],
       "param": "none (every preference is read and written on the device)"
+    },
+    {
+      "from": "Intro",
+      "to": "HabitList",
+      "trigger": "id=skip"
+    },
+    {
+      "from": "HabitList",
+      "to": "About",
+      "trigger": "text=About",
+      "setup": [
+        {
+          "action": "click",
+          "selector": "id=open_menu"
+        }
+      ]
+    },
+    {
+      "from": "Settings",
+      "to": "About",
+      "trigger": "id=settings_about"
     }
   ],
   "entities": [
@@ -381,6 +440,11 @@
           "name": "historyNumInterval",
           "type": "number",
           "default": 0
+        },
+        {
+          "name": "introSeen",
+          "type": "boolean",
+          "default": false
         }
       ]
     }
@@ -507,6 +571,63 @@
           ],
           "returns": "Promise<void>",
           "does": "Insert or replace one daily value and note."
+        },
+        {
+          "name": "backupDatabase",
+          "params": [],
+          "returns": "Promise<string>",
+          "does": "Call relationalStore.RdbStore.backup('loop-habits.db'), copy the resulting native backup into files/Backups/loop-habits.db and a dated files/Backups/Loop Habits Backup yyyy-MM-dd HHmmss.db, and return the dated path."
+        },
+        {
+          "name": "restoreDatabase",
+          "params": [
+            {
+              "name": "path",
+              "type": "string"
+            }
+          ],
+          "returns": "Promise<void>",
+          "does": "Close the RDB store, copy the backup into the database directory, call RdbStore.restore(name), reopen and re-create the tables if needed, then reload. Used by the backup/restore round-trip test and by the recovery path; Import data merges a Loop backup by UUID instead of replacing the database."
+        },
+        {
+          "name": "exportCsv",
+          "params": [
+            {
+              "name": "habitIds",
+              "type": "number[]"
+            }
+          ],
+          "returns": "Promise<string>",
+          "does": "Write the original CSV set under files/exports/ (Habits.csv, root Scores.csv and Checkmarks.csv, one numbered folder per selected habit with its Scores.csv and Checkmarks.csv), zip it as files/exports/loop-habits.zip and return that path. HabitIds empty means all habits."
+        },
+        {
+          "name": "importData",
+          "params": [
+            {
+              "name": "path",
+              "type": "string"
+            }
+          ],
+          "returns": "Promise<number>",
+          "does": "Detect and import a Loop SQLite backup, a Tickmate database, a HabitBull CSV or a Rewire database inside one transaction; return 1 success, 2 not recognized, 3 failed. Same order and detection rules as the original GenericImporter."
+        },
+        {
+          "name": "repair",
+          "params": [],
+          "returns": "Promise<void>",
+          "does": "Reload all habits and entries, rebuild contiguous positions and recompute cached scores and streaks; the original's SQLiteHabitList.repair()."
+        },
+        {
+          "name": "generateBugReport",
+          "params": [],
+          "returns": "Promise<string>",
+          "does": "Build the report (header, the app's own recent log buffer, app version/code, OS and API level, device model/manufacturer, screen size), write it to files/Logs/Log yyyy-MM-dd HHmmss.txt, and return its text. Normal apps cannot read logcat; only the app's own buffer is included."
+        },
+        {
+          "name": "autoBackup",
+          "params": [],
+          "returns": "Promise<void>",
+          "does": "On app start, keep the newest 5 files in files/Backups/ and, when the newest is older than a day, write a native backup. Never blocks the UI; failures are logged only."
         }
       ]
     },
@@ -846,7 +967,7 @@
         {
           "action": "click",
           "selector": "id=save_entry",
-          "expect": "id=habit_check_0_0,text=\u2713"
+          "expect": "id=habit_check_0_0,text=✓"
         },
         {
           "action": "wait",
@@ -855,7 +976,7 @@
         {
           "action": "longClick",
           "selector": "id=habit_check_0_0",
-          "expect": "id=habit_check_0_0,text=\u00d7"
+          "expect": "id=habit_check_0_0,text=×"
         }
       ]
     },
@@ -1114,7 +1235,7 @@
         {
           "action": "longClick",
           "selector": "id=habit_check_0_0",
-          "expect": "id=habit_check_0_0,text=\u2713"
+          "expect": "id=habit_check_0_0,text=✓"
         },
         {
           "action": "click",
@@ -1184,7 +1305,7 @@
         {
           "action": "longClick",
           "selector": "id=habit_check_0_0",
-          "expect": "id=habit_check_0_0,text=\u2713"
+          "expect": "id=habit_check_0_0,text=✓"
         },
         {
           "action": "relaunch"
@@ -1195,7 +1316,7 @@
         },
         {
           "action": "wait",
-          "selector": "id=habit_check_0_0,text=\u2713"
+          "selector": "id=habit_check_0_0,text=✓"
         }
       ]
     },
@@ -1270,7 +1391,7 @@
         {
           "action": "longClick",
           "selector": "id=habit_check_0_0",
-          "expect": "id=habit_check_0_0,text=\u2713"
+          "expect": "id=habit_check_0_0,text=✓"
         },
         {
           "action": "click",
@@ -1660,7 +1781,7 @@
         {
           "action": "longClick",
           "selector": "id=habit_check_1_0",
-          "expect": "id=habit_check_1_0,text=\u2713"
+          "expect": "id=habit_check_1_0,text=✓"
         },
         {
           "action": "click",
@@ -1837,7 +1958,7 @@
         {
           "action": "click",
           "selector": "id=save_entry",
-          "expect": "id=habit_check_1_0,text=\u2713"
+          "expect": "id=habit_check_1_0,text=✓"
         },
         {
           "action": "click",
@@ -1882,7 +2003,7 @@
         },
         {
           "action": "wait",
-          "selector": "id=habit_check_1_0,text=\u2713"
+          "selector": "id=habit_check_1_0,text=✓"
         },
         {
           "action": "click",
@@ -1951,7 +2072,7 @@
         {
           "action": "longClick",
           "selector": "id=habit_check_0_0",
-          "expect": "id=habit_check_0_0,text=\u2713"
+          "expect": "id=habit_check_0_0,text=✓"
         },
         {
           "action": "longClick",
@@ -2001,7 +2122,7 @@
         },
         {
           "action": "wait",
-          "selector": "id=habit_check_0_0,text=\u2713",
+          "selector": "id=habit_check_0_0,text=✓",
           "note": "Archiving hides a habit without touching its entries."
         }
       ]
@@ -2036,7 +2157,7 @@
         {
           "action": "longClick",
           "selector": "id=habit_check_0_0",
-          "expect": "id=habit_check_0_0,text=\u2713"
+          "expect": "id=habit_check_0_0,text=✓"
         },
         {
           "action": "longClick",
@@ -2097,7 +2218,7 @@
         },
         {
           "action": "wait",
-          "selector": "id=habit_check_0_0,text=\u2713"
+          "selector": "id=habit_check_0_0,text=✓"
         },
         {
           "action": "click",
@@ -2351,7 +2472,7 @@
         {
           "action": "click",
           "selector": "id=habit_check_0_0",
-          "expect": "id=habit_check_0_0,text=\u2713",
+          "expect": "id=habit_check_0_0,text=✓",
           "note": "No checkmark_dialog: the short press wrote the entry itself."
         },
         {
@@ -2360,12 +2481,12 @@
         {
           "action": "click",
           "selector": "id=habit_check_0_0",
-          "expect": "id=habit_check_0_0,text=\u00d7",
-          "note": "After the restart the short press still toggles (\u2713 to \u00d7), so the preference was kept."
+          "expect": "id=habit_check_0_0,text=×",
+          "note": "After the restart the short press still toggles (✓ to ×), so the preference was kept."
         },
         {
           "action": "wait",
-          "selector": "id=habit_check_0_0,text=\u00d7"
+          "selector": "id=habit_check_0_0,text=×"
         }
       ]
     },
@@ -2408,17 +2529,17 @@
         {
           "action": "longClick",
           "selector": "id=habit_check_0_0",
-          "expect": "id=habit_check_0_0,text=\u2713"
+          "expect": "id=habit_check_0_0,text=✓"
         },
         {
           "action": "longClick",
           "selector": "id=habit_check_0_0",
-          "expect": "id=habit_check_0_0,text=\u2192",
+          "expect": "id=habit_check_0_0,text=→",
           "note": "The second toggle is a skip: it keeps the day out of the score and the streak, which the unit tests cover on the score formula."
         },
         {
           "action": "wait",
-          "selector": "id=habit_check_0_0,text=\u2192"
+          "selector": "id=habit_check_0_0,text=→"
         }
       ]
     },
@@ -2461,12 +2582,12 @@
         {
           "action": "longClick",
           "selector": "id=habit_check_0_0",
-          "expect": "id=habit_check_0_0,text=\u2713"
+          "expect": "id=habit_check_0_0,text=✓"
         },
         {
           "action": "longClick",
           "selector": "id=habit_check_0_0",
-          "expect": "id=habit_check_0_0,text=\u00d7"
+          "expect": "id=habit_check_0_0,text=×"
         },
         {
           "action": "longClick",
@@ -2533,7 +2654,7 @@
         {
           "action": "click",
           "selector": "id=save_entry",
-          "expect": "id=habit_check_0_4,text=\u2713"
+          "expect": "id=habit_check_0_4,text=✓"
         },
         {
           "action": "wait",
@@ -2610,7 +2731,7 @@
         {
           "action": "longClick",
           "selector": "id=habit_check_0_0",
-          "expect": "id=habit_check_0_0,text=\u2713"
+          "expect": "id=habit_check_0_0,text=✓"
         },
         {
           "action": "click",
@@ -2854,7 +2975,7 @@
         {
           "action": "longClick",
           "selector": "id=habit_check_0_1",
-          "expect": "id=habit_check_0_1,text=\u2713",
+          "expect": "id=habit_check_0_1,text=✓",
           "observe": {
             "with": "frames",
             "selector": "id=habit_check_0_1",
@@ -2886,7 +3007,7 @@
         {
           "action": "longClick",
           "selector": "id=habit_check_0_0",
-          "expect": "id=habit_check_0_0,text=\u2713",
+          "expect": "id=habit_check_0_0,text=✓",
           "observe": {
             "with": "frames",
             "selector": "id=habit_check_0_0",
@@ -3559,6 +3680,518 @@
           "action": "wait",
           "selector": "id=boolSpinner_value,text=Day",
           "note": "The measurable History chart has its own preference and starts daily."
+        }
+      ]
+    },
+    {
+      "id": "F43",
+      "screen": "Intro",
+      "feature": "onboarding-intro",
+      "description": "The three intro slides show the original titles and descriptions and Next moves through them; Next on the last slide ends the intro and opens the empty habit list.",
+      "steps": [
+        {
+          "action": "wait",
+          "selector": "id=intro_title,text=Welcome"
+        },
+        {
+          "action": "wait",
+          "selector": "id=intro_description,text=Loop Habit Tracker helps you create and maintain good habits."
+        },
+        {
+          "action": "click",
+          "selector": "id=next",
+          "expect": "id=intro_title,text=Create some new habits"
+        },
+        {
+          "action": "wait",
+          "selector": "id=intro_description,text=Every day, after performing your habit, put a checkmark on the app."
+        },
+        {
+          "action": "click",
+          "selector": "id=next",
+          "expect": "id=intro_title,text=Track your progress"
+        },
+        {
+          "action": "wait",
+          "selector": "id=intro_description,text=Detailed graphs show you how your habits improved over time."
+        },
+        {
+          "action": "click",
+          "selector": "id=next",
+          "expect": "id=empty_state"
+        },
+        {
+          "action": "wait",
+          "selector": "id=add_habit"
+        }
+      ]
+    },
+    {
+      "id": "F44",
+      "screen": "Intro",
+      "feature": "onboarding-intro",
+      "description": "Skip on the first slide goes straight to the empty habit list, exactly as the recorded tap id=skip does.",
+      "trajectory": "s02",
+      "steps": [
+        {
+          "action": "click",
+          "selector": "id=skip",
+          "expect": "id=empty_state"
+        },
+        {
+          "action": "wait",
+          "selector": "id=add_habit"
+        }
+      ]
+    },
+    {
+      "id": "F45",
+      "screen": "Intro",
+      "feature": "onboarding-intro",
+      "description": "The intro is a first-run screen: after Skip it is not shown again, and a force-stop and relaunch opens the habit list with no intro title.",
+      "steps": [
+        {
+          "action": "click",
+          "selector": "id=skip",
+          "expect": "id=empty_state"
+        },
+        {
+          "action": "relaunch"
+        },
+        {
+          "action": "wait",
+          "selector": "id=empty_state"
+        },
+        {
+          "action": "wait",
+          "selector": "id=intro_title",
+          "gone": true
+        }
+      ]
+    },
+    {
+      "id": "F46",
+      "screen": "Intro",
+      "feature": "onboarding-intro",
+      "description": "The three slides show the original Loop artwork on the original slide backgrounds, not placeholder images.",
+      "verifier": "model",
+      "question": "Do the three slides show the original Loop artwork (the blue Loop logo, the orange checklist and the purple graphs) on the original blue, orange and purple backgrounds, with the original titles and descriptions?",
+      "steps": [
+        {
+          "action": "wait",
+          "selector": "id=intro_image",
+          "observe": {
+            "with": "frames",
+            "selector": "id=intro_slide"
+          }
+        },
+        {
+          "action": "click",
+          "selector": "id=next",
+          "expect": "id=intro_title,text=Create some new habits",
+          "observe": {
+            "with": "frames",
+            "selector": "id=intro_slide"
+          }
+        },
+        {
+          "action": "click",
+          "selector": "id=next",
+          "expect": "id=intro_title,text=Track your progress",
+          "observe": {
+            "with": "frames",
+            "selector": "id=intro_slide"
+          }
+        },
+        {
+          "action": "wait",
+          "selector": "id=intro_image"
+        }
+      ]
+    },
+    {
+      "id": "F47",
+      "screen": "HabitList",
+      "feature": "about-and-rate",
+      "parts": [
+        "menu:list_habits/actionAbout"
+      ],
+      "description": "About in the overflow menu opens the About screen with the Loop name, the port version and every Links, Developers and Translators heading.",
+      "steps": [
+        {
+          "action": "click",
+          "selector": "id=open_menu"
+        },
+        {
+          "action": "click",
+          "selector": "text=About",
+          "expect": "id=about_version,text=Version 1.0.0"
+        },
+        {
+          "action": "wait",
+          "selector": "id=about_app_name,text=Loop Habit Tracker"
+        },
+        {
+          "action": "wait",
+          "selector": "id=about_rate"
+        },
+        {
+          "action": "wait",
+          "selector": "id=about_feedback"
+        },
+        {
+          "action": "wait",
+          "selector": "id=about_translate"
+        },
+        {
+          "action": "wait",
+          "selector": "id=about_source"
+        },
+        {
+          "action": "wait",
+          "selector": "id=about_privacy"
+        },
+        {
+          "action": "wait",
+          "selector": "id=about_developers"
+        },
+        {
+          "action": "wait",
+          "selector": "id=about_translators"
+        }
+      ],
+      "trajectory": "s17"
+    },
+    {
+      "id": "F48",
+      "screen": "Settings",
+      "feature": "about-and-rate",
+      "parts": [
+        "setting:About"
+      ],
+      "description": "The About row in Settings' Links section opens the same About screen.",
+      "steps": [
+        {
+          "action": "click",
+          "selector": "id=settings_about",
+          "expect": "id=about_version,text=Version 1.0.0"
+        },
+        {
+          "action": "wait",
+          "selector": "id=about_rate"
+        }
+      ]
+    },
+    {
+      "id": "F49",
+      "screen": "About",
+      "feature": "about-and-rate",
+      "description": "The About screen reports its exact link targets: the feedback mailto with its subject, the translate, source, privacy and contributors URLs, and the chosen rate alternative.",
+      "steps": [
+        {
+          "action": "wait",
+          "selector": "id=about_version",
+          "observe": [
+            {
+              "with": "log",
+              "pattern": "About links: rate=https://loophabits\\.org/"
+            },
+            {
+              "with": "log",
+              "pattern": "feedback=mailto:dev@loophabits\\.org\\?subject=Feedback%20about%20Loop%20Habit%20Tracker"
+            },
+            {
+              "with": "log",
+              "pattern": "translate=http://translate\\.loophabits\\.org/"
+            },
+            {
+              "with": "log",
+              "pattern": "source=https://github\\.com/iSoron/uhabits"
+            },
+            {
+              "with": "log",
+              "pattern": "privacy=http://loophabits\\.org/privacy"
+            },
+            {
+              "with": "log",
+              "pattern": "contributors=https://github\\.com/iSoron/uhabits/graphs/contributors"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "F50",
+      "screen": "About",
+      "feature": "about-and-rate",
+      "description": "View source code at GitHub opens the original GitHub repository.",
+      "steps": [
+        {
+          "action": "click",
+          "selector": "id=about_source",
+          "observe": {
+            "with": "log",
+            "pattern": "Opening external link: https://github\\.com/iSoron/uhabits"
+          }
+        }
+      ]
+    },
+    {
+      "id": "F51",
+      "screen": "About",
+      "feature": "about-and-rate",
+      "description": "Rate this app opens the platform alternative to the Google Play client: the project website.",
+      "steps": [
+        {
+          "action": "click",
+          "selector": "id=about_rate",
+          "observe": {
+            "with": "log",
+            "pattern": "Opening external link: https://loophabits\\.org/"
+          }
+        }
+      ]
+    },
+    {
+      "id": "F52",
+      "screen": "HabitList",
+      "feature": "help-faq",
+      "parts": [
+        "menu:list_habits/actionFAQ"
+      ],
+      "description": "Help & FAQ in the overflow menu opens the original FAQ page, http://loophabits.org/faq.html.",
+      "steps": [
+        {
+          "action": "click",
+          "selector": "id=open_menu"
+        },
+        {
+          "action": "click",
+          "selector": "text=Help & FAQ",
+          "observe": {
+            "with": "log",
+            "pattern": "Opening external link: http://loophabits\\.org/faq\\.html"
+          }
+        }
+      ],
+      "trajectory": "s16"
+    },
+    {
+      "id": "F53",
+      "screen": "Settings",
+      "feature": "help-faq",
+      "parts": [
+        "setting:Help & FAQ"
+      ],
+      "description": "Help & FAQ in Settings' Links section opens the same original FAQ page.",
+      "steps": [
+        {
+          "action": "click",
+          "selector": "id=settings_help_faq",
+          "observe": {
+            "with": "log",
+            "pattern": "Opening external link: http://loophabits\\.org/faq\\.html"
+          }
+        }
+      ]
+    },
+    {
+      "id": "F54",
+      "screen": "Settings",
+      "feature": "export-csv",
+      "parts": [
+        "setting:exportCSV",
+        "doc:README.md#features/take-control-of-your-data-if-you-want-to-further"
+      ],
+      "description": "Export as CSV writes the original CSV set (Habits.csv plus the multi-habit Scores.csv and Checkmarks.csv) and the ZIP archive, then hands the archive to the platform share sheet.",
+      "steps": [
+        {
+          "action": "click",
+          "selector": "id=settings_export_csv",
+          "observe": [
+            {
+              "with": "file",
+              "path": "files/exports/Habits.csv",
+              "expect": "matches",
+              "pattern": "Position,Name,Type,Question,Description,FrequencyNumerator,FrequencyDenominator,Color,Unit,Target Type,Target Value,Archived\\?",
+              "withinMs": 10000
+            },
+            {
+              "with": "file",
+              "path": "files/exports/Scores.csv",
+              "expect": "matches",
+              "pattern": "Date,",
+              "withinMs": 10000
+            },
+            {
+              "with": "file",
+              "path": "files/exports/Checkmarks.csv",
+              "expect": "matches",
+              "pattern": "Date,",
+              "withinMs": 10000
+            },
+            {
+              "with": "file",
+              "path": "files/exports/loop-habits.zip",
+              "expect": "exists",
+              "withinMs": 10000
+            },
+            {
+              "with": "log",
+              "pattern": "Export CSV: Loop Habits CSV \\d{4}-\\d{2}-\\d{2}\\.zip",
+              "withinMs": 10000
+            },
+            {
+              "with": "log",
+              "pattern": "Shared CSV archive",
+              "withinMs": 10000
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "F55",
+      "screen": "ShowHabit",
+      "feature": "export-csv",
+      "parts": [
+        "menu:show_habit/export"
+      ],
+      "description": "Export in a habit's menu exports only that habit: the archive log names its numbered folder and the share sheet receives the ZIP.",
+      "steps": [
+        {
+          "action": "click",
+          "selector": "id=habit_detail_menu",
+          "expect": "id=export_habit"
+        },
+        {
+          "action": "click",
+          "selector": "id=export_habit",
+          "observe": [
+            {
+              "with": "log",
+              "pattern": "Export CSV: .*001 Exercise/Checkmarks\\.csv",
+              "withinMs": 10000
+            },
+            {
+              "with": "file",
+              "path": "files/exports/Habits.csv",
+              "expect": "matches",
+              "pattern": "Position,Name,Type",
+              "withinMs": 10000
+            },
+            {
+              "with": "log",
+              "pattern": "Shared CSV archive",
+              "withinMs": 10000
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "F56",
+      "screen": "Settings",
+      "feature": "backup-and-import",
+      "parts": [
+        "setting:exportDB"
+      ],
+      "description": "Export full backup writes a native RDB backup and a dated Loop Habits Backup file, then offers it to the share sheet.",
+      "steps": [
+        {
+          "action": "click",
+          "selector": "id=settings_export_backup",
+          "observe": [
+            {
+              "with": "file",
+              "path": "files/Backups/loop-habits.db",
+              "expect": "exists",
+              "withinMs": 10000
+            },
+            {
+              "with": "log",
+              "pattern": "Backup written: .*Loop Habits Backup \\d{4}-\\d{2}-\\d{2} \\d{6}\\.db",
+              "withinMs": 10000
+            },
+            {
+              "with": "log",
+              "pattern": "Shared backup",
+              "withinMs": 10000
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "F57",
+      "screen": "Settings",
+      "feature": "backup-and-import",
+      "parts": [
+        "setting:importData"
+      ],
+      "description": "Import data opens the platform document picker for any file; the picker is the original open-document action and the habits are unchanged until a file is chosen.",
+      "steps": [
+        {
+          "action": "click",
+          "selector": "id=settings_import_data",
+          "observe": {
+            "with": "log",
+            "pattern": "Document picker opened",
+            "withinMs": 10000
+          }
+        }
+      ]
+    },
+    {
+      "id": "F58",
+      "screen": "Settings",
+      "feature": "troubleshooting",
+      "parts": [
+        "setting:bugReport"
+      ],
+      "description": "Generate bug report writes a report with the original header, the app version and device information and opens a mail to the developer with the report.",
+      "steps": [
+        {
+          "action": "click",
+          "selector": "id=settings_bug_report",
+          "observe": [
+            {
+              "with": "log",
+              "pattern": "BUG REPORT BEGINS",
+              "withinMs": 10000
+            },
+            {
+              "with": "log",
+              "pattern": "App Version Name: 1\\.0\\.0",
+              "withinMs": 10000
+            },
+            {
+              "with": "log",
+              "pattern": "Bug report written: .*files/Logs/Log \\d{4}-\\d{2}-\\d{2} \\d{6}\\.txt",
+              "withinMs": 10000
+            },
+            {
+              "with": "log",
+              "pattern": "mailto:dev@loophabits\\.org",
+              "withinMs": 10000
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "F59",
+      "screen": "Settings",
+      "feature": "troubleshooting",
+      "parts": [
+        "setting:repairDB"
+      ],
+      "description": "Repair database re-reads the habits, rebuilds their order and reports Database repaired.",
+      "steps": [
+        {
+          "action": "click",
+          "selector": "id=settings_repair_db",
+          "expect": "text=Database repaired."
         }
       ]
     }

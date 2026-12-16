@@ -9,6 +9,7 @@ export struct ShowHabitOverlays {
   @Param menuShown: boolean = false;
   @Param deleteShown: boolean = false;
   @Event onCloseMenu: () => void = () => {};
+  @Event onExport: () => void = () => {};
   @Event onOpenDelete: () => void = () => {};
   @Event onConfirmDelete: () => void = () => {};
   @Event onCancelDelete: () => void = () => {};
@@ -16,6 +17,13 @@ export struct ShowHabitOverlays {
   @Builder
   menuContent() {
     Column({ space: Space.s }) {
+      ListRow({
+        title: $r('app.string.export'),
+        eid: 'export_habit',
+        onTap: () => {
+          this.onExport();
+        }
+      })
       ListRow({
         title: $r('app.string.delete'),
         eid: 'menu_delete_habit',

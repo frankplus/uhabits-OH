@@ -1,6 +1,6 @@
 {
   "version": 1,
-  "at": "2026-12-15T20:00:01.925Z",
+  "at": "2026-12-15T22:52:27.766Z",
   "api": 23,
   "template": "EmptyAbility",
   "icon": "given",
@@ -12,20 +12,29 @@
     "entry/src/main/ets/kit/Kit.ets": "7ce984542263c3ff6b41769367e6e6e22ebbd29d",
     "entry/src/main/ets/model/Entry.ets": "193f22be9a22bc73adfa8dfbd5e8843845200a16",
     "entry/src/main/ets/model/Habit.ets": "d9ff1f1e1c37ab63a38ce868a6f1acfc4b1c265a",
-    "entry/src/main/ets/model/HabitStore.ets": "1cfbd793d283a0e2431ab1c03f8b79625e24737c",
+    "entry/src/main/ets/model/HabitStore.ets": "abbba26da4630efb2c3b87d778529e96f02f22e1",
     "entry/src/main/ets/model/ReminderStore.ets": "b1f1092e79f214d44748b462c6840efb7b1a42be",
-    "entry/src/main/ets/model/Settings.ets": "84124dc81b4e4a0e133b71fe249581d2abddf3a5",
+    "entry/src/main/ets/model/Settings.ets": "4fabcc173062c608dc2ee2440265207a9492b761",
     "entry/src/main/ets/model/SettingsStore.ets": "eef464a5d90d38e0d1240d336fa7e662f0ba9471",
-    "entry/src/main/ets/pages/Index.ets": "7b6d7d1c226d910530bc1e5482aed7bc595ca292",
+    "entry/src/main/ets/pages/Index.ets": "95eefe2490cfa74eb40f225a9314305b2ad3fa36",
+    "entry/src/main/ets/screens/AboutPage.ets": "356c33672bc3dea6e91610677a298ced0f6df89f",
     "entry/src/main/ets/screens/EditHabitPage.ets": "80e58c8b8e776570a22d1ed66097dab6082b490c",
-    "entry/src/main/ets/screens/HabitListPage.ets": "02311d8b9bffccb991ca267b78bc9386be595cb8",
+    "entry/src/main/ets/screens/HabitListPage.ets": "982854be9f31b05efbdd0ba95d33a1d87dc5901f",
+    "entry/src/main/ets/screens/IntroPage.ets": "1de8f2f426575a09de31b6cb45ffca32ce989b42",
     "entry/src/main/ets/screens/SettingsPage.ets": "82a3fae278d82e5c15f5a52974f67ad57931bcbf",
     "entry/src/main/ets/screens/ShowHabitPage.ets": "6140bde2e33dd3bdbd1fd93033b913505c66a9bd",
     "entry/src/main/ets/theme/Theme.ets": "f2faceb2a216a372f914d8ee671577ef641bd7b5",
     "entry/src/main/resources/base/media/background.png": "6e7cb4f21f580b5c18c20a2c51281f1f9e01b51b",
     "entry/src/main/resources/base/media/foreground.png": "49dffcc3e2b395e96c2badefd7f05474d1b4df1f",
     "entry/src/main/resources/base/media/startIcon.png": "b2bf96093401070fe2b58941bb14fe740c57c3a9",
-    "entry/src/ohosTest/ets/test/Index.test.ets": "6464fac6ec78cfacfc96e5f27079a1224e7b05a8"
+    "entry/src/ohosTest/ets/test/Index.test.ets": "b54d030563823ed1263fe6a80e3e4858ecb0f8e4"
   },
-  "own": []
+  "own": [
+    {
+      "file": "entry/src/main/ets/pages/Index.ets",
+      "by": "agent",
+      "why": "The home (Intro) renders HabitListPage inline; the navigation host still needs a NavDestination root for the HabitList route, which the generated builder cannot give, so the host is taken as the project's own.",
+      "at": "2026-12-15T23:17:50.296Z"
+    }
+  ]
 }

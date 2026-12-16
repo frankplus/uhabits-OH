@@ -61,6 +61,7 @@ export class SettingsStore {
       settings.scoreInterval = p.getSync('scoreInterval', 1) as number;
       settings.historyBoolInterval = p.getSync('historyBoolInterval', 1) as number;
       settings.historyNumInterval = p.getSync('historyNumInterval', 0) as number;
+      settings.introSeen = p.getSync('introSeen', false) as boolean;
       return settings;
     } catch (err) {
       hilog.error(0x0001, TAG, 'get failed: %{public}s', JSON.stringify(err));
@@ -88,6 +89,7 @@ export class SettingsStore {
       p.putSync('scoreInterval', settings.scoreInterval);
       p.putSync('historyBoolInterval', settings.historyBoolInterval);
       p.putSync('historyNumInterval', settings.historyNumInterval);
+      p.putSync('introSeen', settings.introSeen);
       await p.flush();
     } catch (err) {
       hilog.error(0x0001, TAG, 'save failed: %{public}s', JSON.stringify(err));
@@ -132,6 +134,31 @@ export class SettingsStore {
       await p.flush();
     } catch (err) {
       hilog.error(0x0001, TAG, 'setHistoryInterval failed: %{public}s', JSON.stringify(err));
+      throw err as Error;
+    }
+  }
+
+  /**
+   * Whether the first-run intro has been seen. Read synchronously before the home page's first build, so a
+   * relaunch after the intro never flashes slide 1.
+   */
+  getIntroSeen(): boolean {
+    try {
+      return this.requirePrefs().getSync('introSeen', false) as boolean;
+    } catch (err) {
+      hilog.error(0x0001, TAG, 'getIntroSeen failed: %{public}s', JSON.stringify(err));
+      return false;
+    }
+  }
+
+  /** Remember that the intro is done, so it is shown only once. */
+  async setIntroSeen(seen: boolean): Promise<void> {
+    try {
+      const p = this.requirePrefs();
+      p.putSync('introSeen', seen);
+      await p.flush();
+    } catch (err) {
+      hilog.error(0x0001, TAG, 'setIntroSeen failed: %{public}s', JSON.stringify(err));
       throw err as Error;
     }
   }

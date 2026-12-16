@@ -19,6 +19,7 @@ export interface SettingsData {
   scoreInterval: number;
   historyBoolInterval: number;
   historyNumInterval: number;
+  introSeen: boolean;
 }
 
 @ObservedV2
@@ -39,6 +40,7 @@ export class Settings {
   @Trace scoreInterval: number = 1;
   @Trace historyBoolInterval: number = 1;
   @Trace historyNumInterval: number = 0;
+  @Trace introSeen: boolean = false;
 
   /**
    * JSON.stringify calls this, for one entity or a list of them. Without it the fields are written under internal
@@ -62,6 +64,7 @@ export class Settings {
       scoreInterval: this.scoreInterval,
       historyBoolInterval: this.historyBoolInterval,
       historyNumInterval: this.historyNumInterval,
+      introSeen: this.introSeen,
     };
   }
 
@@ -115,6 +118,9 @@ export class Settings {
     }
     if (d.historyNumInterval !== undefined) {
       item.historyNumInterval = d.historyNumInterval;
+    }
+    if (d.introSeen !== undefined) {
+      item.introSeen = d.introSeen;
     }
     return item;
   }

@@ -9,6 +9,7 @@ import { HabitStore } from '../model/HabitStore';
 import { Settings } from '../model/Settings';
 import { SettingsStore } from '../model/SettingsStore';
 import { ReminderStore } from '../model/ReminderStore';
+import { Links } from '../common/Links';
 import { DayHeader, HabitRow } from '../components/habitlist/HabitRow';
 import { HabitListOverlays } from '../components/habitlist/HabitListOverlays';
 import { applyHabitView, listBackground, sortLabelOf } from '../common/HabitView';
@@ -30,6 +31,7 @@ export struct HabitListPage {
   @Local settings: Settings = new Settings();
   @Local selected: number[] = [];
   @Local menuShown: boolean = false;
+  @Local filterMenuShown: boolean = false;
   @Local filterShown: boolean = false;
   @Local sortShown: boolean = false;
   @Local selectionMenuShown: boolean = false;
@@ -61,6 +63,11 @@ export struct HabitListPage {
     ReminderStore.getInstance().reconcileAll().catch((err: Error) => {
       hilog.error(0x0001, TAG, 'reconcileAll failed: %{public}s', JSON.stringify(err));
       this.errorMessage = $r('app.string.could_not_schedule_reminders');
+    });
+    // The daily local backup: keep the newest five and write one when the newest is older than a day.
+    this.store.autoBackup().catch((err: Error) => {
+      hilog.error(0x0001, TAG, 'autoBackup failed: %{public}s', JSON.stringify(err));
+      this.errorMessage = $r('app.string.could_not_save');
     });
     HomeShown.set(() => {
       this.reload();
@@ -114,11 +121,9 @@ export struct HabitListPage {
   private entriesFor(habitId: number): Entry[] {
     return this.entries.filter((entry: Entry) => entry.habitId === habitId);
   }
-
   private activeHabit(): Habit | null {
     return this.habits.find((habit: Habit) => habit.id === this.activeHabitId) ?? null;
   }
-
   private rowKey(habit: Habit): string {
     const values = this.entriesFor(habit.id).map((entry: Entry) => `${entry.day}:${entry.value}:${entry.notes}`).join('|');
     return `${habit.id}_${habit.name}_${habit.color}_${habit.type}_${habit.unit}_${habit.archived}_${this.selected.includes(habit.id)}_${values}`;
@@ -309,6 +314,10 @@ export struct HabitListPage {
       IconButton({ symbol: Icons.add, label: $r('app.string.add_habit'), eid: 'add_habit', onTap: () => {
         this.typeDialogShown = true;
       } })
+      // The original's separate filter/sort action between Add and the overflow menu.
+      IconButton({ symbol: Icons.filter, label: $r('app.string.filter'), eid: 'app_filter', onTap: () => {
+        this.filterMenuShown = true;
+      } })
       IconButton({ symbol: Icons.more, label: $r('app.string.more_options'), eid: 'open_menu', onTap: () => {
         this.menuShown = true;
       } })
@@ -393,6 +402,7 @@ export struct HabitListPage {
       .height('100%')
       HabitListOverlays({
         menuShown: this.menuShown,
+        filterMenuShown: this.filterMenuShown,
         selectionMenuShown: this.selectionMenuShown,
         filterShown: this.filterShown,
         sortShown: this.sortShown,
@@ -406,17 +416,28 @@ export struct HabitListPage {
         hasActive: this.habits.some((habit: Habit) => this.selected.includes(habit.id) && !habit.archived),
         hasArchived: this.habits.some((habit: Habit) => this.selected.includes(habit.id) && habit.archived),
         onCloseMenu: () => this.menuShown = false,
+        onCloseFilterMenu: () => this.filterMenuShown = false,
         onOpenFilter: () => {
           this.menuShown = false;
+          this.filterMenuShown = false;
           this.filterShown = true;
         },
         onOpenSort: () => {
           this.menuShown = false;
+          this.filterMenuShown = false;
           this.sortShown = true;
         },
         onOpenSettings: () => {
           this.menuShown = false;
           this.pathStack.pushPathByName('Settings', '');
+        },
+        onOpenHelpFaq: () => {
+          this.menuShown = false;
+          Links.open(this.getUIContext().getHostContext() as common.UIAbilityContext, Links.FAQ);
+        },
+        onOpenAbout: () => {
+          this.menuShown = false;
+          this.pathStack.pushPathByName('About', '');
         },
         onNightMode: (isOn: boolean) => this.toggleNightMode(isOn),
         onCloseSelectionMenu: () => this.selectionMenuShown = false,

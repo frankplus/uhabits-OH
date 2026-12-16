@@ -9,6 +9,7 @@ import { NO, YES_MANUAL } from '../../common/HabitMath';
 @ComponentV2
 export struct HabitListOverlays {
   @Param menuShown: boolean = false;
+  @Param filterMenuShown: boolean = false;
   @Param selectionMenuShown: boolean = false;
   @Param filterShown: boolean = false;
   @Param sortShown: boolean = false;
@@ -28,9 +29,12 @@ export struct HabitListOverlays {
   @Param entryNote: string = '';
   @Param entryNumber: string = '';
   @Event onCloseMenu: () => void = () => {};
+  @Event onCloseFilterMenu: () => void = () => {};
   @Event onOpenFilter: () => void = () => {};
   @Event onOpenSort: () => void = () => {};
   @Event onOpenSettings: () => void = () => {};
+  @Event onOpenHelpFaq: () => void = () => {};
+  @Event onOpenAbout: () => void = () => {};
   @Event onNightMode: (isOn: boolean) => void = (isOn: boolean) => {};
   @Event onCloseSelectionMenu: () => void = () => {};
   @Event onArchive: () => void = () => {};
@@ -103,6 +107,14 @@ export struct HabitListOverlays {
       Divider().color(AppColors.divider).margin({ left: Space.l })
       ListRow({ title: $r('app.string.action_settings'), eid: 'menu_settings', onTap: () => {
         this.onOpenSettings();
+      } })
+      Divider().color(AppColors.divider).margin({ left: Space.l })
+      ListRow({ title: $r('app.string.settings_help_faq_title'), eid: 'menu_help_faq', onTap: () => {
+        this.onOpenHelpFaq();
+      } })
+      Divider().color(AppColors.divider).margin({ left: Space.l })
+      ListRow({ title: $r('app.string.settings_about_row'), eid: 'menu_about', onTap: () => {
+        this.onOpenAbout();
       } })
       Divider().color(AppColors.divider).margin({ left: Space.l })
       ToggleRow({ title: $r('app.string.night_mode'), eid: 'menu_night_mode', isOn: this.themeDark, onChange: (isOn: boolean) => {
@@ -212,8 +224,28 @@ export struct HabitListOverlays {
     .width('100%')
   }
 
+  @Builder
+  filterMenuContent() {
+    Column() {
+      ListRow({ title: $r('app.string.filter'), eid: 'app_filter_filter', onTap: () => {
+        this.onOpenFilter();
+      } })
+      Divider().color(AppColors.divider).margin({ left: Space.l })
+      ListRow({ title: $r('app.string.sort'), eid: 'app_filter_sort', onTap: () => {
+        this.onOpenSort();
+      } })
+    }
+    .width('100%')
+  }
+
   build() {
     Column() {
+      BottomSheet({
+        shown: this.filterMenuShown,
+        eid: 'app_filter_menu',
+        onClose: () => this.onCloseFilterMenu(),
+        content: () => { this.filterMenuContent(); }
+      })
       BottomSheet({
         shown: this.menuShown,
         eid: 'habit_menu',

@@ -1247,7 +1247,14 @@
         "uhabits-android/src/main/java/org/isoron/uhabits/activities/about/AboutScreen.kt",
         "uhabits-android/src/main/java/org/isoron/uhabits/activities/about/AboutView.kt"
       ],
-      "without": [],
+      "without": [
+        {
+          "ref": "setting:rateApp",
+          "why": "The part is the Google Play rating row: its target is the Play client (market://details?id=org.isoron.uhabits), which does not exist on OpenHarmony. The About screen keeps a 'Rate this app' row (about_rate) that opens the project website (an AppGallery listing once published), so the Play-specific part is left out rather than faked.",
+          "by": "agent",
+          "at": "2026-12-15T22:52:14.399Z"
+        }
+      ],
       "proposed": {
         "status": "in",
         "reason": "The About screen with version, developers, translators, and links to rate, send feedback, view source, help translate and read the privacy policy; tapping the version five times unlocks developer mode. Low risk and last in the user-facing order.",

@@ -134,7 +134,7 @@ export struct HabitRow {
         .width(26)
         .height(26)
         .color(paletteColor(this.habit.color))
-        .backgroundColor(AppColors.field)
+        .backgroundColor($r('app.color.HabitList_ring_track'))
         .style({ strokeWidth: 3 })
         .margin({ left: Space.m, right: Space.s })
         .id(`habit_score_${this.index}`)

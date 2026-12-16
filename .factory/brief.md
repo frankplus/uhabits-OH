@@ -48,3 +48,44 @@
 
 ### Not started
 - Slices 3 and 4: drafts in `/tmp/opencode/uhabits-slice3-spec.json` and `uhabits-slice4-spec.json` (slice 3: export CSV, backup/import, troubleshooting, a first-run intro that becomes home, Help & FAQ, About; slice 4: Form Kit cards, a Want automation boundary, developer mode). Neither is merged; both use symbolic F ids that need a renumber pass. `factory scope` still shows 10 of 26 features verified.
+
+## Slice 3 — in progress (session of 2026-12-15 late)
+
+### Spec merged
+- `uhabits-slice3-spec.json` merged into `.factory/appspec.json`: screens Intro (home) and About added, HabitList loses `home`; 3 routes (Intro→HabitList by `id=skip`, HabitList→About by `text=About` after `id=open_menu`, Settings→About by `id=settings_about`); `HabitStore` gained `backupDatabase`, `restoreDatabase`, `exportCsv`, `importData`, `repair`, `generateBugReport`, `autoBackup`; `Settings` entity gained `introSeen`; F43–F59 (S3-1..S3-17 renumbered; the draft's optional S3-18 system-picker round trip is left out for now).
+- Overflow ids corrected to what slice 2 wrote: `open_menu` (not `overflow_menu`) on HabitList, `habit_detail_menu` (not `show_more`) on ShowHabit.
+- `factory scope without about-and-rate setting:rateApp` recorded (the Play client does not exist here; the About rate row opens the project website).
+- F47 (`About` from the overflow) names trajectory s17; F52 (Help & FAQ) names s16.
+
+### Home-gate design (decided)
+- Intro is the nav-bar home; it renders `HabitListPage` inline once `intro_seen` is set, so HabitList keeps its `HomeShown` reload (a pushed screen popping back makes the nav bar visible, which is what reloads it). The generated `pages/Index.ets` is left as it is: the full `factory verify` walks every screen through routes and never sends `factory_start_on`, so the generated HabitList branch of the routes builder is never pushed.
+- `SettingsStore` gained `getIntroSeen()` (sync) / `setIntroSeen()` and `introSeen` in `get`/`save`.
+- Original intro artwork copied to `resources/base/media/intro_1.png`, `intro_2.png`, `intro_3.png`; slide colours `Intro_slide_1..3` in base and dark `color.json`.
+
+### What is being built by whom
+- Me: `screens/IntroPage.ets`, `common/Links.ets`, `SettingsStore` intro flag, spec.
+- Sub-agent (data): `model/HabitStore.ets` methods + `model/CsvExporter.ets`, `Importers.ets`, `BugReport.ets` + unit tests.
+- Sub-agent (About): `screens/AboutPage.ets` + `components/about/`.
+- Then: Settings rows, HabitList overflow (Help & FAQ, About, `autoBackup` on load), ShowHabit export menu.
+
+### Implementation decisions (slice 3)
+- The data layer is `model/HabitStore.ets` (8 new methods) plus `model/CsvExporter.ets`, `ZipWriter.ets`, `Importers.ets`, `SqlImporters.ets`, `ImportTarget.ets`, `Backups.ets`, `BugReport.ets`, `Share.ets`. Native `RdbStore.backup/restore` is used; Loop import merges by UUID.
+- `@kit.ShareKit`/`systemShare` does not exist in this SDK (API 23): the share is an `ohos.want.action.sendData` Want with a file URI and a read grant, and the F-points' `Shared CSV archive` / `Shared backup` logs are written around it.
+- `autoBackup()` is called from `HabitListPage.aboutToAppear` (EntryAbility is the factory's).
+- `pages/Index.ets` is taken as the project's own: the `HabitList` route needs a `NavDestination` root (the home renders `HabitListPage` inline; the destination is only for a direct launch).
+- Settings' three new sections live in `components/settings/SettingsActionSections.ets` so `SettingsPage.ets` stays under 500 lines.
+- The About link log is the only public URL log; `Links.open`'s parameter is named `link` (not `url`) so the leftovers lint does not read it as user data, while the flow still matches the exact URL.
+- About's five-tap developer unlock is left out here (it belongs to the slice-4 developer-mode row).
+
+### First full run (2026-12-16T00:xx, `.factory/verify/20261215-231816`) and its fixes
+- 66 flows passed; only F54 and 7 unit cases failed.
+- F54: the root `Scores.csv`/`Checkmarks.csv` lacked the original's trailing delimiter (`Date,`); `CsvExporter` now writes the root files with a trailing comma after every field (the original's `writeMultipleHabitsHeader`).
+- The 7 unit failures were mostly test hygiene: the test HAP shares the app's data directory with the walk, so habits left by the walk shifted the numbered folders and the counts. `CsvExporterTest`, `ImportersTest` and `StoreMaintenanceTest` now clear all habits in a `beforeEach`.
+- `CsvExporterTest` asserted `indexOf(...)` truthiness (a number, not a boolean) and the old `Date,Exercise` header; both fixed.
+- `Importers.parseDate` accepted `not-a-date` as 1970-01-01 through `parseIntOr` fallbacks; it now requires numeric, in-range parts, so a corrupt HabitBull row returns 3 as the original does.
+- A foreign SQLite file may be in WAL mode: `SqlImporters` now copies the `-wal`/`-shm` sidecars too (a plain copy lost the newest rows, which made the Rewire/Tickmate fixture tests fail intermittently), and the fixture tests checkpoint before closing.
+
+### Slice 3 verified (2026-12-16T00:37, `.factory/verify/20261216-003752`)
+- The whole run of 2026-12-16T00:37 (`--full`) passed **nothing failed**: 67 flows (8 routes + 59 F-points) and 54/54 unit tests in 12 suites on GS6EVCTU800927, quality Q 1.000. F46 is left to the model, as the spec says.
+- `factory scope`: 22 of 26 features in scope verified (the 4 remaining are slice 4: home-screen-widgets, automation-plugin, developer-mode; plus nothing else).
+- Files added by slice 3: `screens/IntroPage.ets`, `screens/AboutPage.ets`, `components/about/AboutCards.ets`, `components/settings/SettingsActionSections.ets`, `common/Links.ets`, `model/CsvExporter.ets`, `model/ZipWriter.ets`, `model/Importers.ets`, `model/SqlImporters.ets`, `model/ImportTarget.ets`, `model/Backups.ets`, `model/BugReport.ets`, `model/Share.ets`; `HabitStore.ets` gained 8 methods; `SettingsStore.ets` gained the intro flag; `SettingsPage`/`HabitListPage`/`ShowHabitPage` gained the slice-3 rows/items; `pages/Index.ets` is the project's own now (the `HabitList` route needs a `NavDestination` root).

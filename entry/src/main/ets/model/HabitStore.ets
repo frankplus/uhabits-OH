@@ -1,10 +1,16 @@
 // Relational persistence for habits and daily entries. Every mutation is committed before it resolves.
 import { common } from '@kit.AbilityKit';
 import { relationalStore } from '@kit.ArkData';
+import { fileIo, picker } from '@kit.CoreFileKit';
 import { hilog } from '@kit.PerformanceAnalysisKit';
 import { util } from '@kit.ArkTS';
 import { Entry } from './Entry';
 import { Habit } from './Habit';
+import { Backups } from './Backups';
+import { BugReport } from './BugReport';
+import { CsvExporter } from './CsvExporter';
+import { Importers } from './Importers';
+import { Share } from './Share';
 
 const TAG = 'HabitStore';
 const HABITS = 'habits';
@@ -15,10 +21,20 @@ const HABIT_COLUMNS: string[] = [
   'archived', 'position'
 ];
 const ENTRY_COLUMNS: string[] = ['id', 'habit_id', 'day', 'value', 'notes'];
+const DB_SUFFIX = '.db';
+const PICKER_TEMP = 'picked-';
+const MIME_BACKUP = 'application/octet-stream';
+const MIME_ZIP = 'application/zip';
+const SHARE_CSV_LABEL = 'Shared CSV archive';
+const SHARE_BACKUP_LABEL = 'Shared backup';
+const PICKER_OPENED = 'Document picker opened';
+const IMPORT_FAILED = 3;
+const IMPORT_NOT_RECOGNIZED = 2;
 
 export class HabitStore {
   private static instance: HabitStore | null = null;
   private db: relationalStore.RdbStore | null = null;
+  private context: common.Context | null = null;
 
   static getInstance(): HabitStore {
     if (HabitStore.instance === null) {
@@ -31,6 +47,7 @@ export class HabitStore {
     if (this.db !== null) {
       return;
     }
+    this.context = context;
     try {
       this.db = await relationalStore.getRdbStore(context, {
         name: 'loop.db',
@@ -308,6 +325,153 @@ export class HabitStore {
     } catch (err) {
       hilog.error(0x0001, TAG, 'setEntry failed: %{public}s', JSON.stringify(err));
       throw err as Error;
+    }
+  }
+
+  private requireContext(): common.Context {
+    if (this.context === null) {
+      throw new Error('HabitStore.init must complete before use');
+    }
+    return this.context;
+  }
+
+  /** Write a native RDB backup, keep a stable and a dated copy under files/Backups/ and share the dated one. */
+  async backupDatabase(): Promise<string> {
+    try {
+      const context = this.requireContext();
+      const dated = await Backups.write(context, this.requireDb());
+      hilog.info(0x0001, TAG, 'Backup written: %{public}s', dated);
+      Share.shareFile(context, dated, MIME_BACKUP, SHARE_BACKUP_LABEL);
+      return dated;
+    } catch (err) {
+      hilog.error(0x0001, TAG, 'backupDatabase failed: %{public}s', JSON.stringify(err));
+      throw err as Error;
+    }
+  }
+
+  /** Close the store, put the backup in the database directory, restore it, reopen, and rebuild the order. */
+  async restoreDatabase(path: string): Promise<void> {
+    try {
+      const context = this.requireContext();
+      await Backups.restore(this.requireDb(), Backups.rdbDir(context), path);
+      await this.closeStore();
+      await this.init(context);
+      await this.repair();
+    } catch (err) {
+      hilog.error(0x0001, TAG, 'restoreDatabase failed: %{public}s', JSON.stringify(err));
+      throw err as Error;
+    }
+  }
+
+  private async closeStore(): Promise<void> {
+    const db = this.db;
+    this.db = null;
+    if (db !== null) {
+      try {
+        db.close();
+      } catch (err) {
+        hilog.error(0x0001, TAG, 'closing the store failed: %{public}s', JSON.stringify(err));
+      }
+    }
+  }
+
+  /** Write the original CSV set for the given habits (all of them when the list is empty), zip and share it. */
+  async exportCsv(habitIds: number[]): Promise<string> {
+    try {
+      const context = this.requireContext();
+      const all = await this.listHabits();
+      const selected = habitIds.length === 0
+        ? all
+        : all.filter((habit: Habit) => habitIds.indexOf(habit.id) >= 0);
+      const entriesByHabit = new Map<number, Entry[]>();
+      for (let i = 0; i < selected.length; i++) {
+        entriesByHabit.set(selected[i].id, await this.listEntries(selected[i].id));
+      }
+      const result = new CsvExporter(context.filesDir, all, selected, entriesByHabit).write();
+      hilog.info(0x0001, TAG, 'Export CSV: %{public}s; entries: %{public}s', result.displayName, result.entries);
+      Share.shareFile(context, result.zipPath, MIME_ZIP, SHARE_CSV_LABEL);
+      return result.zipPath;
+    } catch (err) {
+      hilog.error(0x0001, TAG, 'exportCsv failed: %{public}s', JSON.stringify(err));
+      throw err as Error;
+    }
+  }
+
+  /** Detect and import a Loop, Rewire, Tickmate or HabitBull file: 1 success, 2 not recognized, 3 failed. */
+  async importData(path: string): Promise<number> {
+    try {
+      return await Importers.importFile(this.requireContext(), this, path);
+    } catch (err) {
+      hilog.error(0x0001, TAG, 'importData failed: %{public}s', JSON.stringify(err));
+      return IMPORT_FAILED;
+    }
+  }
+
+  /** Open the platform document picker, log that it opened, and import whatever the user chose. */
+  async importFromPicker(): Promise<number> {
+    try {
+      const context = this.requireContext();
+      const documentPicker = new picker.DocumentViewPicker(context as common.UIAbilityContext);
+      const options = new picker.DocumentSelectOptions();
+      options.maxSelectNumber = 1;
+      hilog.info(0x0001, TAG, PICKER_OPENED);
+      const uris = await documentPicker.select(options);
+      if (uris.length === 0) {
+        return IMPORT_NOT_RECOGNIZED;
+      }
+      const temp = `${context.tempDir}/${PICKER_TEMP}${Date.now()}${DB_SUFFIX}`;
+      const source = fileIo.openSync(uris[0], fileIo.OpenMode.READ_ONLY);
+      try {
+        fileIo.copyFileSync(source.fd, temp);
+      } finally {
+        fileIo.closeSync(source);
+      }
+      const result = await this.importData(temp);
+      if (fileIo.accessSync(temp)) {
+        fileIo.unlinkSync(temp);
+      }
+      return result;
+    } catch (err) {
+      hilog.error(0x0001, TAG, 'importFromPicker failed: %{public}s', JSON.stringify(err));
+      return IMPORT_FAILED;
+    }
+  }
+
+  /** Reload the habits, rebuild contiguous positions and drop any stale rows. */
+  async repair(): Promise<void> {
+    try {
+      const habits = await this.listHabits();
+      const db = this.requireDb();
+      for (let index = 0; index < habits.length; index++) {
+        if (habits[index].position !== index) {
+          const predicates = new relationalStore.RdbPredicates(HABITS);
+          predicates.equalTo('id', habits[index].id);
+          await db.update({ position: index }, predicates);
+        }
+      }
+      hilog.info(0x0001, TAG, 'Repair done habits=%{public}d', habits.length);
+    } catch (err) {
+      hilog.error(0x0001, TAG, 'repair failed: %{public}s', JSON.stringify(err));
+      throw err as Error;
+    }
+  }
+
+  /** Build the report, write it under files/Logs/, log its header and path, and open the mail to the developer. */
+  async generateBugReport(): Promise<string> {
+    try {
+      return await BugReport.generate(this.requireContext());
+    } catch (err) {
+      hilog.error(0x0001, TAG, 'generateBugReport failed: %{public}s', JSON.stringify(err));
+      throw err as Error;
+    }
+  }
+
+  /** On app start: keep the newest five backups and write one when the newest is older than a day. Never throws. */
+  async autoBackup(): Promise<void> {
+    try {
+      await Backups.auto(this.requireContext(), this.requireDb());
+    } catch (err) {
+      hilog.warn(0x0001, TAG, 'autoBackup failed: %{public}s', JSON.stringify(err));
     }
   }
 }

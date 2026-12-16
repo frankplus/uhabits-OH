@@ -12,8 +12,8 @@ export default function shellTest() {
       const want: Want = { bundleName: bundleName, abilityName: 'EntryAbility' };
       await delegator.startAbility(want);
       const driver: Driver = Driver.create();
-      await driver.waitForComponent(ON.id('page_HabitList'), 8000);
-      expect(await driver.findComponent(ON.id('page_HabitList')) !== null).assertTrue();
+      await driver.waitForComponent(ON.id('page_Intro'), 8000);
+      expect(await driver.findComponent(ON.id('page_Intro')) !== null).assertTrue();
     })
   })
 }

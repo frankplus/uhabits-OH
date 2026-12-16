@@ -4,9 +4,13 @@ import common_HabitViewSuite from './common/HabitView.test';
 import components_showhabit_ShowHabitCalendarSuite from './components/showhabit/ShowHabitCalendar.test';
 import components_showhabit_ShowHabitDataSuite from './components/showhabit/ShowHabitData.test';
 import IndexSuite from './Index.test';
+import model_BugReportSuite from './model/BugReport.test';
+import model_CsvExporterSuite from './model/CsvExporter.test';
 import model_HabitMathSuite from './model/HabitMath.test';
 import model_HabitStoreSuite from './model/HabitStore.test';
+import model_ImportersSuite from './model/Importers.test';
 import model_SettingsStoreSuite from './model/SettingsStore.test';
+import model_StoreMaintenanceSuite from './model/StoreMaintenance.test';
 
 export default function testsuite() {
   AbilitySuite();
@@ -14,7 +18,11 @@ export default function testsuite() {
   components_showhabit_ShowHabitCalendarSuite();
   components_showhabit_ShowHabitDataSuite();
   IndexSuite();
+  model_BugReportSuite();
+  model_CsvExporterSuite();
   model_HabitMathSuite();
   model_HabitStoreSuite();
+  model_ImportersSuite();
   model_SettingsStoreSuite();
+  model_StoreMaintenanceSuite();
 }

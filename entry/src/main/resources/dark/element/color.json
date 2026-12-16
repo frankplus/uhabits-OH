@@ -24,13 +24,20 @@
     {"name": "habit_17", "value": "#F5F5F5"},
     {"name": "habit_18", "value": "#E0E0E0"},
     {"name": "habit_19", "value": "#9E9E9E"},
-    {"name": "HabitList_muted_mark", "value": "#424242"},
+    {"name": "HabitList_muted_mark", "value": "#B0B0B0"},
     {"name": "HabitList_header", "value": "#212121"},
     {"name": "HabitList_toolbar", "value": "#363636"},
     {"name": "ShowHabit_ring_track", "value": "#4D4D4D"},
     {"name": "ShowHabit_chart_grid", "value": "#454545"},
     {"name": "ShowHabit_chart_axis", "value": "#8C8C8C"},
     {"name": "HabitList_pure_black", "value": "#000000"},
-    {"name": "HabitList_dark_background", "value": "#121212"}
+    {"name": "HabitList_dark_background", "value": "#121212"},
+    {"name": "HabitList_ring_track", "value": "#4D4D4D"},
+    {"name": "Intro_slide_1", "value": "#194673"},
+    {"name": "Intro_slide_2", "value": "#FFA726"},
+    {"name": "Intro_slide_3", "value": "#9575CD"},
+    {"name": "Intro_on_slide", "value": "#FFFFFF"},
+    {"name": "Intro_control_fill", "value": "#33000000"},
+    {"name": "Intro_dot_inactive", "value": "#80FFFFFF"}
   ]
 }

@@ -66,10 +66,11 @@ export struct ColorField {
         .fontColor(AppColors.textSecondary)
         .maxLines(1)
       Stack({ alignContent: Alignment.Center }) {
-        Circle()
+        Row()
           .width(Size.icon + Space.s)
           .height(Size.icon + Space.s)
-          .fill(paletteColor(this.selected))
+          .backgroundColor(paletteColor(this.selected))
+          .borderRadius(Radius.s)
       }
       .width('100%')
       .height(Size.button)

@@ -44,6 +44,9 @@ import {
   OverviewData,
   TargetRow
 } from '../components/showhabit/ShowHabitData';
+import { hilog } from '@kit.PerformanceAnalysisKit';
+
+const TAG = 'ShowHabitPage';
 
 @ComponentV2
 export struct ShowHabitPage {
@@ -166,6 +169,18 @@ export struct ShowHabitPage {
       await this.store.deleteHabits([this.habit.id]);
       this.pathStack.pop();
     } catch (err) {
+      this.errorMessage = $r('app.string.could_not_save');
+    }
+  }
+
+  /** Export this habit as the original CSV set and share the archive. */
+  private async exportHabit(): Promise<void> {
+    this.menuShown = false;
+    this.errorMessage = '';
+    try {
+      await this.store.exportCsv([this.habit.id]);
+    } catch (err) {
+      hilog.error(0x0001, TAG, 'export failed: %{public}s', JSON.stringify(err));
       this.errorMessage = $r('app.string.could_not_save');
     }
   }
@@ -411,6 +426,7 @@ export struct ShowHabitPage {
           menuShown: this.menuShown,
           deleteShown: this.deleteShown,
           onCloseMenu: () => this.menuShown = false,
+          onExport: () => { this.exportHabit(); },
           onOpenDelete: () => {
             this.menuShown = false;
             this.deleteShown = true;

@@ -1,6 +1,7 @@
 // Screen "Settings": Every preference as native list rows: what a tap on a checkmark means, how the calendar reads,
-// the theme, and the reminder notification controls. Sections: Interface and Reminders only; the database,
-// troubleshooting, links and development sections belong to later slices and their entries are left out.
+// the theme, the reminder notification controls, the database actions (export backup/CSV, import), the
+// troubleshooting actions (bug report, repair) and the Links section (Help & FAQ, Rate, About). The Development
+// section belongs to slice 4 and is left out.
 // Keep the root id 'page_Settings', the pathStack consumer and this frame (Stack > Column > AppBar, then
 // the content): the factory's walker and the navigation host rely on them. A floating button and the kit's
 // overlay parts (ConfirmDialog, ContentDialog, BottomSheet, NavDrawer) go last in the Stack.
@@ -12,7 +13,10 @@ import { AppColors, Radius, Space } from '../theme/Theme';
 import { AppBar, ContentDialog, ListRow, Snackbar, ToggleRow } from '../kit/Kit';
 import { Settings } from '../model/Settings';
 import { SettingsStore } from '../model/SettingsStore';
+import { HabitStore } from '../model/HabitStore';
+import { Links } from '../common/Links';
 import { FirstWeekdayPicker, NotificationPanel, SettingsSectionHeader } from '../components/settings/SettingsParts';
+import { SettingsActionSections } from '../components/settings/SettingsActionSections';
 
 const TAG = 'SettingsPage';
 /** The reminder notification channel's own type: service information, the one reminders are published on. */
@@ -28,7 +32,70 @@ export struct SettingsPage {
   @Local notificationsEnabled: boolean = false;
   @Local reminderSlotOn: boolean = true;
   @Local errorShown: boolean = false;
+  @Local noticeShown: boolean = false;
+  @Local notice: ResourceStr = $r('app.string.settings_database_repaired');
   private store: SettingsStore = SettingsStore.getInstance();
+
+  private context(): common.UIAbilityContext {
+    return this.getUIContext().getHostContext() as common.UIAbilityContext;
+  }
+
+  /** Export the full native backup and offer it to the share sheet. */
+  private async exportBackup(): Promise<void> {
+    this.errorShown = false;
+    try {
+      await HabitStore.getInstance().backupDatabase();
+    } catch (err) {
+      hilog.error(0x0001, TAG, 'export backup failed: %{public}s', JSON.stringify(err));
+      this.errorShown = true;
+    }
+  }
+
+  /** Export every habit as the original CSV set and share the archive. */
+  private async exportCsv(): Promise<void> {
+    this.errorShown = false;
+    try {
+      await HabitStore.getInstance().exportCsv([]);
+    } catch (err) {
+      hilog.error(0x0001, TAG, 'export csv failed: %{public}s', JSON.stringify(err));
+      this.errorShown = true;
+    }
+  }
+
+  /** Open the platform document picker and import the chosen file. */
+  private async importData(): Promise<void> {
+    this.errorShown = false;
+    try {
+      await HabitStore.getInstance().importFromPicker();
+    } catch (err) {
+      hilog.error(0x0001, TAG, 'import failed: %{public}s', JSON.stringify(err));
+      this.errorShown = true;
+    }
+  }
+
+  /** Write a bug report to a file and open a mail to the developer. */
+  private async generateBugReport(): Promise<void> {
+    this.errorShown = false;
+    try {
+      await HabitStore.getInstance().generateBugReport();
+    } catch (err) {
+      hilog.error(0x0001, TAG, 'bug report failed: %{public}s', JSON.stringify(err));
+      this.errorShown = true;
+    }
+  }
+
+  /** Re-read the habits and rebuild their order, then say so. */
+  private async repairDatabase(): Promise<void> {
+    this.errorShown = false;
+    try {
+      await HabitStore.getInstance().repair();
+      this.notice = $r('app.string.settings_database_repaired');
+      this.noticeShown = true;
+    } catch (err) {
+      hilog.error(0x0001, TAG, 'repair failed: %{public}s', JSON.stringify(err));
+      this.errorShown = true;
+    }
+  }
 
   /** Read every preference, so the rows show what a previous session saved. */
   private async load(): Promise<void> {
@@ -326,6 +393,16 @@ export struct SettingsPage {
             Column({ space: Space.l }) {
               this.interfaceSection()
               this.reminderSection()
+              SettingsActionSections({
+                onExportBackup: () => { this.exportBackup(); },
+                onExportCsv: () => { this.exportCsv(); },
+                onImportData: () => { this.importData(); },
+                onBugReport: () => { this.generateBugReport(); },
+                onRepair: () => { this.repairDatabase(); },
+                onHelpFaq: () => { Links.open(this.context(), Links.FAQ); },
+                onRate: () => { Links.open(this.context(), Links.RATE); },
+                onAbout: () => { this.pathStack.pushPathByName('About', ''); }
+              })
             }
             .width('100%')
             .alignItems(HorizontalAlign.Start)
@@ -360,6 +437,9 @@ export struct SettingsPage {
         })
         if (this.errorShown) {
           Snackbar({ message: $r('app.string.could_not_save'), eid: 'settings_error', lifted: false })
+        }
+        if (this.noticeShown) {
+          Snackbar({ message: this.notice, eid: 'settings_notice', lifted: false })
         }
       }
       .width('100%')
