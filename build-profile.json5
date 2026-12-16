@@ -16,20 +16,6 @@
       {
         "name": "release"
       }
-    ],
-    "signingConfigs": [
-      {
-        "name": "default",
-        "material": {
-          "certpath": "./signatures/OpenHarmonyProfileRelease.pem",
-          "storePassword": "00000016f80d813cf1de10aeb3a5ef34fb3cb270ffd67e687c34f0002af28956ccd9cd586110",
-          "keyAlias": "openharmony application profile release",
-          "keyPassword": "00000016a9cf0c4c267b1b2f836845417b760e8c4ff6ca5de1d2ae45af1a8b0730cb485351b8",
-          "profile": "./signatures/app1-profile.p7b",
-          "signAlg": "SHA256withECDSA",
-          "storeFile": "./signatures/OpenHarmony.p12"
-        }
-      }
     ]
   },
   "modules": [

@@ -92,7 +92,7 @@ struct HistoryCard {
     .onClick(() => {
       postCardAction(this, {
         action: 'router',
-        bundleName: 'org.isoron.uhabits',
+        bundleName: 'com.oniro.factory.uhabits',
         abilityName: 'EntryAbility',
         params: { loop_action: 'open_habit', habit_id: this.habitId }
       });

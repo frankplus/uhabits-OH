@@ -33,7 +33,7 @@ const CARD_SRC: string[] = [
   './ets/widgets/cards/TargetCard.ets'
 ];
 
-const CONFIG_ABILITY = 'ability://org.isoron.uhabits.EntryAbility';
+const CONFIG_ABILITY = 'ability://com.oniro.factory.uhabits.EntryAbility';
 
 interface FormEntry {
   name: string;

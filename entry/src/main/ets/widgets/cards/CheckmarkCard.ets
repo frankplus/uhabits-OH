@@ -77,7 +77,7 @@ struct CheckmarkCard {
     .onClick(() => {
       postCardAction(this, {
         action: 'router',
-        bundleName: 'org.isoron.uhabits',
+        bundleName: 'com.oniro.factory.uhabits',
         abilityName: 'EntryAbility',
         params: { loop_action: 'toggle_entry', habit_id: this.habitId, day: today() }
       });

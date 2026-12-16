@@ -169,7 +169,7 @@ export class ReminderStore {
           { title: this.resourceText('reminder_close'), type: reminderAgentManager.ActionButtonType.ACTION_BUTTON_TYPE_CLOSE }
         ],
         wantAgent: {
-          pkgName: 'org.isoron.uhabits',
+          pkgName: 'com.oniro.factory.uhabits',
           abilityName: 'EntryAbility',
           parameters: { habitId: habit.id, entry: entryKind }
         }
@@ -188,7 +188,7 @@ export class ReminderStore {
       this.published.push(record);
       this.writeRegistry();
       hilog.info(0x0000, TAG,
-        'ReminderScheduler publish habit=%{public}d reminder=%{public}d hour=%{public}d minute=%{public}d days=%{public}d slot=%{public}d buttons=SNOOZE,CLOSE snoozeTimes=%{public}d interval=%{public}d tapDismissed=true want=org.isoron.uhabits/EntryAbility entry=%{public}s title=%{public}s content=%{public}s',
+        'ReminderScheduler publish habit=%{public}d reminder=%{public}d hour=%{public}d minute=%{public}d days=%{public}d slot=%{public}d buttons=SNOOZE,CLOSE snoozeTimes=%{public}d interval=%{public}d tapDismissed=true want=com.oniro.factory.uhabits/EntryAbility entry=%{public}s title=%{public}s content=%{public}s',
         habit.id, reminderId, habit.reminderHour, habit.reminderMinute, habit.reminderDays, SLOT_TYPE,
         SNOOZE_TIMES, SNOOZE_INTERVAL_SECONDS, entryKind, habit.name, content);
       return reminderId;
