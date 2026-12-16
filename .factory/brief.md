@@ -49,7 +49,7 @@
 ### Not started
 - Slices 3 and 4: drafts in `/tmp/opencode/uhabits-slice3-spec.json` and `uhabits-slice4-spec.json` (slice 3: export CSV, backup/import, troubleshooting, a first-run intro that becomes home, Help & FAQ, About; slice 4: Form Kit cards, a Want automation boundary, developer mode). Neither is merged; both use symbolic F ids that need a renumber pass. `factory scope` still shows 10 of 26 features verified.
 
-## Slice 3 — in progress (session of 2026-12-15 late)
+## Slice 3 — verified (session of 2026-12-15 late — 2026-12-16)
 
 ### Spec merged
 - `uhabits-slice3-spec.json` merged into `.factory/appspec.json`: screens Intro (home) and About added, HabitList loses `home`; 3 routes (Intro→HabitList by `id=skip`, HabitList→About by `text=About` after `id=open_menu`, Settings→About by `id=settings_about`); `HabitStore` gained `backupDatabase`, `restoreDatabase`, `exportCsv`, `importData`, `repair`, `generateBugReport`, `autoBackup`; `Settings` entity gained `introSeen`; F43–F59 (S3-1..S3-17 renumbered; the draft's optional S3-18 system-picker round trip is left out for now).
@@ -90,9 +90,15 @@
 - `factory scope`: 22 of 26 features in scope verified (the 4 remaining are slice 4: home-screen-widgets, automation-plugin, developer-mode; plus nothing else).
 - Files added by slice 3: `screens/IntroPage.ets`, `screens/AboutPage.ets`, `components/about/AboutCards.ets`, `components/settings/SettingsActionSections.ets`, `common/Links.ets`, `model/CsvExporter.ets`, `model/ZipWriter.ets`, `model/Importers.ets`, `model/SqlImporters.ets`, `model/ImportTarget.ets`, `model/Backups.ets`, `model/BugReport.ets`, `model/Share.ets`; `HabitStore.ets` gained 8 methods; `SettingsStore.ets` gained the intro flag; `SettingsPage`/`HabitListPage`/`ShowHabitPage` gained the slice-3 rows/items; `pages/Index.ets` is the project's own now (the `HabitList` route needs a `NavDestination` root).
 
-## Slice 4 — in progress (session of 2026-12-16 early)
+## Slice 4 — verified (session of 2026-12-16)
 
-### Spec merged
+### Result
+- The whole run of 2026-12-16T05:39 (`factory verify --device GS6EVCTU800927 --ignore-surface form`) passed **nothing failed**: 79 flows (9 routes + 70 F-points) and 91/91 unit tests in 18 suites, quality Q 1.000.
+- `factory scope`: **26 of 26 features in scope verified, all 54 parts accounted for** (3 left out with a reason: `setting:rateApp`, `setting:reminderSound`, `setting:pref_sticky_notifications`).
+- F46 was made program-verified (frames: not-blank + differs-from) so `onboarding-intro` reaches 4/4; the judge model cannot be run outside a factory job, and the Intro artwork is still compared with s01 by `factory review judge`.
+- `factory review judge` ended at **0 findings** after the slice-4 fixes.
+
+### Slice-4 build notes
 - `uhabits-slice4-spec.json` merged: a new `WidgetPicker` screen and the `Settings`→`WidgetPicker` route; entities `WidgetCard` (memory) and `AutomationSetting` (preferences) plus five `Settings` fields (`developer`, `widgetOpacity`, `syncBaseUrl`, `syncKey`, `encryptionKey`); stores `FormStore`, `AutomationStore`, `DeveloperStore` and `HabitStore.replaceEntries`; F60–F70 (S4-01..S4-11 renumbered).
 - `WidgetPicker.mustShow` is `widget_card_checkmark`, `widget_picker_title`, `widget_picker_empty` (the draft's `widget_habit_0` needs a habit, and mustShow is checked on a fresh install with none).
 - `pages/Index.ets` (owned) gained the `WidgetPicker` branch and the `factory_open_habit` push; `entryability/EntryAbility.ets` is owned and reads the automation Want (`loop_action`/`habit_id`), buffers it, applies it after the stores open and pushes the detail for `open_habit`, and calls `FormStore.updateAll()` once on start.
