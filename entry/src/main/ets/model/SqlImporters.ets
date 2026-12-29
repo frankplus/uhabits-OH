@@ -121,12 +121,12 @@ export class SqlImporters {
       if (!fileIo.accessSync(dir)) {
         fileIo.mkdirSync(dir, true);
       }
-      fileIo.copyFileSync(path, target);
+      await fileIo.copyFile(path, target);
       // A foreign SQLite file may be in WAL mode: copy its sidecar files too, or the copy loses the newest rows.
       const sidecars: string[] = ['-wal', '-shm'];
       for (let i = 0; i < sidecars.length; i++) {
         if (fileIo.accessSync(path + sidecars[i])) {
-          fileIo.copyFileSync(path + sidecars[i], target + sidecars[i]);
+          await fileIo.copyFile(path + sidecars[i], target + sidecars[i]);
         }
       }
       db = await relationalStore.getRdbStore(context, {

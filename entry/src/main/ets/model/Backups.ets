@@ -74,8 +74,17 @@ export class Backups {
     }
   }
 
+  // Automatic and manual backups share the same native file until both copies finish.
+  private static pendingWrite: Promise<string> = Promise.resolve('');
+
   /** Back the store up natively, copy it to the stable and the dated file, and return the dated path. */
-  static async write(context: common.Context, db: relationalStore.RdbStore): Promise<string> {
+  static write(context: common.Context, db: relationalStore.RdbStore): Promise<string> {
+    const run = (): Promise<string> => Backups.writeFiles(context, db);
+    Backups.pendingWrite = Backups.pendingWrite.then(run, run);
+    return Backups.pendingWrite;
+  }
+
+  private static async writeFiles(context: common.Context, db: relationalStore.RdbStore): Promise<string> {
     try {
       await db.backup(STABLE_BACKUP);
       const source = Backups.find(context, STABLE_BACKUP);
@@ -86,9 +95,9 @@ export class Backups {
       if (!fileIo.accessSync(backups)) {
         fileIo.mkdirSync(backups, true);
       }
-      fileIo.copyFileSync(source, `${backups}/${STABLE_BACKUP}`);
+      await fileIo.copyFile(source, `${backups}/${STABLE_BACKUP}`);
       const dated = `${backups}/${BACKUP_PREFIX}${stamp()}${DB_SUFFIX}`;
-      fileIo.copyFileSync(source, dated);
+      await fileIo.copyFile(source, dated);
       return dated;
     } catch (err) {
       hilog.error(0x0001, TAG, 'writing the backup failed: %{public}s', JSON.stringify(err));

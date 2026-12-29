@@ -442,11 +442,11 @@ export class HabitStore {
         return IMPORT_NOT_RECOGNIZED;
       }
       const temp = `${context.tempDir}/${PICKER_TEMP}${Date.now()}${DB_SUFFIX}`;
-      const source = fileIo.openSync(uris[0], fileIo.OpenMode.READ_ONLY);
+      const source: fileIo.File = await fileIo.open(uris[0], fileIo.OpenMode.READ_ONLY);
       try {
-        fileIo.copyFileSync(source.fd, temp);
+        await fileIo.copyFile(source.fd, temp);
       } finally {
-        fileIo.closeSync(source);
+        await fileIo.close(source);
       }
       const result = await this.importData(temp);
       if (fileIo.accessSync(temp)) {
